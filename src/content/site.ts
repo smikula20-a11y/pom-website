@@ -328,6 +328,12 @@ export const startFragen: { frage: string; antwort: string; link?: { label: stri
       'Ja. Monatliche Tarife kündigst du jederzeit zum Ende des laufenden Kalendermonats. Der Jahrestarif läuft zwölf Monate und endet dann, wenn du kündigst. BASIC kannst du jederzeit beenden.',
   },
   {
+    // Geld-zurück-Garantie (Stefan 05.12.2026), Wortlaut wie AGB Punkt 5 Absatz 2.
+    frage: 'Was, wenn PRO nicht zu mir passt?',
+    antwort:
+      'Dann bekommst du dein Geld zurück. In den ersten 90 Tagen reicht eine Mail an office@placeofmotion.com, einen Grund brauchst du nicht. Du bekommst alles zurück, was du bis dahin für PRO bezahlt hast, egal ob du monatlich oder jährlich zahlst. Dein Konto bleibt bestehen und läuft als BASIC weiter.',
+  },
+  {
     frage: 'Wie erreiche ich dich, wenn etwas nicht klappt?',
     antwort:
       'Direkt bei mir: per Telefon oder WhatsApp unter 0681 20157016 oder per E-Mail an office@placeofmotion.com. Du landest in keinem Callcenter, sondern bei Stefan Mikula, der Place of Motion entwickelt.',
@@ -352,6 +358,8 @@ export interface PricePlan {
     monthly: { price: string; interval: string; note?: string }
     yearly: { price: string; interval: string; note?: string; save?: string }
   }
+  /** Zeile unter dem Preis, z. B. die Geld-zurück-Garantie (Stefan 05.12.2026, AGB Punkt 5). */
+  garantie?: string
   features: PriceFeature[]
   /** zeile: optionale Zeile unter dem Knopf, was nach dem Klick passiert (wie bei cta oben). */
   cta: { label: string; href: string; variant: 'primary' | 'secondary'; external?: boolean; zeile?: string }
@@ -383,6 +391,7 @@ export const pricing: {
   // das galt nur für die Monatstarife), Endpreise wie AGB Punkt 4 (Kleinunternehmer).
   footnote: [
     'Monatlich jederzeit zum Monatsende kündbar, das Jahresabo zum Ende der 12 Monate.',
+    'PRO mit 90 Tagen Geld-zurück-Garantie.',
     'Endpreise, keine Umsatzsteuer. Keine versteckten Kosten.',
   ],
   toggleLabels: { monthly: 'Monatlich', yearly: 'Jährlich' },
@@ -418,6 +427,7 @@ export const pricing: {
         // aufgerundet), die Jahressumme steht darunter. Kein zweites „Empfohlen" - das bleibt dem Plan.
         yearly: { price: '€41', interval: '/ Monat', note: 'jährlich abgerechnet: €490 im Voraus · 2 Monate gratis', save: '-17 %' },
       },
+      garantie: '90 Tage Geld-zurück-Garantie',
       features: [
         // „Unbegrenzt viele Übungen pro Plan“ statt „Unbegrenzte Pläne“: auch BASIC vergibt beliebig
         // viele Pläne. Unterlagen hochladen nur PRO (App.tsx, Befund 10).
@@ -523,7 +533,7 @@ export const impressum = {
   berufsrechtUrl: 'https://www.ris.bka.gv.at',
   /** Stand je Rechtstext, getrennt gepflegt: nur ändern, wenn sich der jeweilige Text ändert. */
   datenschutzStand: 'November 2026',
-  agbStand: 'November 2026',
+  agbStand: 'Dezember 2026',
   // Unterlagen (PDF): Fassung 1.1. Beim Livegang Monat prüfen (AGB und AVV gleich).
   avvFassung: 'Fassung 1.1, Stand November 2026',
 } as const

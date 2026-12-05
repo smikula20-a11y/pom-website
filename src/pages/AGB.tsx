@@ -44,13 +44,20 @@ export default function AGB() {
           UStG; es wird keine Umsatzsteuer ausgewiesen.
         </p>
 
-        <h2>5. Laufzeit &amp; Kündigung</h2>
+        <h2>5. Laufzeit, Kündigung &amp; Geld-zurück-Garantie</h2>
         <p>
           Der kostenlose Tarif kann jederzeit beendet werden. Monatlich abgerechnete Tarife -
           einschließlich Founding Member - können jederzeit zum Ende des laufenden Kalendermonats
           gekündigt werden. Der jährlich abgerechnete Tarif läuft für die gewählte Laufzeit von zwölf
           Monaten und kann zu deren Ende gekündigt werden. Das Recht zur außerordentlichen Kündigung
           aus wichtigem Grund bleibt für beide Seiten unberührt.
+        </p>
+        <p>
+          Wer PRO zum ersten Mal bucht, kann innerhalb von 90 Tagen ab der ersten Zahlung ohne Angabe
+          von Gründen zurücktreten. Eine E-Mail an {a.email} genügt. Der Anbieter zahlt dann alle bis
+          dahin für PRO geleisteten Zahlungen binnen 14 Tagen auf dem ursprünglichen Zahlungsweg
+          zurück. Der PRO-Tarif endet mit dem Rücktritt, das Konto bleibt als BASIC bestehen. Die
+          Garantie gilt einmal je Nutzer und nicht für den Tarif Founding Member.
         </p>
 
         <h2>6. Widerrufsrecht</h2>

@@ -63,6 +63,7 @@ function PlanCard({
         <span className="price-interval">{interval}</span>
       </div>
       <div className="price-note">{note}</div>
+      {plan.garantie && <div className="price-garantie">{plan.garantie}</div>}
 
       {plan.scarcity && (
         <div className="price-scarcity">

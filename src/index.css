@@ -985,6 +985,20 @@ section[id] { scroll-margin-top: 8px; }
   margin-left: 8px;
 }
 
+/* Geld-zurück-Garantie unter dem Preis der PRO-Karte (05.12.2026), Aussehen wie „Nur noch x frei“. */
+.price-garantie {
+  align-self: flex-start;
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--pom-olive-hover);
+  background: var(--pom-olive-tint);
+  border: 1px solid var(--pom-olive-tint-line);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
 /* Founding-Member-Verknappung: Gesamtzahl durchgestrichen + freie Plätze betont. */
 .price-scarcity {
   display: flex;
