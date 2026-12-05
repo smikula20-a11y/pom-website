@@ -61,8 +61,11 @@ export const hero = {
   // die DSGVO-Karte am Handy (375 x 812) unter den ersten Bildschirm.
   subhead:
     'Mit Place of Motion stellst du den Plan mit Video aus der Bibliothek zusammen und gibst ihn per QR-Code, Link oder Ausdruck mit. Ohne App, ohne Konto. Kostenlos oder als Selbstzahlerleistung.',
-  /** Zeile unter den Knöpfen: was es kostet, auf einen Blick. */
-  preiszeile: 'BASIC kostenlos · PRO 49 € im Monat',
+  /** Zeile unter den Knöpfen: was es kostet, auf einen Blick. Garantie dazu (Stefan 05.12.2026).
+   *  Als einzelne Teile, damit die Zeile am Handy sauber zwischen den Teilen umbricht (Hero.tsx
+   *  setzt die Punkte dazwischen). Kurz halten: am Handy (375 x 812) muss die Vertrauenskarte
+   *  darunter noch auf den ersten Bildschirm passen. */
+  preiszeile: ['BASIC kostenlos', 'PRO 49 € im Monat', '90 Tage Geld zurück'],
   /** Vertrauenskarte unter den Knöpfen (Stefan 11.11.2026, Variante C). Kein Siegel-Look:
    *  nur belegte Fakten (Vertrag zur Auftragsverarbeitung live seit 11.11.2026). */
   vertrauen: {
@@ -448,7 +451,8 @@ export const pricing: {
         label: 'Direkt mit PRO starten',
         href: links.kassePro,
         hrefMonatlich: links.kasseProMonatlich,
-        zeile: 'Ohne Termin zur Kasse. Die Einschulung buchst du danach.',
+        // Garantie am Kaufknopf (Stefan 05.12.2026). Nur PRO, Founding Member hat keine Garantie.
+        zeile: 'Ohne Termin zur Kasse, mit 90 Tagen Geld-zurück-Garantie. Die Einschulung buchst du danach.',
       },
     },
     {

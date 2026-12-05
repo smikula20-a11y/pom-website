@@ -86,20 +86,17 @@ export function Hero() {
               {hero.subhead}
             </p>
             <KnopfPaar stelle="kopfbereich" />
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                marginTop: 14,
-                fontFamily: 'var(--font-sans)',
-                fontSize: 14,
-                fontWeight: 500,
-                color: 'var(--text-muted-warm)',
-              }}
-            >
+            <div className="hero-preiszeile">
               <Check size={15} color="#8BA83A" strokeWidth={2.75} />
-              {hero.preiszeile}
+              {/* Teile mit Punkt davor (CSS). Bricht die Zeile um, schneidet der Rahmen den Punkt
+                  am Zeilenanfang weg - so steht nie ein Punkt allein am Rand. */}
+              <span className="hero-preiszeile__rahmen">
+                <span className="hero-preiszeile__teile">
+                  {hero.preiszeile.map((teil) => (
+                    <span key={teil}>{teil} </span>
+                  ))}
+                </span>
+              </span>
             </div>
             <VertrauensKarte />
           </div>

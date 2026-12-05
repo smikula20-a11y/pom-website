@@ -1288,6 +1288,13 @@ section[id] { scroll-margin-top: 8px; }
   #top .section { padding-top: 36px; }
   .hero-text { font-size: 17px; margin-bottom: 24px; }
 }
+@media (max-width: 480px) {
+  /* Seit 05.12.2026 bricht die Preiszeile am Handy auf zwei Zeilen um (Garantie dazu). Die
+   * 15 px holen wir oben wieder herein, damit die DSGVO-Karte bei 375 x 812 sichtbar bleibt. */
+  #top .section { padding-top: 32px; }
+  .hero-titel { margin-bottom: 18px; }
+  .hero-text { margin-bottom: 18px; }
+}
 
 /* Kundenstimmen direkt unter dem Kopfbereich (18.11.2026): zwei gleich gestaltete
  * Karten nebeneinander, am Handy untereinander. */
@@ -1318,6 +1325,14 @@ section[id] { scroll-margin-top: 8px; }
 }
 
 /* Vertrauenskarte im Kopfbereich (11.11.2026) */
+/* Preiszeile unter den Knöpfen: Teile mit Punkt davor. Der Rahmen schneidet den Punkt am
+   Zeilenanfang weg, auch nach einem Umbruch am Handy (Garantie-Zeile, Stefan 05.12.2026). */
+.hero-preiszeile { display:flex; align-items:flex-start; gap:8px; margin-top:14px; font-family:var(--font-sans); font-size:14px; font-weight:500; line-height:1.3; color:var(--text-muted-warm); }
+.hero-preiszeile > svg { flex:none; margin-top:2px; }
+.hero-preiszeile__rahmen { overflow:hidden; min-width:0; }
+.hero-preiszeile__teile { display:flex; flex-wrap:wrap; margin-left:-.9em; }
+.hero-preiszeile__teile > span { white-space:nowrap; }
+.hero-preiszeile__teile > span::before { content:'·'; display:inline-block; width:.9em; text-align:center; }
 .hero-vertrauen { transition: border-color .2s ease, box-shadow .2s ease; }
 @media (hover: hover) { .hero-vertrauen:hover { border-color: rgba(139,168,58,.5) !important; box-shadow: 0 12px 32px rgba(107,132,41,.14) !important; } }
 
