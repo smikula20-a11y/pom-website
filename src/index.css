@@ -714,6 +714,12 @@ section[id] { scroll-margin-top: 8px; }
   margin: 30px 0 10px;
 }
 .prose ol { margin: 0 0 14px; padding-left: 28px; }
+/* Ausdruck von Rechtstexten (Knopf „Drucken oder als PDF speichern“): nur der Text. */
+@media print {
+  .nav, footer, .nicht-drucken { display: none !important; }
+  .prose { max-width: none; color: #000; }
+  .prose a { color: #000; }
+}
 @media (max-width: 480px) {
   .prose h1 { font-size: 28px; hyphens: auto; }
 }

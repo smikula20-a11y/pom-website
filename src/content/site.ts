@@ -536,8 +536,12 @@ export const impressum = {
   berufsrecht: 'Gewerbeordnung (GewO), abrufbar über ris.bka.gv.at',
   berufsrechtUrl: 'https://www.ris.bka.gv.at',
   /** Stand je Rechtstext, getrennt gepflegt: nur ändern, wenn sich der jeweilige Text ändert. */
-  datenschutzStand: 'November 2026',
+  datenschutzStand: 'Dezember 2026',
   agbStand: 'Dezember 2026',
   // Unterlagen (PDF): Fassung 1.1. Beim Livegang Monat prüfen (AGB und AVV gleich).
   avvFassung: 'Fassung 1.1, Stand November 2026',
+  // Praxen über Wellpoint (/agb-wellpoint, /avv-wellpoint), freigegeben von Stefan am 10.12.2026.
+  // Wellpoint übermittelt die Fassung der Zustimmung: bei jeder Änderung hochzählen.
+  agbWellpointStand: 'Dezember 2026',
+  avvWellpointFassung: 'Fassung W-1.0, Stand Dezember 2026',
 } as const
