@@ -32,12 +32,16 @@ export default function Datenschutz() {
         </p>
 
         <h3>2. Wofür diese Erklärung gilt</h3>
-        <p>Diese Erklärung gilt für zwei Dinge:</p>
+        <p>Diese Erklärung gilt für drei Dinge:</p>
         <ul>
           <li>für den Besuch der Website placeofmotion.com (Teil B),</li>
           <li>
             für Therapeutinnen und Therapeuten, die ein Konto in der App haben oder anlegen (Teil
-            C).
+            C),
+          </li>
+          <li>
+            für Praxen sowie Therapeutinnen und Therapeuten, die Place of Motion über die
+            Praxissoftware Wellpoint nutzen (Teil E).
           </li>
         </ul>
         <p>
@@ -559,6 +563,20 @@ export default function Datenschutz() {
                 <td data-label="Rolle">eigene Verantwortliche</td>
                 <td data-label="Ort">Österreich</td>
               </tr>
+              <tr>
+                <td data-label="Empfänger">Hetzner Online GmbH, Deutschland</td>
+                <td data-label="Wofür">Server und Datenbank für Praxen über Wellpoint (Punkt 29)</td>
+                <td data-label="Rolle">Auftragsverarbeiter</td>
+                <td data-label="Ort">Deutschland</td>
+              </tr>
+              <tr>
+                <td data-label="Empfänger">PCM Solution GmbH (Wellpoint), Österreich</td>
+                <td data-label="Wofür">
+                  Abrechnung, Kündigungen und Rücktritte bei Praxen über Wellpoint (Punkt 29)
+                </td>
+                <td data-label="Rolle">eigener Verantwortlicher</td>
+                <td data-label="Ort">Österreich</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -753,7 +771,10 @@ export default function Datenschutz() {
           <li>Widerspruch gegen Verarbeitungen auf Basis berechtigter Interessen (Art. 21)</li>
           <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3)</li>
         </ul>
-        <p>Derzeit stützen wir keine Verarbeitung auf eine Einwilligung.</p>
+        <p>
+          Auf eine Einwilligung stützen wir nur E-Mails mit Werbung, Neuigkeiten und Umfragen an
+          Praxen über Wellpoint (Punkt 29), und nur, wenn die Person selbst eingewilligt hat.
+        </p>
         <p>
           Ihre Praxisdaten können Sie in der App selbst ändern. Die E-Mail-Adresse Ihres Kontos
           ändern wir auf Ihre Anfrage. Zur Ausübung Ihrer Rechte genügt eine E-Mail
@@ -777,6 +798,53 @@ export default function Datenschutz() {
           Wir passen diese Erklärung an, wenn sich die App, die eingesetzten Dienstleister oder die
           Rechtslage ändern. Es gilt die Fassung, die auf dieser Seite steht. Den Stand finden Sie
           oben.
+        </p>
+
+        <h2 className="teil">Teil E: Praxen über Wellpoint</h2>
+
+        <h3>29. Praxen, die Place of Motion über Wellpoint nutzen</h3>
+        <p>
+          <strong>Welche Daten.</strong> Bucht eine Praxis Place of Motion in der Praxissoftware
+          Wellpoint, schickt uns Wellpoint Name und E-Mail-Adresse der Praxis und der
+          Therapeutinnen und Therapeuten, soweit Wellpoint sie übermittelt, dazu die Kennung der
+          Praxis bei Wellpoint, den gebuchten Tarif, die Zahl der Zugänge sowie Zeitpunkt und
+          Fassung der Zustimmung zu den <a href="/agb-wellpoint">Zusatzbedingungen</a>, den{' '}
+          <a href="/agb">AGB</a> und dem{' '}
+          <a href="/avv-wellpoint">Vertrag zur Auftragsverarbeitung</a>.
+        </p>
+        <p>
+          <strong>Woher.</strong> Von Wellpoint, also der PCM Solution GmbH, Kohlerweg 155, 5531
+          Eben im Pongau.
+        </p>
+        <p>
+          <strong>Zweck und Rechtsgrundlage.</strong> Wir brauchen die Daten, um den Vertrag mit der
+          Praxis zu erfüllen und mit Wellpoint abzurechnen (Art. 6 Abs. 1 lit. b DSGVO). Zeitpunkt
+          und Fassung der Zustimmung speichern wir als Nachweis (Art. 6 Abs. 1 lit. f DSGVO).
+        </p>
+        <p>
+          <strong>Empfänger.</strong> Wellpoint erhält von uns die Angaben, die für die Abrechnung
+          nötig sind, und Kündigungen oder Rücktritte, die bei uns eingehen. Die Daten liegen bei
+          Hetzner in Deutschland. Für Hilfe, Kundenliste und E-Mails gilt Punkt 17, für Belege
+          Punkt 15.
+        </p>
+        <p>
+          <strong>Wie lange.</strong> Solange die Praxis Place of Motion nutzt. Zeitpunkt und
+          Fassung der Zustimmung danach noch drei Jahre, Abrechnungen mit Wellpoint sieben Jahre (§
+          132 Abs. 1 BAO).
+        </p>
+        <p>
+          <strong>E-Mails.</strong> Mitteilungen zum Vertrag schicken wir an die E-Mail-Adresse, die
+          Wellpoint übermittelt hat. Werbung, Neuigkeiten und Umfragen bekommt nur, wer selbst
+          eingewilligt hat (Art. 6 Abs. 1 lit. a DSGVO). Die Einwilligung lässt sich jederzeit
+          widerrufen, mit dem Link in jeder solchen E-Mail oder per E-Mail an{' '}
+          <a href="mailto:office@placeofmotion.com">office@placeofmotion.com</a>.
+        </p>
+        <p>
+          <strong>Patientendaten.</strong> Für die Daten von Patientinnen und Patienten gilt der{' '}
+          <a href="/avv-wellpoint">
+            Vertrag zur Auftragsverarbeitung für Praxen über Wellpoint
+          </a>
+          .
         </p>
       </div>
     </main>

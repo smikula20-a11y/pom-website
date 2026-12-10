@@ -45,6 +45,16 @@ export const seiten = {
     description:
       'Vertrag zur Auftragsverarbeitung nach Art 28 DSGVO für Praxen, die Place of Motion nutzen: Daten, Schutzmaßnahmen, Dienstleister.',
   },
+  '/agb-wellpoint': {
+    title: 'Zusatzbedingungen für Praxen über Wellpoint | Place of Motion',
+    description:
+      'Zusatzbedingungen zu den AGB für Praxen, die Place of Motion über die Praxissoftware Wellpoint nutzen: Tarife, Zahlung, Kündigung, Garantie.',
+  },
+  '/avv-wellpoint': {
+    title: 'Vertrag zur Auftragsverarbeitung für Praxen über Wellpoint | Place of Motion',
+    description:
+      'Vertrag zur Auftragsverarbeitung nach Art 28 DSGVO für Praxen, die Place of Motion über Wellpoint nutzen: Daten, Schutzmaßnahmen, Dienstleister.',
+  },
 } as const
 
 export type Seitenpfad = keyof typeof seiten

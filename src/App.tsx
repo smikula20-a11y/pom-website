@@ -9,6 +9,8 @@ import Impressum from './pages/Impressum'
 import Datenschutz from './pages/Datenschutz'
 import AGB from './pages/AGB'
 import Auftragsverarbeitung from './pages/Auftragsverarbeitung'
+import AgbWellpoint from './pages/AgbWellpoint'
+import AvvWellpoint from './pages/AvvWellpoint'
 import UebungsplaeneVerkaufen from './pages/UebungsplaeneVerkaufen'
 import Einrichtungen from './pages/Einrichtungen'
 import UebungsplanSoftware from './pages/UebungsplanSoftware'
@@ -26,6 +28,9 @@ export default function App() {
         <Route path="/datenschutz" element={<Datenschutz />} />
         <Route path="/agb" element={<AGB />} />
         <Route path="/auftragsverarbeitung" element={<Auftragsverarbeitung />} />
+        {/* Praxen über Wellpoint: Adressen sind Wellpoint zugesagt, nie ändern. */}
+        <Route path="/agb-wellpoint" element={<AgbWellpoint />} />
+        <Route path="/avv-wellpoint" element={<AvvWellpoint />} />
         <Route path="/uebungsplaene-verkaufen" element={<UebungsplaeneVerkaufen />} />
         <Route path="/einrichtungen" element={<Einrichtungen />} />
         <Route path="/uebungsplan-software" element={<UebungsplanSoftware />} />
