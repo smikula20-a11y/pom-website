@@ -105,7 +105,7 @@ export const praxissoftware: FrageAntwort = {
 export const kosten: FrageAntwort = {
   frage: 'Was kostet Place of Motion?',
   antwort:
-    'BASIC ist kostenlos. PRO kostet 49 € im Monat oder 490 € im Jahr. Für Einrichtungen richtet sich der Preis nach der Größe des Hauses.',
+    'BASIC ist kostenlos. PRO kostet 49 € im Monat oder 490 € im Jahr. Das sind Endpreise, keine Umsatzsteuer. Für Einrichtungen richtet sich der Preis nach der Größe des Hauses.',
   link: { label: 'Alle Preise', href: '/#preise' },
 }
 
