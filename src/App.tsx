@@ -14,6 +14,7 @@ import AvvWellpoint from './pages/AvvWellpoint'
 import UebungsplaeneVerkaufen from './pages/UebungsplaeneVerkaufen'
 import Einrichtungen from './pages/Einrichtungen'
 import UebungsplanSoftware from './pages/UebungsplanSoftware'
+import UebungsplanSoftwareVergleich from './pages/UebungsplanSoftwareVergleich'
 import NichtGefunden from './pages/NichtGefunden'
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/uebungsplaene-verkaufen" element={<UebungsplaeneVerkaufen />} />
         <Route path="/einrichtungen" element={<Einrichtungen />} />
         <Route path="/uebungsplan-software" element={<UebungsplanSoftware />} />
+        <Route path="/uebungsplan-software-vergleich" element={<UebungsplanSoftwareVergleich />} />
         {/* Unbekannte Pfade -> Fehlerseite (404.html, echte 301s in vercel.json). */}
         <Route path="*" element={<NichtGefunden />} />
       </Routes>

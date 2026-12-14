@@ -3,6 +3,7 @@
  *  jedem Seitenwechsel. Hauptadresse ist placeofmotion.com (www leitet dorthin um). */
 import { alleFragen, kopf } from './uebungsplanSoftware'
 import { startFragen } from './site'
+import { STAND, fragen as vergleichFragen, kopf as vergleichKopf } from './vergleich'
 
 export const SITE_URL = 'https://placeofmotion.com'
 
@@ -16,6 +17,11 @@ export const seiten = {
     title: 'Übungsplan-Software für Physiotherapie in Österreich | Place of Motion',
     description:
       'Heimübungspläne mit Video pro Übung erstellen und per QR-Code, Link oder Ausdruck weitergeben, ohne App für Patient:innen. Aus Kärnten, kostenlos starten.',
+  },
+  '/uebungsplan-software-vergleich': {
+    title: 'Übungsplan-Software im Vergleich: 7 Programme für Physiotherapie | Place of Motion',
+    description:
+      'Place of Motion, Kinmo, Physiopass, Physitrack, Wibbi, sophyapp und anoah im Vergleich: Preis, Umsatzsteuer, App für Patient:innen, Ausdruck, Datenort. Mit Quellen.',
   },
   '/uebungsplaene-verkaufen': {
     title: 'Übungspläne als Selbstzahlerleistung verkaufen | Place of Motion',
@@ -79,6 +85,28 @@ export const organisation = {
  *  /uebungsplan-software: Fragen und Antworten wortgleich zum sichtbaren Text, dazu ein Steckbrief
  *  der Software mit den beiden Tarifen. Keine Bewertungen, keine Kundenzahlen. */
 export const strukturierteDaten: Partial<Record<Seitenpfad, object[]>> = {
+  '/uebungsplan-software-vergleich': [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: vergleichKopf.h1,
+      url: `${SITE_URL}/uebungsplan-software-vergleich`,
+      description: vergleichKopf.lead,
+      inLanguage: 'de-AT',
+      dateModified: STAND.iso,
+      publisher: { '@type': 'Organization', name: 'Place of Motion', url: `${SITE_URL}/` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: 'de-AT',
+      mainEntity: vergleichFragen.map((f) => ({
+        '@type': 'Question',
+        name: f.frage,
+        acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+      })),
+    },
+  ],
   '/': [
     {
       '@context': 'https://schema.org',

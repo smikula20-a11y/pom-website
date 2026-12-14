@@ -1362,3 +1362,99 @@ section[id] { scroll-margin-top: 8px; }
   .knopf-paar { flex-direction: column; align-items: stretch; gap: 10px; }
   .knopf-mit-zeile .btn { width: 100%; }
 }
+
+/* ---- /uebungsplan-software-vergleich ---- */
+.vgl-nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vgl-kopf { background: var(--pom-ink); }
+.vgl-kopf .vgl-h1 { color: #fff; max-width: 900px; margin-top: 14px; }
+.vgl-lead { font-size: 19px; line-height: 1.65; color: rgba(255,255,255,.82); margin: 20px 0 0; max-width: 760px; }
+.vgl-zahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.vgl-zahl { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); border-radius: 20px; padding: 22px 24px; }
+.vgl-zahl strong { display: block; font-family: var(--font-display); font-size: 38px; font-weight: 800; line-height: 1.1; color: #b6d35f; }
+.vgl-zahl span { display: block; margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: rgba(255,255,255,.82); }
+.vgl-nummer {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; margin-bottom: 14px;
+  background: var(--pom-olive-hover); color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 17px;
+}
+.vgl-legende { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 14.5px; color: var(--pom-slate-600); }
+.vgl-legende li { display: inline-flex; align-items: center; gap: 8px; }
+.vgl-zeichen { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; }
+.vgl-zeichen--ja { background: var(--pom-olive-hover); color: #fff; }
+.vgl-zeichen--nein { background: var(--pom-stone-200); color: var(--pom-stone-600); }
+.vgl-zeichen--teils { background: #fff; color: var(--pom-olive-hover); box-shadow: inset 0 0 0 2px var(--pom-olive); }
+.vgl-offen { font-size: 13.5px; color: var(--pom-stone-600); font-style: italic; }
+.vgl-zelle { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.vgl-zelltext { font-size: 13.5px; line-height: 1.4; color: var(--pom-slate-600); hyphens: auto; }
+.vgl-zelle--text .vgl-zelltext { font-size: 14.5px; color: var(--pom-ink); font-weight: 600; }
+.vgl-unser {
+  display: inline-block; white-space: nowrap; font-family: var(--font-sans); font-size: 10px; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--pom-olive-hover);
+  border-radius: 999px; padding: 4px 8px; margin-bottom: 6px;
+}
+.vgl-name { display: block; font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--pom-ink); line-height: 1.2; }
+.vgl-sitz { display: block; font-family: var(--font-sans); font-size: 12.5px; font-weight: 400; color: var(--pom-stone-600); margin-top: 3px; line-height: 1.35; }
+.vgl-tabelle-rahmen { background: #fff; border: 1px solid var(--pom-stone-300); border-radius: 24px; overflow: hidden; margin-top: 26px; }
+.vgl-tabelle { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.vgl-tabelle th, .vgl-tabelle td { padding: 16px 12px; vertical-align: top; }
+.vgl-tabelle thead th { border-bottom: 1px solid var(--pom-stone-200); background: #fafaf8; vertical-align: bottom; }
+.vgl-tabelle thead th:first-child, .vgl-tabelle tbody th, .vgl-tabelle tfoot th { width: 17%; padding-left: 24px; }
+.vgl-tabelle tbody tr + tr, .vgl-tabelle tfoot tr { border-top: 1px solid var(--pom-stone-200); }
+.vgl-tabelle tbody th { font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--pom-ink); }
+.vgl-tabelle .ist-wir { background: var(--pom-olive-tint); }
+.vgl-tabelle thead th.ist-wir { box-shadow: inset 0 3px 0 var(--pom-olive); }
+.vgl-tabelle tfoot th { font-size: 14.5px; font-weight: 800; color: var(--pom-ink); }
+.vgl-tabelle tfoot td strong { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--pom-ink); }
+.vgl-tabelle tfoot td.ist-wir strong { color: var(--pom-olive-hover); font-size: 30px; }
+.vgl-stand { font-size: 14px; color: var(--pom-stone-600); margin: 16px 0 0; }
+.vgl-karten { display: none; }
+.vgl-pk { background: #fff; border: 1px solid var(--pom-stone-300); border-radius: 20px; padding: 0 18px; }
+.vgl-pk.ist-wir { border: 2px solid var(--pom-olive); background: var(--pom-olive-tint); }
+.vgl-pk summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 0; min-height: 60px; }
+.vgl-pk summary::-webkit-details-marker { display: none; }
+.vgl-pk summary > div:first-child { flex: 1; min-width: 0; }
+.vgl-pk summary:focus-visible { outline: 3px solid var(--pom-olive); outline-offset: 2px; border-radius: 12px; }
+.vgl-pk[open] .unterseite-klapp-symbol svg path:last-child { transform: scaleY(0); }
+.vgl-pk dl { padding-bottom: 6px; }
+.vgl-pk h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--pom-ink); margin: 0; }
+.vgl-pk-haken { text-align: right; flex: none; }
+.vgl-pk-haken strong { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; color: var(--pom-ink); }
+.vgl-pk.ist-wir .vgl-pk-haken strong { color: var(--pom-olive-hover); }
+.vgl-pk-haken span { font-size: 12px; color: var(--pom-stone-600); }
+.vgl-pk dl { margin: 0; }
+.vgl-pk dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--pom-stone-200); }
+.vgl-pk.ist-wir dl > div { border-top-color: var(--pom-olive-tint-line); }
+.vgl-pk dt { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--pom-ink); }
+.vgl-pk dd { margin: 0; }
+.vgl-pk .vgl-zelle { flex-direction: row; align-items: flex-start; gap: 8px; }
+.vgl-pk .vgl-zelltext { padding-top: 3px; }
+/* Praxisprogramme: vier Spalten statt zwei. */
+.vgl-praxis tbody th { width: 22%; }
+.vgl-praxis tbody td { padding: 20px 16px; font-size: 15.5px; }
+.vgl-praxis tr.ist-wir th, .vgl-praxis tr.ist-wir td { background: var(--pom-olive-tint); }
+.vgl-praxis tr.ist-wir td { color: var(--pom-ink); font-weight: 600; }
+.vgl-praxis .vgl-unser { display: block; width: max-content; font-weight: 800; line-height: 1.4; }
+.vgl-zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; margin-top: 36px; align-items: start; }
+.vgl-zwei .unterseite-karte { height: auto; }
+.vgl-zwei .vgl-absatz { margin: 0 0 12px; }
+.vgl-zwei a { color: var(--pom-olive-hover); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.vgl-quellen { list-style: none; margin: 0; padding: 0; }
+.vgl-quellen li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--pom-stone-200); font-size: 15px; line-height: 1.5; color: var(--pom-slate-600); }
+.vgl-quellen li:first-child { border-top: 0; }
+.vgl-quellen strong { color: var(--pom-ink); font-weight: 600; }
+@media (max-width: 1100px) {
+  .vgl-tabelle-rahmen { display: none; }
+  .vgl-karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; align-items: start; }
+}
+@media (max-width: 760px) {
+  .vgl-karten { grid-template-columns: minmax(0, 1fr); }
+  .vgl-zahlen { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .vgl-zahl { padding: 18px 20px; }
+  .vgl-zahl strong { font-size: 32px; }
+  .vgl-lead { font-size: 17.5px; }
+  .vgl-zwei { grid-template-columns: minmax(0, 1fr); }
+  .vgl-quellen li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .vgl-praxis tbody td { padding: 8px 0 0; font-size: 15.5px; }
+  .vgl-praxis tbody td::before { content: attr(data-spalte) ": "; font-weight: 700; color: var(--pom-ink); }
+  .vgl-praxis tbody tr.ist-wir, .vgl-praxis tbody tr + tr.ist-wir { background: var(--pom-olive-tint); border: 2px solid var(--pom-olive); }
+  .vgl-praxis tbody th { width: auto; }
+}
