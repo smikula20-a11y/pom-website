@@ -20,6 +20,7 @@ const SEITEN: Record<string, string> = {
   '/einrichtungen': 'einrichtungen',
   '/uebungsplan-software': 'uebungsplan-software',
   '/uebungsplaene-verkaufen': 'uebungsplaene-verkaufen',
+  '/uebungsplan-software-vergleich': 'uebungsplan-software-vergleich',
   '/impressum': 'impressum',
   '/datenschutz': 'datenschutz',
   '/agb': 'agb',
