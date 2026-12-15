@@ -7,6 +7,10 @@
  *    Jede Angabe ist am `STAND` an der Quelle gelesen, die Adressen stehen in `quellen`.
  *  - Nichts gefunden = Zellart 'offen' („nicht angegeben“). Das zählt weder als Ja noch als Nein.
  *  - Keine Wertungen über andere („besser“, „schlechter“), keine Aussagen zur Wirkung bei Patient:innen.
+ *  - Überschriften dürfen deutlich für Place of Motion sprechen (Stefan 15.12.2026), aber nur mit Aussagen, die
+ *    aus der Tabelle folgen. „Das einzige österreichische der sieben“ stimmt nur, solange sophyapp und anoah bei
+ *    „dauerhaft kostenlos“ und „Endpreis“ ein Nein haben: beim Nachlesen mitprüfen.
+ *  - Auf der Seite „Punkte erfüllt“ schreiben, nicht „Haken“ (klingt nach „Haken an der Sache“, Stefan 15.12.2026).
  *  - Alle drei Monate nachlesen und `STAND` neu setzen. Veraltete Angaben über andere sind das Risiko.
  *  - Wellpoint steht bewusst nicht bei den Praxisprogrammen (Stefan 14.12.2026). */
 
@@ -15,12 +19,6 @@ import type { FrageAntwort } from './uebungsplanSoftware'
 export const STAND = { lang: '14. Dezember 2026', iso: '2026-12-14' } as const
 
 export const PFAD = '/uebungsplan-software-vergleich'
-
-export const kopf = {
-  eyebrow: 'Vergleich',
-  h1: 'Übungsplan-Software im Vergleich: Place of Motion und sechs Alternativen',
-  lead: 'Sieben Programme für Heimübungspläne in der Physiotherapie, Punkt für Punkt nebeneinander: Preis, Umsatzsteuer, Zugang für Patient:innen, Ausdruck, Verkauf, Datenort und Herkunft. Alle Angaben stammen von den Websites der Anbieter, mit Quelle und Datum.',
-} as const
 
 export type Zellart = 'ja' | 'nein' | 'teils' | 'offen' | 'text'
 export interface Zelle {
@@ -47,7 +45,7 @@ const offen: Zelle = { art: 'offen' }
 
 export interface Zeile {
   punkt: string
-  /** true = Zeile mit Ja oder Nein, zählt für die Summe der Haken. */
+  /** true = Zeile mit Ja oder Nein, zählt für die Summe der erfüllten Punkte. */
   zaehlt: boolean
   zellen: Zelle[]
 }
@@ -175,13 +173,23 @@ export const zeilen: Zeile[] = [
 ]
 
 export const zaehlbar = zeilen.filter((z) => z.zaehlt).length
-/** Haken je Programm: Zahl der Zeilen mit „Ja“. */
-export const haken = programme.map((_, i) => zeilen.filter((z) => z.zaehlt && z.zellen[i].art === 'ja').length)
+/** Erfüllte Punkte je Programm: Zahl der Zeilen mit „Ja“. */
+export const erfuellt = programme.map((_, i) => zeilen.filter((z) => z.zaehlt && z.zellen[i].art === 'ja').length)
+/** Höchster Wert unter den anderen Programmen. */
+const hoechsterAnderer = Math.max(...erfuellt.slice(1))
+
+export const kopf = {
+  eyebrow: 'Vergleich',
+  h1: `Übungsplan-Software im Vergleich: Place of Motion erfüllt ${erfuellt[0]} von ${zaehlbar} Punkten`,
+  lead: 'Place of Motion ist das einzige österreichische Programm der sieben mit einem dauerhaft kostenlosen Tarif, und es kommt keine Umsatzsteuer dazu. Hier siehst du alle sieben Punkt für Punkt nebeneinander, mit Quelle und Datum.',
+} as const
+
+export const tabelleH2 = `${erfuellt[0]} von ${zaehlbar} Punkten erfüllt, kein anderes Programm kommt über ${hoechsterAnderer}`
 
 export const zahlen = [
   {
-    zahl: `${haken[0]} von ${zaehlbar}`,
-    text: 'Haken für Place of Motion, mehr als jedes andere Programm in diesem Vergleich',
+    zahl: `${erfuellt[0]} von ${zaehlbar}`,
+    text: 'Punkten erfüllt, mehr als jedes andere Programm in diesem Vergleich',
   },
   { zahl: '0 €', text: 'zum Starten. BASIC bleibt kostenlos, ohne Ablaufdatum' },
   { zahl: '49 €', text: 'für PRO im Monat. Endpreis, es kommt keine Umsatzsteuer dazu' },
@@ -212,8 +220,8 @@ export const legende = [
 
 /** Praxisprogramme mit eingebauten oder angebundenen Übungsplänen. */
 export const praxis = {
-  h2: 'Du arbeitest schon mit einem Praxisprogramm?',
-  lead: 'Manche Praxisprogramme haben Übungspläne eingebaut oder angebunden. Place of Motion läuft neben jedem davon im Browser, ohne Schnittstelle und ohne Umstellung.',
+  h2: 'Place of Motion läuft neben jedem Praxisprogramm',
+  lead: 'Du arbeitest schon mit synaptos, treatsoft oder PTPM? Dann bleibt dort alles, wie es ist. Place of Motion öffnest du daneben im Browser, ohne Schnittstelle und ohne Umstellung.',
   spalten: ['Praxisprogramm', 'Übungspläne über', 'Was es kostet', 'Was Patient:innen brauchen'],
   zeilen: [
     {
@@ -245,6 +253,10 @@ export const praxis = {
 } as const
 
 export const fragen: FrageAntwort[] = [
+  {
+    frage: 'Welche Übungsplan-Software ist die beste für Physiotherapie in Österreich?',
+    antwort: `In diesem Vergleich erfüllt Place of Motion ${erfuellt[0]} von ${zaehlbar} Punkten, mehr als jedes andere der sieben Programme. Es ist das einzige österreichische darunter mit einem dauerhaft kostenlosen Tarif, und es kommt keine Umsatzsteuer dazu. Place of Motion ist unser eigenes Programm, die Punkte haben wir ausgewählt.`,
+  },
   {
     frage: 'Was kostet Übungsplan-Software für Physiotherapie in Österreich?',
     antwort:

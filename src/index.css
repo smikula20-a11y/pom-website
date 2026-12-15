@@ -1380,7 +1380,8 @@ section[id] { scroll-margin-top: 8px; }
 .vgl-legende li { display: inline-flex; align-items: center; gap: 8px; }
 .vgl-zeichen { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; }
 .vgl-zeichen--ja { background: var(--pom-olive-hover); color: #fff; }
-.vgl-zeichen--nein { background: var(--pom-stone-200); color: var(--pom-stone-600); }
+/* Rot wie in Stefans erstem Bild (15.12.2026). Nur für ein belegtes Nein, „nicht angegeben“ bleibt grau. */
+.vgl-zeichen--nein { background: #fde4e1; color: #c0392b; }
 .vgl-zeichen--teils { background: #fff; color: var(--pom-olive-hover); box-shadow: inset 0 0 0 2px var(--pom-olive); }
 .vgl-offen { font-size: 13.5px; color: var(--pom-stone-600); font-style: italic; }
 .vgl-zelle { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
@@ -1416,10 +1417,10 @@ section[id] { scroll-margin-top: 8px; }
 .vgl-pk[open] .unterseite-klapp-symbol svg path:last-child { transform: scaleY(0); }
 .vgl-pk dl { padding-bottom: 6px; }
 .vgl-pk h3 { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--pom-ink); margin: 0; }
-.vgl-pk-haken { text-align: right; flex: none; }
-.vgl-pk-haken strong { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; color: var(--pom-ink); }
-.vgl-pk.ist-wir .vgl-pk-haken strong { color: var(--pom-olive-hover); }
-.vgl-pk-haken span { font-size: 12px; color: var(--pom-stone-600); }
+.vgl-pk-summe { text-align: right; flex: none; }
+.vgl-pk-summe strong { display: block; font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; color: var(--pom-ink); }
+.vgl-pk.ist-wir .vgl-pk-summe strong { color: var(--pom-olive-hover); }
+.vgl-pk-summe span { font-size: 12px; color: var(--pom-stone-600); }
 .vgl-pk dl { margin: 0; }
 .vgl-pk dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--pom-stone-200); }
 .vgl-pk.ist-wir dl > div { border-top-color: var(--pom-olive-tint-line); }

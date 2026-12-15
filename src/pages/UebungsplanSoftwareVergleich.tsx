@@ -5,8 +5,8 @@ import { HaeufigeFragen, Textlink, UnterseiteH2 } from '../components/Unterseite
 import { FinalCta } from '../sections/MidSections'
 import {
   STAND,
+  erfuellt,
   fragen,
-  haken,
   kopf,
   korrektur,
   legende,
@@ -14,6 +14,7 @@ import {
   programme,
   quellen,
   regeln,
+  tabelleH2,
   vorteile,
   zaehlbar,
   zahlen,
@@ -79,7 +80,7 @@ export default function UebungsplanSoftwareVergleich() {
         <Container className="section">
           <Reveal>
             <Eyebrow>Kurz gesagt</Eyebrow>
-            <UnterseiteH2>Drei Dinge, die Place of Motion ausmachen</UnterseiteH2>
+            <UnterseiteH2>Drei Gründe für Place of Motion</UnterseiteH2>
           </Reveal>
           <div className="grid-3" style={{ marginTop: 36 }}>
             {vorteile.map((v, i) => (
@@ -102,7 +103,7 @@ export default function UebungsplanSoftwareVergleich() {
       <section style={{ background: 'var(--pom-stone-bg)' }}>
         <Container className="section" style={{ maxWidth: 1320 }}>
           <Eyebrow>Punkt für Punkt</Eyebrow>
-          <UnterseiteH2>Alle sieben Programme im Vergleich</UnterseiteH2>
+          <UnterseiteH2>{tabelleH2}</UnterseiteH2>
           <ul className="vgl-legende">
             {legende.map((l) => (
               <li key={l.art}>
@@ -143,10 +144,10 @@ export default function UebungsplanSoftwareVergleich() {
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row">Haken von {zaehlbar}</th>
+                  <th scope="row">Erfüllte Punkte von {zaehlbar}</th>
                   {programme.map((p, i) => (
                     <td key={p.name} className={p.wir ? 'ist-wir' : undefined}>
-                      <strong>{haken[i]}</strong>
+                      <strong>{erfuellt[i]}</strong>
                     </td>
                   ))}
                 </tr>
@@ -165,9 +166,9 @@ export default function UebungsplanSoftwareVergleich() {
                     <h3>{p.name}</h3>
                     <span className="vgl-sitz">{p.sitz}</span>
                   </div>
-                  <div className="vgl-pk-haken">
-                    <strong>{haken[i]}</strong>
-                    <span>von {zaehlbar} Haken</span>
+                  <div className="vgl-pk-summe">
+                    <strong>{erfuellt[i]}</strong>
+                    <span>von {zaehlbar} Punkten</span>
                   </div>
                   <span className="unterseite-klapp-symbol" aria-hidden="true">
                     <Plus size={18} strokeWidth={2.6} />
@@ -189,6 +190,7 @@ export default function UebungsplanSoftwareVergleich() {
           <p className="vgl-stand">
             Stand der Angaben: <time dateTime={STAND.iso}>{STAND.lang}</time>. Quellen und Regeln stehen weiter unten.
           </p>
+          <KnopfPaar stelle="vergleich-tabelle" style={{ marginTop: 30 }} />
         </Container>
       </section>
 
