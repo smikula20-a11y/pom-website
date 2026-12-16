@@ -305,9 +305,11 @@ export const startFragen: { frage: string; antwort: string; link?: { label: stri
       'Mit BASIC nutzt du die Übungsbibliothek mit Videos und gibst Pläne mit bis zu 5 Übungen per QR-Code, Link und Ausdruck weiter. PRO bringt dazu den KI-Entwurf, Vorlagen, dein Logo auf Plan und Ausdruck, eigene Videos und Unterlagen und den Verkauf mit Beleg. PRO kostet 49 € im Monat oder 490 € im Jahr.',
   },
   {
-    frage: 'Was macht der KI-Entwurf?',
+    // Seit 16.12.2026 für alle PRO-Konten der neue Planassistent (Vorgaben antippen statt Freitext,
+    // Schalter KI_ASSISTENT=alle). Begriffe wie in der App: Region, Ziel, Gerät, Zeit, Erfahrung, Position, Tauschen.
+    frage: 'Was macht der KI-Planassistent?',
     antwort:
-      'Du beschreibst in ein paar Sätzen, worum es geht. Die KI schlägt daraus einen Plan mit Übungen aus der Bibliothek vor. Du prüfst den Entwurf, änderst ihn und entscheidest, was deine Patient:innen bekommen.',
+      'Du tippst an, was der Plan abdecken soll: Region, Ziel und Gerät, auf Wunsch auch Zeit, Erfahrung und Position. Der Assistent schlägt daraus einen Plan mit Übungen aus der Bibliothek vor. Passt eine Übung nicht, tauschst du sie mit einem Tipp aus. Du prüfst den Vorschlag und entscheidest, was deine Patient:innen bekommen.',
   },
   {
     // Wortlaut Stefan 22.11.2026; geprüft an Lang S, McLelland C, MacDonald D, Hamilton DF:
