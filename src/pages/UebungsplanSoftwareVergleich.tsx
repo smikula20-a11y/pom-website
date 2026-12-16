@@ -1,7 +1,8 @@
-import { Check, Minus, Plus, X } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { KnopfPaar } from '../components/KnopfPaar'
 import { Container, Eyebrow, Reveal } from '../components/primitives'
 import { HaeufigeFragen, Textlink, UnterseiteH2 } from '../components/Unterseite'
+import { Zeichen, ZellInhalt } from '../components/Vergleichszelle'
 import { FinalCta } from '../sections/MidSections'
 import {
   STAND,
@@ -19,8 +20,6 @@ import {
   zaehlbar,
   zahlen,
   zeilen,
-  type Zellart,
-  type Zelle,
 } from '../content/vergleich'
 
 /** Seite „Übungsplan-Software im Vergleich“ (Entwurf 14.12.2026, Aussehen nach Stefans Bildern Fassung 3).
@@ -28,29 +27,6 @@ import {
  *  Die große Tabelle gibt es zweimal im HTML: am PC als Tabelle, am Handy als eine Karte pro Programm
  *  (jeweils per CSS ein- und ausgeblendet). Ja, Nein und Teilweise stehen immer auch als Text da,
  *  für Vorleseprogramme und für Suchmaschinen. */
-
-const wort: Record<Zellart, string> = { ja: 'Ja', nein: 'Nein', teils: 'Teilweise', offen: 'Nicht angegeben', text: '' }
-
-function Zeichen({ art }: { art: Zellart }) {
-  if (art === 'text') return null
-  if (art === 'offen') return <span className="vgl-offen">nicht angegeben</span>
-  const Icon = art === 'ja' ? Check : art === 'nein' ? X : Minus
-  return (
-    <span className={`vgl-zeichen vgl-zeichen--${art}`}>
-      <Icon size={14} strokeWidth={3.2} aria-hidden="true" />
-      <span className="vgl-nur-vorlesen">{wort[art]}</span>
-    </span>
-  )
-}
-
-function ZellInhalt({ zelle }: { zelle: Zelle }) {
-  return (
-    <span className={`vgl-zelle vgl-zelle--${zelle.art}`}>
-      <Zeichen art={zelle.art} />
-      {zelle.text && <span className="vgl-zelltext">{zelle.text}</span>}
-    </span>
-  )
-}
 
 export default function UebungsplanSoftwareVergleich() {
   return (
@@ -75,14 +51,14 @@ export default function UebungsplanSoftwareVergleich() {
         </Container>
       </section>
 
-      {/* 2 · Drei Vorteile */}
+      {/* 2 · Vier Vorteile */}
       <section style={{ background: '#fff' }}>
         <Container className="section">
           <Reveal>
             <Eyebrow>Kurz gesagt</Eyebrow>
-            <UnterseiteH2>Drei Gründe für Place of Motion</UnterseiteH2>
+            <UnterseiteH2>Vier Gründe für Place of Motion</UnterseiteH2>
           </Reveal>
-          <div className="grid-3" style={{ marginTop: 36 }}>
+          <div className="grid-2" style={{ marginTop: 36 }}>
             {vorteile.map((v, i) => (
               <Reveal key={v.titel} delay={i * 0.08} style={{ height: '100%' }}>
                 <div className="unterseite-karte">
@@ -237,6 +213,7 @@ export default function UebungsplanSoftwareVergleich() {
               </tbody>
             </table>
           </div>
+          <Textlink href="/physiotherapie-software" label="Praxisprogramme für Physiotherapie im Überblick" />
         </Container>
       </section>
 

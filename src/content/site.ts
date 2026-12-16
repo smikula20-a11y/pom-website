@@ -504,6 +504,7 @@ export const footer = {
   pages: [
     { label: 'Übungsplan-Software', href: '/uebungsplan-software' },
     { label: 'Software-Vergleich', href: '/uebungsplan-software-vergleich' },
+    { label: 'Physiotherapie-Software', href: '/physiotherapie-software' },
     { label: 'Übungspläne verkaufen', href: '/uebungsplaene-verkaufen' },
     { label: 'Für Einrichtungen', href: '/einrichtungen' },
   ],

@@ -205,6 +205,8 @@ export default function UebungsplanSoftware() {
             </table>
           </div>
           <Textlink href="/uebungsplan-software-vergleich" label="Place of Motion und sechs Alternativen im Vergleich" />
+          <br />
+          <Textlink href="/physiotherapie-software" label="Praxisprogramme für Physiotherapie im Überblick" />
         </Container>
       </section>
 

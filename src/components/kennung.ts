@@ -21,6 +21,7 @@ const SEITEN: Record<string, string> = {
   '/uebungsplan-software': 'uebungsplan-software',
   '/uebungsplaene-verkaufen': 'uebungsplaene-verkaufen',
   '/uebungsplan-software-vergleich': 'uebungsplan-software-vergleich',
+  '/physiotherapie-software': 'physiotherapie-software',
   '/impressum': 'impressum',
   '/datenschutz': 'datenschutz',
   '/agb': 'agb',

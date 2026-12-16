@@ -4,6 +4,7 @@
 import { alleFragen, kopf } from './uebungsplanSoftware'
 import { startFragen } from './site'
 import { STAND, fragen as vergleichFragen, kopf as vergleichKopf } from './vergleich'
+import { STAND as ueberblickStand, fragen as ueberblickFragen, kopf as ueberblickKopf } from './physiotherapieSoftware'
 
 export const SITE_URL = 'https://placeofmotion.com'
 
@@ -22,6 +23,11 @@ export const seiten = {
     title: 'Übungsplan-Software im Vergleich: 7 Programme für Physiotherapie | Place of Motion',
     description:
       'Place of Motion, Kinmo, Physiopass, Physitrack, Wibbi, sophyapp und anoah im Vergleich: Preis, Umsatzsteuer, App für Patient:innen, Ausdruck, Datenort. Mit Quellen.',
+  },
+  '/physiotherapie-software': {
+    title: 'Physiotherapie-Software in Österreich: Welches Programm wofür? | Place of Motion',
+    description:
+      'synaptos, treatsoft, appointmed, PTPM und Latido im Überblick: Preis, WAHonline, Kassenabrechnung, Übungspläne. Dazu Place of Motion. Mit Quellen.',
   },
   '/uebungsplaene-verkaufen': {
     title: 'Übungspläne als Selbstzahlerleistung verkaufen | Place of Motion',
@@ -85,6 +91,28 @@ export const organisation = {
  *  /uebungsplan-software: Fragen und Antworten wortgleich zum sichtbaren Text, dazu ein Steckbrief
  *  der Software mit den beiden Tarifen. Keine Bewertungen, keine Kundenzahlen. */
 export const strukturierteDaten: Partial<Record<Seitenpfad, object[]>> = {
+  '/physiotherapie-software': [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: ueberblickKopf.h1,
+      url: `${SITE_URL}/physiotherapie-software`,
+      description: ueberblickKopf.lead,
+      inLanguage: 'de-AT',
+      dateModified: ueberblickStand.iso,
+      publisher: { '@type': 'Organization', name: 'Place of Motion', url: `${SITE_URL}/` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: 'de-AT',
+      mainEntity: ueberblickFragen.map((f) => ({
+        '@type': 'Question',
+        name: f.frage,
+        acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+      })),
+    },
+  ],
   '/uebungsplan-software-vergleich': [
     {
       '@context': 'https://schema.org',

@@ -351,7 +351,14 @@ export function Founder() {
 }
 
 /* ---------------- Final-CTA (Olive-Band) ---------------- */
-export function FinalCta() {
+/** Schlussband. Überschrift und Satz darunter kann eine Unterseite selbst setzen. */
+export function FinalCta({
+  heading = finalCta.heading,
+  text = finalCta.transparency,
+}: {
+  heading?: string
+  text?: string
+}) {
   return (
     <section id="final-cta" className="pom-band-olive-gradient">
       <Container className="section" style={{ maxWidth: 760, textAlign: 'center' }}>
@@ -359,7 +366,7 @@ export function FinalCta() {
           <div className="pom-band-eyebrow" style={{ marginBottom: 16 }}>
             {finalCta.eyebrow}
           </div>
-          <H2 onOlive>{finalCta.heading}</H2>
+          <H2 onOlive>{heading}</H2>
           <p
             style={{
               fontFamily: 'var(--font-sans)',
@@ -371,7 +378,7 @@ export function FinalCta() {
               textWrap: 'pretty',
             }}
           >
-            {finalCta.transparency}
+            {text}
           </p>
           <KnopfPaar stelle="schluss" mitte aufOlive style={{ marginTop: 32 }} />
           <p className="final-reden">
