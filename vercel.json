@@ -26,6 +26,15 @@
 
     { "source": "/kliniken", "destination": "/einrichtungen", "permanent": true },
 
+    { "source": "/preise-pakete", "destination": "/#preise", "permanent": true },
+    { "source": "/fragen-antworten", "destination": "/", "permanent": true },
+    { "source": "/ueber-mich", "destination": "/#gruender", "permanent": true },
+    { "source": "/anmeldung", "destination": "https://app.placeofmotion.com", "permanent": true },
+    { "source": "/videobibliothek", "destination": "/uebungsplan-software", "permanent": true },
+    { "source": "/videobibliothek/:path*", "destination": "/uebungsplan-software", "permanent": true },
+    { "source": "/physiotherapie", "destination": "https://therapiewelzenegg.at", "permanent": true },
+    { "source": "/online-termin-buchen", "destination": "https://therapiewelzenegg.at", "permanent": true },
+
     { "source": "/kontakt", "destination": "/#kontakt", "permanent": true },
     { "source": "/termin", "destination": "/#final-cta", "permanent": true },
 
