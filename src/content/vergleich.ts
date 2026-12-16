@@ -6,6 +6,8 @@
  *  - Über andere Programme steht hier nur, was der Anbieter selbst auf seiner Website schreibt.
  *    Jede Angabe ist am `STAND` an der Quelle gelesen, die Adressen stehen in `quellen`.
  *  - Nichts gefunden = Zellart 'offen' („nicht angegeben“). Das zählt weder als Ja noch als Nein.
+ *  - Ja = dabei. Braucht es einen bestimmten Tarif, steht er daneben, für uns gleich wie für die anderen.
+ *    Teilweise = nur gegen Aufpreis, erst für größere Teams oder nur ein Teil davon (15.12.2026).
  *  - Keine Wertungen über andere („besser“, „schlechter“), keine Aussagen zur Wirkung bei Patient:innen.
  *  - Überschriften dürfen deutlich für Place of Motion sprechen (Stefan 15.12.2026), aber nur mit Aussagen, die
  *    aus der Tabelle folgen. „Das einzige österreichische der sieben“ stimmt nur, solange sophyapp und anoah bei
@@ -16,7 +18,7 @@
 
 import type { FrageAntwort } from './uebungsplanSoftware'
 
-export const STAND = { lang: '14. Dezember 2026', iso: '2026-12-14' } as const
+export const STAND = { lang: '15. Dezember 2026', iso: '2026-12-15' } as const
 
 export const PFAD = '/uebungsplan-software-vergleich'
 
@@ -37,10 +39,12 @@ export const programme = [
   { name: 'anoah', sitz: 'Wien, Österreich', wir: false },
 ] as const
 
+/** Zahl und € nie trennen. */
+const fest = (s: string) => s.replace(/(\d) €/g, '$1\u00a0€')
 const ja = (text?: string): Zelle => ({ art: 'ja', text })
 const nein = (text?: string): Zelle => ({ art: 'nein', text })
-const teils = (text: string): Zelle => ({ art: 'teils', text })
-const text = (t: string): Zelle => ({ art: 'text', text: t })
+const teils = (text: string): Zelle => ({ art: 'teils', text: fest(text) })
+const text = (t: string): Zelle => ({ art: 'text', text: fest(t) })
 const offen: Zelle = { art: 'offen' }
 
 export interface Zeile {
@@ -98,7 +102,17 @@ export const zeilen: Zeile[] = [
   {
     punkt: 'Plan auch als Ausdruck',
     zaehlt: true,
-    zellen: [ja('mit QR-Code'), offen, ja('mit QR-Code'), ja('mit QR-Code'), ja(), offen, offen],
+    zellen: [ja('mit QR-Code'), offen, ja('mit QR-Code'), ja('mit QR-Code'), ja(), ja('zum Mitgeben'), offen],
+  },
+  {
+    punkt: 'Fertige Aufklärungsvideos für Patient:innen',
+    zaehlt: true,
+    zellen: [ja('in jedem Tarif'), offen, offen, ja('kurze Lernvideos'), offen, offen, offen],
+  },
+  {
+    punkt: 'Eigene PDFs mitgeben, z. B. Merkblätter',
+    zaehlt: true,
+    zellen: [ja('in PRO'), offen, offen, ja('Lehrvideos und PDFs'), ja('Dokumente und Formulare'), offen, offen],
   },
   {
     punkt: 'Pläne verkaufen, Beleg im eigenen Namen',
@@ -148,11 +162,11 @@ export const zeilen: Zeile[] = [
     punkt: 'Eigenes Logo am Plan',
     zaehlt: true,
     zellen: [
-      teils('in PRO'),
+      ja('in PRO'),
       ja('in jedem Tarif'),
       ja('auch im Gratis-Tarif'),
       teils('Branding für Unternehmen'),
-      teils('ab PRO'),
+      ja('ab PRO'),
       teils('ab 10 Therapeut:innen'),
       teils('199 € einmalig'),
     ],
@@ -205,6 +219,10 @@ export const vorteile = [
     text: 'QR-Code scannen oder Link öffnen, der Plan öffnet sich im Browser. Ohne App, ohne Konto und ohne Passwort. Wer kein Smartphone hat, bekommt den Ausdruck.',
   },
   {
+    titel: 'Aufklärung und PDFs im selben Plan',
+    text: 'Fertige Aufklärungsvideos zu Rückenschmerz, Nocebo-Effekt und Heben legst du mit einem Klick dazu. Mit PRO gibst du auch eigene Merkblätter als PDF mit.',
+  },
+  {
     titel: 'Du kannst Pläne verkaufen',
     text: 'Mit PRO gibst du einen Plan auch gegen Bezahlung weiter. Die App erstellt den Beleg in deinem Namen, das Geld geht direkt an dich.',
     link: { label: 'Übungspläne verkaufen', href: '/uebungsplaene-verkaufen' },
@@ -212,8 +230,8 @@ export const vorteile = [
 ] as const
 
 export const legende = [
-  { art: 'ja' as Zellart, text: 'Ja, laut Website des Anbieters' },
-  { art: 'teils' as Zellart, text: 'Teilweise oder nur in einem Tarif' },
+  { art: 'ja' as Zellart, text: 'Ja, laut Website des Anbieters. Braucht es einen bestimmten Tarif, steht er dabei' },
+  { art: 'teils' as Zellart, text: 'Teilweise, gegen Aufpreis oder erst für größere Teams' },
   { art: 'nein' as Zellart, text: 'Nein, laut Website des Anbieters' },
   { art: 'offen' as Zellart, text: 'Nicht angegeben: auf der Website nichts dazu gefunden' },
 ]
@@ -340,6 +358,8 @@ export const quellen: { name: string; links: { label: string; href: string }[] }
       { label: 'Kosten', href: 'https://support.physitrack.com/de/article/159-how-much-does-physitrack-cost' },
       { label: 'Sicherheit', href: 'https://www.physitrack.com/de/security' },
       { label: 'PhysiApp', href: 'https://www.physiapp.com/' },
+      { label: 'Lernvideos', href: 'https://www.physitrack.com/de/educational-modules' },
+      { label: 'Funktionen', href: 'https://www.physitrack.com/de/features' },
     ],
   },
   {
@@ -348,6 +368,7 @@ export const quellen: { name: string; links: { label: string; href: string }[] }
       { label: 'Preise', href: 'https://wibbi.de/preise' },
       { label: 'Programme erstellen', href: 'https://wibbi.de/programme-erstellen' },
       { label: 'Selbstzahler-Angebote', href: 'https://wibbi.de/selbstzahler-angebote' },
+      { label: 'Erste Schritte', href: 'https://wibbi.de/starterguide' },
       { label: 'Datenschutz', href: 'https://wibbi.de/datenschutz' },
     ],
   },
@@ -355,6 +376,7 @@ export const quellen: { name: string; links: { label: string; href: string }[] }
     name: 'sophyapp',
     links: [
       { label: 'Startseite', href: 'https://www.sophyapp.com/' },
+      { label: 'Software', href: 'https://www.sophyapp.com/software/' },
       { label: 'Preise', href: 'https://www.sophyapp.com/app-preise/' },
       { label: 'Impressum', href: 'https://www.sophyapp.com/impressum-datenschutz/' },
     ],
