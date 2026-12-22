@@ -3,7 +3,7 @@
  *  jedem Seitenwechsel. Hauptadresse ist placeofmotion.com (www leitet dorthin um). */
 import { alleFragen, kopf } from './uebungsplanSoftware'
 import { startFragen } from './site'
-import { STAND, fragen as vergleichFragen, kopf as vergleichKopf } from './vergleich'
+import { NACHTRAG, fragen as vergleichFragen, kopf as vergleichKopf } from './vergleich'
 import { STAND as ueberblickStand, fragen as ueberblickFragen, kopf as ueberblickKopf } from './physiotherapieSoftware'
 
 export const SITE_URL = 'https://placeofmotion.com'
@@ -121,7 +121,7 @@ export const strukturierteDaten: Partial<Record<Seitenpfad, object[]>> = {
       url: `${SITE_URL}/uebungsplan-software-vergleich`,
       description: vergleichKopf.lead,
       inLanguage: 'de-AT',
-      dateModified: STAND.iso,
+      dateModified: NACHTRAG.iso,
       publisher: { '@type': 'Organization', name: 'Place of Motion', url: `${SITE_URL}/` },
     },
     {

@@ -5,6 +5,7 @@ import { HaeufigeFragen, Textlink, UnterseiteH2 } from '../components/Unterseite
 import { Zeichen, ZellInhalt } from '../components/Vergleichszelle'
 import { FinalCta } from '../sections/MidSections'
 import {
+  NACHTRAG,
   STAND,
   erfuellt,
   fragen,
@@ -164,7 +165,8 @@ export default function UebungsplanSoftwareVergleich() {
             ))}
           </div>
           <p className="vgl-stand">
-            Stand der Angaben: <time dateTime={STAND.iso}>{STAND.lang}</time>. Quellen und Regeln stehen weiter unten.
+            Stand der Angaben: <time dateTime={STAND.iso}>{STAND.lang}</time>. {NACHTRAG.text}{' '}
+            <time dateTime={NACHTRAG.iso}>{NACHTRAG.lang}</time>. Quellen und Regeln stehen weiter unten.
           </p>
           <KnopfPaar stelle="vergleich-tabelle" style={{ marginTop: 30 }} />
         </Container>
@@ -265,7 +267,8 @@ export default function UebungsplanSoftwareVergleich() {
                 ))}
               </ul>
               <p className="vgl-stand" style={{ marginTop: 14 }}>
-                Alle Seiten abgerufen am <time dateTime={STAND.iso}>{STAND.lang}</time>.
+                Alle Seiten abgerufen am <time dateTime={STAND.iso}>{STAND.lang}</time>. {NACHTRAG.text}{' '}
+                <time dateTime={NACHTRAG.iso}>{NACHTRAG.lang}</time>.
               </p>
             </div>
           </div>
