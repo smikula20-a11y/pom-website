@@ -20,6 +20,14 @@ import type { FrageAntwort } from './uebungsplanSoftware'
 
 export const STAND = { lang: '15. Dezember 2026', iso: '2026-12-15' } as const
 
+/** Zwischen zwei vollen Durchgängen nachgelesen und ausgebessert. Beim nächsten vollen Durchgang `STAND` neu setzen
+ *  und diesen Hinweis entfernen. */
+export const NACHTRAG = {
+  text: 'Physiopass und Physitrack beim Punkt „weder App noch Konto“ neu geprüft am',
+  lang: '22. Dezember 2026',
+  iso: '2026-12-22',
+} as const
+
 export const PFAD = '/uebungsplan-software-vergleich'
 
 export type Zellart = 'ja' | 'nein' | 'teils' | 'offen' | 'text'
@@ -92,8 +100,8 @@ export const zeilen: Zeile[] = [
     zellen: [
       ja('QR-Code oder Link'),
       ja('Link im Browser'),
-      teils('kein Konto nötig, fürs Handy gibt es eine App'),
-      teils('Zugangscode, App oder Browser'),
+      ja('QR-Code oder Link'),
+      teils('nur mit EasyLink, ohne eigene Übungen'),
       nein('Benutzername und Passwort'),
       nein('Registrierung nötig'),
       offen,
@@ -231,7 +239,7 @@ export const vorteile = [
 
 export const legende = [
   { art: 'ja' as Zellart, text: 'Ja, laut Website des Anbieters. Braucht es einen bestimmten Tarif, steht er dabei' },
-  { art: 'teils' as Zellart, text: 'Teilweise, gegen Aufpreis oder erst für größere Teams' },
+  { art: 'teils' as Zellart, text: 'Teilweise, gegen Aufpreis, erst für größere Teams oder nur für einen Teil' },
   { art: 'nein' as Zellart, text: 'Nein, laut Website des Anbieters' },
   { art: 'offen' as Zellart, text: 'Nicht angegeben: auf der Website nichts dazu gefunden' },
 ]
@@ -283,7 +291,7 @@ export const fragen: FrageAntwort[] = [
   {
     frage: 'Bei welcher Software brauchen Patient:innen keine App und kein Konto?',
     antwort:
-      'Bei Place of Motion und Kinmo öffnet sich der Plan über einen Link oder QR-Code im Browser, ohne App und ohne Konto. Physiopass schreibt, dass Patient:innen kein Konto brauchen, und bietet eine App fürs Handy an. Bei Physitrack geben Patient:innen einen Zugangscode ein, in der App oder im Browser. Bei Wibbi legen sie Benutzername und Passwort fest, bei sophyapp registrieren sie sich.',
+      'Bei Place of Motion, Kinmo und Physiopass öffnet sich der Plan über einen Link oder QR-Code, ohne App und ohne Konto. Physiopass bietet zusätzlich eine App fürs Handy an. Bei Physitrack melden sich Patient:innen mit Programmcode und Geburtsjahr an, in der App oder im Browser. Aktiviert die Therapeut:in dort EasyLink, geht es auch ohne App und ohne Anmeldung, dann aber nur mit den Inhalten von Physitrack und nicht mit eigenen Übungen. Bei Wibbi legen sie Benutzername und Passwort fest, bei sophyapp registrieren sie sich.',
   },
   {
     frage: 'Welche Übungsplan-Software kommt aus Österreich?',
@@ -358,6 +366,7 @@ export const quellen: { name: string; links: { label: string; href: string }[] }
       { label: 'Kosten', href: 'https://support.physitrack.com/de/article/159-how-much-does-physitrack-cost' },
       { label: 'Sicherheit', href: 'https://www.physitrack.com/de/security' },
       { label: 'PhysiApp', href: 'https://www.physiapp.com/' },
+      { label: 'EasyLink', href: 'https://support.physitrack.com/de/article/2005-physiapp-easylink' },
       { label: 'Lernvideos', href: 'https://www.physitrack.com/de/educational-modules' },
       { label: 'Funktionen', href: 'https://www.physitrack.com/de/features' },
     ],
