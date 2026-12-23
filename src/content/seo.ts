@@ -12,7 +12,7 @@ export const seiten = {
   '/': {
     // Wortlaut aus der Suchbegriff-Auswertung vom 23.12.2026 (Notion, Gesamtbericht Suchbegriffe):
     // Name vorne, weil fast alle nach „Place of Motion“ suchen; dazu die Wörter der Therapeut:innen.
-    title: 'Place of Motion - Übungspläne mit Video für Physiotherapie',
+    title: 'Place of Motion - Übungspläne für Physio- und Ergotherapie',
     description:
       'Stell Heimübungen zu einem Plan mit Video zusammen und gib ihn per QR-Code, Link oder Ausdruck mit. Patient:innen brauchen keine App. Kostenlos starten.',
   },
