@@ -129,6 +129,13 @@ export const tarife = [
 
 export const fragen: FrageAntwort[] = [
   {
+    // Suchbegriff-Auswertung 23.12.2026: So fragen Therapeut:innen selbst („Übungsprogramm“).
+    frage: 'Mit welcher Software kann ich Übungsprogramme für Patient:innen zusammenstellen?',
+    antwort:
+      'Zum Beispiel mit Place of Motion. Du wählst Übungen mit Video aus der Bibliothek, legst Dosierung und Hinweise fest und gibst das Übungsprogramm per QR-Code, Link oder Ausdruck mit. Deine Patient:innen öffnen es am Handy im Browser, ohne App und ohne Konto.',
+    link: { label: 'Programme im Vergleich', href: '/uebungsplan-software-vergleich' },
+  },
+  {
     frage: 'Brauchen meine Patient:innen eine App?',
     antwort:
       'Nein. Sie öffnen den Plan über den QR-Code oder den Link im Browser am Handy, ohne Konto und ohne Passwort.',
