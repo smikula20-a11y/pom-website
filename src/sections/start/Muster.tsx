@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { ausschnitt, uebung, type Uebung } from '../../content/uebungen'
 import type { Auftritt } from './logo'
-import { QrCode } from './Zeichen'
+import { dosis, type PlanUebung } from './plan'
+import { usePlanAdresse } from './planAdresse'
+import { QrCode } from './QrCode'
 
 /** Bild einer Übung mit Start und Ende, aus dem Bilderbogen. */
 export function UebungsBild({ uebung: u }: { uebung: Uebung }) {
@@ -19,7 +21,7 @@ export function praxisFarbe(farbe: string): CSSProperties {
 }
 
 /** Zeichen der erfundenen Praxis Ahornblick. */
-function Ahornblatt() {
+export function Ahornblatt() {
   return (
     <svg viewBox="0 0 40 40" aria-hidden="true">
       <path d="M20 38C11 30 11 13 20 2c9 11 9 28 0 36z" />
@@ -55,14 +57,14 @@ function LogoAmBlatt({ auftritt }: { auftritt: Auftritt }) {
   )
 }
 
-export interface PlanZeile {
-  uebung: Uebung
-  name: string
-  dosis: string
+/** Eine Übung am Ausdruck. Ein kürzerer Name ersetzt den aus der Bibliothek. */
+export interface PlanZeile extends PlanUebung {
+  name?: string
 }
 
 /** Der Ausdruck: echtes A4 (210 zu 297), alle Maße in --e, einem Bruchteil der Bühnenbreite. */
 export function Blatt({ auftritt, zeilen }: { auftritt: Auftritt; zeilen: PlanZeile[] }) {
+  const adresse = usePlanAdresse(zeilen, auftritt)
   return (
     <div className="a4">
       <div className="a4-k">
@@ -80,10 +82,10 @@ export function Blatt({ auftritt, zeilen }: { auftritt: Auftritt; zeilen: PlanZe
           <div className="a4-z" key={z.uebung.id}>
             <UebungsBild uebung={z.uebung} />
             <div>
-              <b>{z.name}</b>
+              <b>{z.name ?? z.uebung.name}</b>
               <span>
                 <small>Dosierung</small>
-                {z.dosis}
+                {dosis(z)}
               </span>
             </div>
           </div>
@@ -94,7 +96,7 @@ export function Blatt({ auftritt, zeilen }: { auftritt: Auftritt; zeilen: PlanZe
           <b>Alle Videos am Handy</b>
           <p>Mit der Handykamera scannen. Ohne App, ohne Konto.</p>
         </div>
-        <QrCode />
+        <QrCode adresse={adresse} />
       </div>
     </div>
   )
@@ -153,7 +155,13 @@ export function HandyZeile({ uebung: u, name }: { uebung: Uebung; name: string }
 
 /** Der Musterplan oben auf der Seite und in Schritt 2. */
 export const MUSTERPLAN: (PlanZeile & { kurz: string })[] = [
-  { uebung: uebung('a218'), name: 'Bird Dog im Vierfüßlerstand', kurz: 'Bird Dog', dosis: '3 Sätze, 10 Wdh.' },
-  { uebung: uebung('a86'), name: 'Schultermobilisation mit Stab', kurz: 'Schultermobilisation', dosis: '3 Sätze, 12 Wdh.' },
-  { uebung: uebung('a209'), name: 'Einbeinige Brücke', kurz: 'Einbeinige Brücke', dosis: '3 Sätze, 10 Wdh.' },
+  { uebung: uebung('a218'), kurz: 'Bird Dog', saetze: 3, wiederholungen: 10 },
+  {
+    uebung: uebung('a86'),
+    name: 'Schultermobilisation mit Stab',
+    kurz: 'Schultermobilisation',
+    saetze: 3,
+    wiederholungen: 12,
+  },
+  { uebung: uebung('a209'), kurz: 'Einbeinige Brücke', saetze: 3, wiederholungen: 10 },
 ]

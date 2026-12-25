@@ -3,7 +3,9 @@ import { uebung } from '../../content/uebungen'
 import { AnhaltenKnopf, Film } from './Film'
 import { BEISPIEL_PRAXIS } from './logo'
 import { Blatt, Handy, MUSTERPLAN, UebungsBild, praxisFarbe } from './Muster'
-import { HakenRund, PlusRund, QrCode } from './Zeichen'
+import { usePlanAdresse } from './planAdresse'
+import { QrCode } from './QrCode'
+import { HakenRund, PlusRund } from './Zeichen'
 
 const KACHELN = [
   { uebung: uebung('a144'), name: 'Brücke mit Loop', drin: true },
@@ -25,6 +27,7 @@ function Beschreibung({ nr, titel, children }: { nr: number; titel: string; chil
 
 /** Drei Schritte mit echtem Video: antippen, mitgeben, zuhause mitmachen. */
 export function Schritte() {
+  const beispielplan = usePlanAdresse(MUSTERPLAN, BEISPIEL_PRAXIS)
   return (
     <section className="w abstand schritte" id="so-funktionierts">
       <h2>Drei Schritte von der Praxis ins Wohnzimmer.</h2>
@@ -69,7 +72,7 @@ export function Schritte() {
             <Blatt auftritt={BEISPIEL_PRAXIS} zeilen={MUSTERPLAN} />
             <Handy className="kam">
               <div className="kam-b">
-                <QrCode />
+                <QrCode adresse={beispielplan} />
                 <svg className="scan-e" viewBox="0 0 100 100">
                   <path d="M1 17V7a6 6 0 0 1 6-6h10M83 1h10a6 6 0 0 1 6 6v10M99 83v10a6 6 0 0 1-6 6H83M17 99H7a6 6 0 0 1-6-6V83" />
                 </svg>

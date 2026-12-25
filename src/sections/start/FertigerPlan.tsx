@@ -3,6 +3,8 @@ import { KnopfLink } from './Knoepfe'
 import { OHNE_LOGO, type Auftritt } from './logo'
 import { Blatt, Handy, HandyKopf, HandyZeile, praxisFarbe } from './Muster'
 import { anzahlUebungen, type PlanZustand } from './plan'
+import { usePlanAdresse } from './planAdresse'
+import { QrCode } from './QrCode'
 
 /** Der fertige Plan auf Papier und am Handy, daneben die zwei Wege in die App. */
 export function FertigerPlan({
@@ -16,15 +18,13 @@ export function FertigerPlan({
 }) {
   const auftritt = eigener ?? OHNE_LOGO
   const { dauer } = plan
+  const adresse = usePlanAdresse(plan.zeilen, auftritt)
   return (
     <div className="bau bau-f">
       <div className="schau" style={praxisFarbe(auftritt.farbe)}>
         <div className="b-in">
           <div className="b-blatt">
-            <Blatt
-              auftritt={auftritt}
-              zeilen={plan.uebungen.map((u) => ({ uebung: u, name: u.name, dosis: plan.dosis }))}
-            />
+            <Blatt auftritt={auftritt} zeilen={plan.zeilen} />
           </div>
           <div className="b-tel">
             <Handy>
@@ -43,6 +43,22 @@ export function FertigerPlan({
             ? `So sieht dein Plan mit PRO aus: am Handy und auf Papier, beides mit deinem ${eigener.art === 'bild' ? 'Logo' : 'Namen'}.`
             : 'So bekommt ihn deine Patient:in: am Handy oder auf Papier.'}
         </p>
+        <div className="scan">
+          <QrCode adresse={adresse} beschreibung="QR-Code, der diesen Plan am Handy öffnet" />
+          <div>
+            <b>Scann den Code mit deinem Handy.</b>
+            <p>Dein Plan öffnet sich sofort, so wie bei deinen Patient:innen.</p>
+            <a className="k k-oliv" href={adresse} target="_blank" rel="noopener">
+              Meinen Plan öffnen
+            </a>
+            <a className="weg-l" href={adresse} target="_blank" rel="noopener">
+              Hier am Bildschirm öffnen
+            </a>
+          </div>
+        </div>
+        {eigener?.art === 'bild' && (
+          <p className="scan-h">Dein Logo bleibt in diesem Browser. Am Handy stehen dein Name und deine Farbe.</p>
+        )}
         {!eigener && (
           <button type="button" className="weg-l logo-dazu" onClick={mitLogo}>
             Mit deinem Logo ansehen

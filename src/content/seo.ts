@@ -73,6 +73,12 @@ export const seiten = {
 
 export type Seitenpfad = keyof typeof seiten
 
+/** Der Plan hinter dem QR-Code der Startseite (nicht im Index, nicht in der Sitemap). */
+export const planAmHandy = {
+  title: 'Dein Übungsplan | Place of Motion',
+  description: 'Probeplan mit Übungsvideos, zusammengestellt auf placeofmotion.com.',
+} as const
+
 /** Für unbekannte Adressen (404.html, nicht im Index). */
 export const nichtGefunden = {
   title: 'Seite nicht gefunden | Place of Motion',

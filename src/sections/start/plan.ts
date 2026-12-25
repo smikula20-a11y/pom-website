@@ -4,6 +4,24 @@ import { uebung, type Uebung } from '../../content/uebungen'
 /** Grenze von BASIC (App.tsx PERMISSIONS, maxLessons). */
 export const MAX_UEBUNGEN = 5
 
+export const GRENZEN = { saetze: { min: 1, max: 6 }, wiederholungen: { min: 1, max: 30 } } as const
+
+export interface PlanUebung {
+  uebung: Uebung
+  saetze: number
+  wiederholungen: number
+}
+
+export function dosis({ saetze, wiederholungen }: Pick<PlanUebung, 'saetze' | 'wiederholungen'>): string {
+  return `${saetze} ${saetze === 1 ? 'Satz' : 'Sätze'}, ${wiederholungen} Wdh.`
+}
+
+/** Für Patient:innen ohne Abkürzung. */
+export function dosisAusgeschrieben({ saetze, wiederholungen }: Pick<PlanUebung, 'saetze' | 'wiederholungen'>): string {
+  const wdh = wiederholungen === 1 ? 'Wiederholung' : 'Wiederholungen'
+  return `${saetze} ${saetze === 1 ? 'Satz' : 'Sätze'}, ${wiederholungen} ${wdh}`
+}
+
 /** Der Plan im Baukasten samt Stoppuhr: Sie startet beim ersten Tippen und endet beim Fertigstellen. */
 export function usePlan() {
   const [uebungen, setUebungen] = useState<Uebung[]>(() => [uebung('a218')])
@@ -14,7 +32,7 @@ export function usePlan() {
   const [fertig, setFertig] = useState(false)
 
   const uhrStarten = () => setStart((s) => s || Date.now())
-  const zwischen = (wert: number, min: number, max: number) => Math.min(max, Math.max(min, wert))
+  const zwischen = (wert: number, { min, max }: { min: number; max: number }) => Math.min(max, Math.max(min, wert))
 
   return {
     uebungen,
@@ -29,14 +47,16 @@ export function usePlan() {
     },
     saetze,
     wiederholungen,
-    dosis: `${saetze} ${saetze === 1 ? 'Satz' : 'Sätze'}, ${wiederholungen} Wdh.`,
+    dosis: dosis({ saetze, wiederholungen }),
+    /** Für Ausdruck und QR-Code: Im Baukasten gilt eine Dosierung für alle Übungen. */
+    zeilen: uebungen.map((uebung): PlanUebung => ({ uebung, saetze, wiederholungen })),
     aendereSaetze: (um: number) => {
       uhrStarten()
-      setSaetze((s) => zwischen(s + um, 1, 6))
+      setSaetze((s) => zwischen(s + um, GRENZEN.saetze))
     },
     aendereWiederholungen: (um: number) => {
       uhrStarten()
-      setWiederholungen((w) => zwischen(w + um, 1, 30))
+      setWiederholungen((w) => zwischen(w + um, GRENZEN.wiederholungen))
     },
     start,
     fertig,

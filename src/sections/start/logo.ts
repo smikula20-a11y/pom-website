@@ -40,11 +40,18 @@ export function praxisAusAdresse(eingabe: string): { name: string; kuerzel: stri
   if (!teile.length) return null
   return {
     name: teile.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(' '),
-    kuerzel: teile
-      .slice(0, 2)
-      .map((t) => t.charAt(0).toUpperCase())
-      .join(''),
+    kuerzel: kuerzelAus(teile.join(' ')),
   }
+}
+
+/** „Praxis Sonnenhang“ -> „PS“. */
+export function kuerzelAus(name: string): string {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((wort) => wort.charAt(0).toUpperCase())
+    .join('')
 }
 
 /** Relative Helligkeit nach WCAG, für den Kontrast auf weißem Papier. */

@@ -1698,7 +1698,48 @@
     min-height: calc(46 * var(--e));
   }
   .post .bau-p {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .scan {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    padding: 18px;
+    border-radius: 20px;
+    background: #fff;
+  }
+  /* Rand rundherum gehört zum Code, sonst erkennt ihn die Kamera schlechter. */
+  .scan .qr {
+    width: 100%;
+    padding: 6px;
+  }
+  .scan b {
+    display: block;
+    font-family: "Outfit";
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .scan p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--leise);
+  }
+  .scan .k {
+    display: none;
+  }
+  .scan .weg-l {
+    display: inline-flex;
+    align-items: center;
+  }
+  .scan-h {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--leise);
   }
   .logo-dazu {
     margin-bottom: 8px;
@@ -2742,6 +2783,21 @@
     }
     .bau-p {
       margin: 10px 0 18px;
+    }
+    /* Am Handy selbst gibt es nichts zu scannen: Der Knopf öffnet denselben Plan. */
+    .scan {
+      display: block;
+      padding: 0;
+      background: none;
+    }
+    .scan .k {
+      display: flex;
+    }
+    .scan .qr,
+    .scan b,
+    .scan p,
+    .scan .weg-l {
+      display: none;
     }
     .look {
       padding: 20px 16px;

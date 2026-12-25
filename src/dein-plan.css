@@ -1,0 +1,265 @@
+/* ============================================================
+ * Der Plan am Handy hinter dem QR-Code der Startseite (pages/DeinPlan.tsx).
+ * Maße und Farben wie die Patientenansicht der App (QRPlanView.tsx), am PC als schmale Spalte.
+ * Grundwerte und Knöpfe kommen aus .seite in start.css.
+ * ============================================================ */
+
+main.dp {
+  min-height: 100vh;
+  background: #e8e8e4;
+
+  .dp-s {
+    max-width: 430px;
+    min-height: 100vh;
+    margin-inline: auto;
+    background: #f5f5f3;
+  }
+  .dp-k {
+    min-height: 168px;
+    padding: 24px 20px 28px;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    color: #fff;
+  }
+  .dp-pom {
+    height: 56px;
+    width: auto;
+    margin-bottom: 20px;
+  }
+  .dp-m {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .dp-m > i {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #fff;
+    font-style: normal;
+  }
+  .dp-m svg {
+    width: 38px;
+    height: 38px;
+    fill: var(--p);
+  }
+  .dp-m .mz {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    font-size: 20px;
+  }
+  .dp-m b {
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .dp-k p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #b9b9b4;
+  }
+  .dp-l {
+    display: grid;
+    gap: 12px;
+    padding: 16px 20px 0;
+  }
+  .dp-u {
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1.5px rgba(0, 0, 0, 0.04),
+      0 2px 12px rgba(0, 0, 0, 0.04);
+  }
+  .dp-u.offen {
+    box-shadow:
+      0 0 0 1.5px #e0e0db,
+      0 10px 40px rgba(0, 0, 0, 0.08);
+  }
+  h2 {
+    font: inherit;
+    letter-spacing: normal;
+  }
+  h2 button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 80px;
+    padding: 14px;
+  }
+  h2 button:focus-visible {
+    outline-offset: -4px;
+    border-radius: 16px;
+  }
+  h2 i:first-child {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f0f0ed;
+    color: #6b6b66;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .offen h2 i:first-child {
+    background: #1a1a1a;
+    color: #fff;
+  }
+  h2 .bild-e {
+    width: 44px;
+    border-radius: 10px;
+  }
+  h2 span {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1a1a1a;
+  }
+  h2 em,
+  h2 small {
+    display: block;
+    width: fit-content;
+    margin-top: 4px;
+    font-style: normal;
+  }
+  h2 em {
+    padding: 3px 6px;
+    border-radius: 6px;
+    background: #f0f0ed;
+    color: #6b6b66;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  h2 small {
+    font-size: 13px;
+    color: var(--oliv-text);
+  }
+  h2 svg {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    padding: 8px;
+    border-radius: 50%;
+    background: #f7f7f5;
+    fill: none;
+    stroke: #6b6b66;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s;
+  }
+  .offen h2 svg {
+    transform: rotate(180deg);
+  }
+  .dp-i {
+    padding: 0 16px 20px;
+    animation: auf 0.35s ease;
+  }
+  .dp-v {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    border-radius: 14px;
+    background-color: #f0f0ed;
+    background-repeat: no-repeat;
+  }
+  figcaption {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #6b6b66;
+  }
+  .dp-d {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f2f3ec;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .dp-d b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5f6d42;
+  }
+  .dp-i > p {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #62625c;
+  }
+  .dp-e {
+    display: grid;
+    gap: 10px;
+    margin-top: 32px;
+    padding: 26px 20px 28px;
+    border-top: 1px solid #e0e0db;
+    background: var(--tint);
+  }
+  .dp-e > b {
+    font-family: "Outfit";
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .dp-e > p {
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: pretty;
+    color: var(--leise);
+  }
+  .dp-e nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--leise);
+  }
+  .dp-e nav a {
+    padding-block: 10px;
+  }
+
+  @media (min-width: 640px) {
+    padding-block: 32px;
+
+    .dp-s {
+      min-height: 0;
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+  }
+}

@@ -18,6 +18,7 @@ import '@fontsource/outfit/900.css'
 import App from './App'
 import './index.css'
 import './start.css'
+import './dein-plan.css'
 
 const root = document.getElementById('root')!
 const app = (
