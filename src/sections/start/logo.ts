@@ -1,0 +1,161 @@
+import { useState } from 'react'
+
+/** Logo, Name und Farbe der Praxis auf dem Musterplan. */
+export interface Auftritt {
+  /** leer = Platz fürs Logo, beispiel = erfundene Praxis, zeichen = Anfangsbuchstaben, bild = eigenes Logo. */
+  art: 'leer' | 'beispiel' | 'zeichen' | 'bild'
+  name: string
+  farbe: string
+  kuerzel?: string
+  bild?: string
+  /** Farbe aus dem hochgeladenen Logo, steht vorne in der Farbauswahl. */
+  logoFarbe?: string
+}
+
+export const OHNE_LOGO: Auftritt = { art: 'leer', name: 'Deine Praxis', farbe: '#5F7524' }
+export const BEISPIEL_PRAXIS: Auftritt = { art: 'beispiel', name: 'Praxis Ahornblick', farbe: '#A34A29' }
+
+/** Farben zur Auswahl, alle auf Weiß gut lesbar. */
+export const FARBEN = [
+  { name: 'Petrol', hex: '#0E6F6E' },
+  { name: 'Dunkelblau', hex: '#1E3A5F' },
+  { name: 'Bordeaux', hex: '#7A1F3D' },
+  { name: 'Terrakotta', hex: '#A34A29' },
+  { name: 'Oliv', hex: '#5F7524' },
+]
+
+const ADRESSE = /^[a-z0-9äöüß-]+(\.[a-z0-9äöüß-]+)*\.[a-z]{2,}$/
+const MAX_BYTES = 5_000_000
+
+/** „https://www.praxis-sonnenhang.at/team“ -> „Praxis Sonnenhang“, „PS“. Ohne Punkt und Endung: null. */
+export function praxisAusAdresse(eingabe: string): { name: string; kuerzel: string } | null {
+  const adresse = eingabe
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .split(/[/?#]/)[0]
+  if (!ADRESSE.test(adresse)) return null
+  const teile = adresse.split('.')[0].split('-').filter(Boolean)
+  if (!teile.length) return null
+  return {
+    name: teile.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(' '),
+    kuerzel: teile
+      .slice(0, 2)
+      .map((t) => t.charAt(0).toUpperCase())
+      .join(''),
+  }
+}
+
+/** Relative Helligkeit nach WCAG, für den Kontrast auf weißem Papier. */
+function helligkeit([r, g, b]: number[]): number {
+  const linear = (n: number) => {
+    const v = n / 255
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
+}
+
+/** Häufigste kräftige Farbe im Logo, so weit abgedunkelt, dass sie auf Weiß gut lesbar ist. */
+function farbeAusLogo(bild: HTMLImageElement): string | undefined {
+  const flaeche = document.createElement('canvas')
+  flaeche.width = flaeche.height = 48
+  const stift = flaeche.getContext('2d', { willReadFrequently: true })
+  // SVG ohne eigene Größe lässt sich nicht in jedem Browser auslesen: dann eben ohne Farbe.
+  if (!stift || !bild.naturalWidth) return undefined
+  stift.drawImage(bild, 0, 0, 48, 48)
+  const punkte = stift.getImageData(0, 0, 48, 48).data
+
+  const gruppen = new Map<number, { summe: number[]; anzahl: number }>()
+  for (let i = 0; i < punkte.length; i += 4) {
+    const rgb = [punkte[i], punkte[i + 1], punkte[i + 2]]
+    const deckt = punkte[i + 3] >= 160
+    const bunt = Math.max(...rgb) - Math.min(...rgb) >= 36
+    if (!deckt || !bunt) continue
+    const schluessel = ((rgb[0] >> 5) << 6) | ((rgb[1] >> 5) << 3) | (rgb[2] >> 5)
+    const gruppe = gruppen.get(schluessel) ?? { summe: [0, 0, 0], anzahl: 0 }
+    gruppe.summe = gruppe.summe.map((s, k) => s + rgb[k])
+    gruppe.anzahl += 1
+    gruppen.set(schluessel, gruppe)
+  }
+
+  const haeufigste = [...gruppen.values()].sort((a, b) => b.anzahl - a.anzahl)[0]
+  if (!haeufigste) return undefined
+  let rgb = haeufigste.summe.map((s) => s / haeufigste.anzahl)
+  while (1.05 / (helligkeit(rgb) + 0.05) < 5.4) rgb = rgb.map((n) => n * 0.94)
+  return `#${rgb.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('')}`
+}
+
+function liesDatei(datei: File): Promise<string> {
+  return new Promise((fertig, fehler) => {
+    const leser = new FileReader()
+    leser.onload = () => fertig(String(leser.result))
+    leser.onerror = () => fehler(leser.error)
+    leser.readAsDataURL(datei)
+  })
+}
+
+/**
+ * Eingabe der Website-Adresse und Hochladen des Logos. Alles passiert im Browser: Es wird nichts
+ * geschickt und nichts gespeichert. Aus der Adresse entstehen vorerst nur der Name und ein Zeichen
+ * aus den Anfangsbuchstaben, das echte Logo kommt über das Hochladen.
+ */
+export function useLogo() {
+  const [adresse, setAdresse] = useState('')
+  const [fehler, setFehler] = useState('')
+  const [auftritt, setAuftritt] = useState<Auftritt | null>(null)
+
+  function ausAdresse() {
+    const praxis = praxisAusAdresse(adresse)
+    if (!praxis) {
+      setFehler('Das ist noch keine Website-Adresse. So zum Beispiel: deine-praxis.at')
+      return
+    }
+    setFehler('')
+    setAuftritt({ art: 'zeichen', ...praxis, farbe: FARBEN[0].hex })
+  }
+
+  async function ausDatei(datei: File | undefined) {
+    if (!datei) return
+    if (!datei.type.startsWith('image/') || datei.size > MAX_BYTES) {
+      setFehler('Bitte ein Bild mit höchstens 5 MB, am besten PNG, JPG oder SVG.')
+      return
+    }
+    try {
+      const adresseDesBilds = await liesDatei(datei)
+      const bild = new Image()
+      bild.src = adresseDesBilds
+      await bild.decode()
+      const logoFarbe = farbeAusLogo(bild)
+      setFehler('')
+      setAuftritt((vorher) => ({
+        art: 'bild',
+        name: vorher?.name ?? praxisAusAdresse(adresse)?.name ?? 'Deine Praxis',
+        farbe: logoFarbe ?? vorher?.farbe ?? FARBEN[0].hex,
+        bild: adresseDesBilds,
+        logoFarbe,
+      }))
+    } catch {
+      setFehler('Dieses Bild lässt sich nicht öffnen. Versuch es mit PNG oder JPG.')
+    }
+  }
+
+  return {
+    adresse,
+    fehler,
+    auftritt,
+    ausAdresse,
+    ausDatei,
+    tippe: (text: string) => {
+      setAdresse(text)
+      setFehler('')
+    },
+    waehleFarbe: (farbe: string) => setAuftritt((a) => a && { ...a, farbe }),
+    verwerfen: () => {
+      setAuftritt(null)
+      setFehler('')
+    },
+  }
+}
+
+export type LogoZustand = ReturnType<typeof useLogo>

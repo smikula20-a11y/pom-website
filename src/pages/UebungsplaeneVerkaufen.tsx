@@ -14,7 +14,7 @@ import { Button } from '../components/Button'
 import { KnopfMitZeile } from '../components/KnopfPaar'
 import { Container, Eyebrow, Reveal } from '../components/primitives'
 import { Haekchenliste, HaeufigeFragen, UnterseiteH2 } from '../components/Unterseite'
-import { FinalCta } from '../sections/MidSections'
+import { FinalCta } from '../sections/FinalCta'
 import { cta } from '../content/site'
 import { useKennung } from '../components/kennung'
 
