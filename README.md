@@ -30,7 +30,8 @@ npm run preview  # dist/ lokal servieren
 - **Preise** → ausschließlich Notion (nie aus dem alten DB-Dump). BASIC gratis · PRO €29 · FM €15 lifetime.
 - **Design-Look / Tokens** → Claude-Design-Handoff („Wurzel-Website Look.dc.html", `_ds/tokens/*`).
 - **Startseite** → Entwurf abgenommen am 25.12.2026. Abschnitte in `src/sections/start`, Gestaltung in
-  `src/start.css` (alles unter `.seite`, auch Kopf- und Fußzeile), Bilder und Videos in `public/start`.
+  `src/start.css` (alles unter `.seite`, auch Kopf- und Fußzeile), Bilder und Videos in `public/medien`
+  (nicht `public/start`: Diese Adressen leitet `vercel.json` auf die Startseite um).
   Die Unterseiten nutzen weiter `src/index.css`.
 - **Übungsliste der Startseite** → `src/content/uebungen.ts`, Auszug aus dem App-Repo `place-of-motion`.
   Kommen dort Übungen dazu, müssen Liste und Bilderbögen (`bogen-*.webp`) nachgezogen werden.

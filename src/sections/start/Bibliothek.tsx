@@ -35,8 +35,8 @@ function Reihe({ kacheln, className = '' }: { kacheln: Kachel[]; className?: str
       {kacheln.map((k) => (
         <figure key={k.id}>
           {k.laeuft ? (
-            <div className="film-h" style={{ backgroundImage: `url(/start/${k.id}.webp)` }}>
-              <Film src={`/start/${k.id}.mp4`} />
+            <div className="film-h" style={{ backgroundImage: `url(/medien/${k.id}.webp)` }}>
+              <Film src={`/medien/${k.id}.mp4`} />
             </div>
           ) : (
             <UebungsBild uebung={uebung(k.id)} />

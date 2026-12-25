@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { REGIONEN, UEBUNGEN_GEFILMT, UEBUNGEN_GESAMT, auswahl } from '../../content/uebungen'
+import { REGIONEN, UEBUNGEN_GESAMT, auswahl } from '../../content/uebungen'
 import { FertigerPlan } from './FertigerPlan'
 import { FARBEN, OHNE_LOGO, type LogoZustand } from './logo'
 import { LogoFeld, LogoHochladen } from './LogoFeld'
@@ -214,10 +214,6 @@ export function Baukasten({
                   <small>Mit Suche und Filter, ohne Anmeldung</small>
                 </span>
               </button>
-              <p className="ki-s">
-                <span className="ki">KI</span> heißt: Dieses Video ist mit KI erstellt. {UEBUNGEN_GEFILMT} der{' '}
-                {UEBUNGEN_GESAMT} Übungen haben wir selbst gefilmt.
-              </p>
             </div>
             <div className="bau-n">
               <div className="dosis">

@@ -61,4 +61,20 @@ const sitemap = [
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)
 console.log('geschrieben: sitemap.xml')
 
+// Weiterleitungen gehen bei Vercel vor: Liegt eine Datei unter einer weitergeleiteten Adresse, bekommt
+// der Browser statt ihr die Startseite. So fehlten am 25.12.2026 alle Bilder unter /start/ in der Vorschau.
+const { redirects } = JSON.parse(fs.readFileSync(path.join(wurzel, 'vercel.json'), 'utf8'))
+const weitergeleitet = redirects.map(({ source }) => {
+  const [anfang, rest] = source.split('/:path*')
+  if (rest || anfang.includes(':')) throw new Error(`Weiterleitung lässt sich hier nicht prüfen: ${source}`)
+  return { source, trifft: (url) => url === anfang || (rest === '' && url.startsWith(`${anfang}/`)) }
+})
+for (const datei of fs.readdirSync(dist, { recursive: true, withFileTypes: true })) {
+  if (!datei.isFile()) continue
+  const url = `/${path.relative(dist, path.join(datei.parentPath, datei.name)).split(path.sep).join('/')}`
+  const verdeckt = weitergeleitet.find((w) => w.trifft(url) || w.trifft(url.replace(/\.html$/, '')))
+  if (verdeckt) throw new Error(`${url} ist nicht erreichbar, vercel.json leitet ${verdeckt.source} um`)
+}
+console.log('geprüft: keine Datei liegt unter einer Weiterleitung')
+
 fs.rmSync(path.join(wurzel, 'dist-ssr'), { recursive: true, force: true })

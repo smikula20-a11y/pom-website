@@ -1,10 +1,10 @@
 /** Alle Übungen der App für die Startseite, Stand 22.12.2026 (Bibliothek in constants.tsx der App).
  *
- *  Bilder: public/start/bogen-1.webp bis bogen-12.webp. Auf jedem Bogen liegen 24 Übungen
+ *  Bilder: public/medien/bogen-1.webp bis bogen-12.webp. Auf jedem Bogen liegen 24 Übungen
  *  (4 nebeneinander, 6 untereinander, je 360 x 203 px mit Start und Ende). Die Reihenfolge der
  *  Liste IST die Reihenfolge auf den Bögen. Neue Übungen deshalb nur hinten anhängen und den
  *  letzten Bogen neu bauen, nie dazwischen einfügen.
- *  Die ersten 24 haben ein Kurzvideo (public/start/<id>.mp4) und stehen im Baukasten. */
+ *  Die ersten 24 haben ein Kurzvideo (public/medien/<id>.mp4) und stehen im Baukasten. */
 
 export const REGIONEN = ['Rücken', 'Nacken', 'Schulter', 'Ellbogen', 'Hand', 'Rumpf', 'Hüfte', 'Knie', 'Fuß'] as const
 
@@ -334,14 +334,14 @@ export const uebungen: Uebung[] = LISTE.map(([id, name, regionen, ki, suchwoerte
   regionen,
   ki: ki === 1,
   nr,
-  film: nr < PRO_BOGEN ? `/start/${id}.mp4` : undefined,
+  film: nr < PRO_BOGEN ? `/medien/${id}.mp4` : undefined,
   suchtext: vereinfacht(`${name} ${suchwoerter} ${regionsWoerter(regionen)}`),
 }))
 
 /** Die 24 Übungen mit Kurzvideo, daraus zeigt der Baukasten je Region die ersten zwölf. */
 export const auswahl = uebungen.slice(0, PRO_BOGEN)
 
-export const BOEGEN = Array.from({ length: Math.ceil(LISTE.length / PRO_BOGEN) }, (_, i) => `/start/bogen-${i + 1}.webp`)
+export const BOEGEN = Array.from({ length: Math.ceil(LISTE.length / PRO_BOGEN) }, (_, i) => `/medien/bogen-${i + 1}.webp`)
 
 export function uebung(id: string): Uebung {
   const gefunden = uebungen.find((u) => u.id === id)

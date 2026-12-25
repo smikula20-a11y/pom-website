@@ -680,7 +680,7 @@
     background: #fff;
   }
   .s-drei {
-    background: url(/start/wohnzimmer.webp) center/cover;
+    background: url(/medien/wohnzimmer.webp) center/cover;
     height: auto;
     aspect-ratio: 1920/900;
   }
@@ -1003,7 +1003,7 @@
     width: calc(4.6 * var(--e));
   }
   .tel-v {
-    background: url(/start/a218.webp) center/cover;
+    background: url(/medien/a218.webp) center/cover;
     position: relative;
     margin: calc(0.8 * var(--e)) 0 calc(0.7 * var(--e));
     border-radius: calc(1 * var(--e));
@@ -1318,12 +1318,6 @@
     border-radius: 5px;
     padding: 1px 5px;
     line-height: 1.4;
-  }
-  .ki-s {
-    font-size: 14px;
-    line-height: 1.45;
-    color: var(--leise);
-    margin-top: 12px;
   }
   .alle {
     display: grid;
@@ -2698,7 +2692,7 @@
       border-radius: 22px;
     }
     .s-drei {
-      background-image: url(/start/wohnzimmer-handy.webp);
+      background-image: url(/medien/wohnzimmer-handy.webp);
       aspect-ratio: 4/3;
       margin-inline: calc(-1 * clamp(20px, 5vw, 80px));
       border-radius: 0;

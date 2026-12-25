@@ -88,7 +88,7 @@ export function Kopfbereich({ logo }: { logo: LogoZustand }) {
                 <div className="tel-u">
                   <b>1. {MUSTERPLAN[0].kurz}</b>
                   <div className="tel-v">
-                    <Film src="/start/a218.mp4" beschreibung="Übungsvideo Bird Dog" />
+                    <Film src="/medien/a218.mp4" beschreibung="Übungsvideo Bird Dog" />
                     <AnhaltenKnopf />
                   </div>
                   3 Sätze, 10 Wiederholungen

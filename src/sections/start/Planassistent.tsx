@@ -54,7 +54,7 @@ export function Planassistent() {
           <ul className="vor">
             {VORSCHLAG.map((u) => (
               <li key={u.id}>
-                <img src={`/start/${u.id}-ende.webp`} alt="" loading="lazy" />
+                <img src={`/medien/${u.id}-ende.webp`} alt="" loading="lazy" />
                 <b>{u.name}</b>
                 <span className="tausch">
                   <Tauschen />

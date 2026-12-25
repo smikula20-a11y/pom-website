@@ -41,8 +41,8 @@ export function Schritte() {
               </div>
               <div className="s-kk">
                 <div className="s-kt an">
-                  <div className="film-h" style={{ backgroundImage: 'url(/start/a209.webp)' }}>
-                    <Film src="/start/a209.mp4" />
+                  <div className="film-h" style={{ backgroundImage: 'url(/medien/a209.webp)' }}>
+                    <Film src="/medien/a209.mp4" />
                   </div>
                   <b>Einbeinige Brücke</b>
                   <u>
@@ -89,8 +89,8 @@ export function Schritte() {
         <article className="s-film">
           <div className="s-b s-drei">
             <Film
-              src="/start/wohnzimmer.mp4"
-              srcHandy="/start/wohnzimmer-handy.mp4"
+              src="/medien/wohnzimmer.mp4"
+              srcHandy="/medien/wohnzimmer-handy.mp4"
               beschreibung="Eine Frau macht die Übung Bird Dog im Wohnzimmer, das Handy mit dem Plan steht daneben"
             />
             <AnhaltenKnopf />
