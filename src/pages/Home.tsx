@@ -1,3 +1,4 @@
+import { AllesInEinemPlan } from '../sections/start/AllesInEinemPlan'
 import { Bibliothek } from '../sections/start/Bibliothek'
 import { FilmRahmen } from '../sections/start/Film'
 import { Fragen } from '../sections/start/Fragen'
@@ -25,6 +26,7 @@ export default function Home() {
         <Schritte />
         <ZehnMinuten />
         <Bibliothek sucheOeffnen={baukasten.sucheOeffnen} />
+        <AllesInEinemPlan />
         <Planassistent />
         <Umsatz />
         <Preise />

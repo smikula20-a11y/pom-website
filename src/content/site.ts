@@ -169,7 +169,7 @@ export const startFragen: { frage: string; antwort: string; link?: { label: stri
   {
     frage: 'Was ist der Unterschied zwischen BASIC und PRO?',
     antwort:
-      'Mit BASIC nutzt du die Übungsbibliothek mit Videos und gibst Pläne mit bis zu 5 Übungen per QR-Code, Link und Ausdruck weiter. PRO bringt dazu den KI-Planassistenten, Vorlagen, dein Logo auf Plan und Ausdruck, eigene Videos und Unterlagen und den Verkauf mit Beleg. PRO kostet 49 € im Monat oder 490 € im Jahr.',
+      'Mit BASIC nutzt du die Übungsbibliothek mit Videos, legst Aufklärungsvideos dazu und gibst Pläne mit bis zu 5 Übungen per QR-Code, Link und Ausdruck weiter. PRO bringt dazu den KI-Planassistenten, Vorlagen, dein Logo auf Plan und Ausdruck, eigene Videos und Unterlagen und den Verkauf mit Beleg. PRO kostet 49 € im Monat oder 490 € im Jahr.',
   },
   {
     // Seit 16.12.2026 für alle PRO-Konten der neue Planassistent (Vorgaben antippen statt Freitext,
@@ -219,6 +219,7 @@ export const tarife = {
     zusatz: 'Zum Reinschnuppern, ohne Kreditkarte.',
     punkte: [
       'App und Übungsbibliothek mit Videos',
+      'Fertige Aufklärungsvideos',
       'Pläne per QR-Code und als Ausdruck',
       'Bis zu 5 Übungen pro Plan',
     ],

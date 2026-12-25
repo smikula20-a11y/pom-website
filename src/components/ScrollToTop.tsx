@@ -11,12 +11,20 @@ export function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       // rAF: warten, bis die Home-Sektionen im DOM sind (Route gerade gewechselt).
-      const raf = requestAnimationFrame(() => {
+      let abgebrochen = false
+      const raf = requestAnimationFrame(async () => {
         const el = document.getElementById(hash.slice(1))
-        if (el) el.scrollIntoView({ behavior: 'smooth' })
-        else window.scrollTo(0, 0)
+        if (!el) return window.scrollTo(0, 0)
+        // Erst messen (das fordert fehlende Schriften an), dann auf sie warten: Sonst brechen die
+        // Überschriften während des Rollens um und der Sprung landet daneben.
+        el.getBoundingClientRect()
+        await document.fonts.ready
+        if (!abgebrochen) el.scrollIntoView({ behavior: 'smooth' })
       })
-      return () => cancelAnimationFrame(raf)
+      return () => {
+        abgebrochen = true
+        cancelAnimationFrame(raf)
+      }
     }
     window.scrollTo(0, 0)
   }, [pathname, hash])

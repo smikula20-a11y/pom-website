@@ -30,10 +30,8 @@ export function Planassistent() {
               <span>Dein Logo auf Plan und Ausdruck, deine Praxisfarbe auf dem Ausdruck. Ohne Wasserzeichen.</span>
             </li>
             <li>
-              <b>Deine eigenen Videos und PDFs</b>
-              <span>
-                Einmal gefilmt und hochgeladen, in jedem Plan verwendbar. Merkblätter kannst du genauso mitgeben.
-              </span>
+              <b>Deine eigenen Videos</b>
+              <span>Einmal gefilmt und hochgeladen, in jedem Plan verwendbar.</span>
             </li>
             <li>
               <b>Deine Vorlagen</b>
