@@ -165,7 +165,7 @@ function Schluss({ eigener }: { eigener: boolean }) {
           </KnopfLink>
         </>
       ) : (
-        <Link className="k k-dunkel" to="/#probieren">
+        <Link className="k k-dunkel" to="/plan">
           Eigenen Plan zusammenstellen
         </Link>
       )}

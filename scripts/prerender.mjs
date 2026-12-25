@@ -44,7 +44,7 @@ for (const [pfad, meta] of Object.entries(seiten)) {
   console.log(`vorab gerendert: ${pfad}`)
 }
 
-// Nicht für Suchmaschinen: Seiten hinter QR-Code oder Mail und die Fehlerseite, die Vercel bei jeder
+// Nicht für Suchmaschinen: Seiten hinter QR-Code, Mail oder geteiltem Link und die Fehlerseite, die Vercel bei jeder
 // Adresse zeigt, die es nicht gibt (mit Status 404).
 for (const [pfad, meta] of [...Object.entries(seitenOhneIndex), ['/404', nichtGefunden]]) {
   const datei = `${pfad.slice(1)}.html`

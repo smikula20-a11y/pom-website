@@ -17,6 +17,7 @@ import UebungsplanSoftware from './pages/UebungsplanSoftware'
 import UebungsplanSoftwareVergleich from './pages/UebungsplanSoftwareVergleich'
 import PhysiotherapieSoftware from './pages/PhysiotherapieSoftware'
 import DeinPlan from './pages/DeinPlan'
+import PlanBauen from './pages/PlanBauen'
 import TippsBestaetigen from './pages/TippsBestaetigen'
 import NichtGefunden from './pages/NichtGefunden'
 
@@ -39,6 +40,8 @@ export default function App() {
       <Routes>
         {/* Ziel des QR-Codes auf der Startseite (sections/start/planAdresse.ts). */}
         <Route path="/dein-plan" element={<DeinPlan />} />
+        {/* Der Baukasten allein, zum Verlinken. */}
+        <Route path="/plan" element={<PlanBauen />} />
         <Route element={<MitKopfUndFuss />}>
           <Route path="/" element={<Home />} />
           <Route path="/impressum" element={<Impressum />} />

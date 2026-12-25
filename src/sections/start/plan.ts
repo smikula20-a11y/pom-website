@@ -10,6 +10,8 @@ export function usePlan() {
   const [start, setStart] = useState(0)
   const [ende, setEnde] = useState(0)
   const [fertig, setFertig] = useState(false)
+  /** Sobald man loslegt, tritt der Baukasten an die Stelle der Überschrift. */
+  const [begonnen, setBegonnen] = useState(false)
 
   const uhrStarten = () => setStart((s) => s || Date.now())
   const zwischen = (wert: number, { min, max }: { min: number; max: number }) => Math.min(max, Math.max(min, wert))
@@ -39,6 +41,12 @@ export function usePlan() {
       setWiederholungen((w) => zwischen(w + um, GRENZEN.wiederholungen))
     },
     start,
+    begonnen,
+    beginnen: () => setBegonnen(true),
+    vonVorne: () => {
+      setBegonnen(false)
+      setFertig(false)
+    },
     fertig,
     /** Dauer in ganzen Sekunden, 0 wenn nichts angetippt wurde. */
     dauer: start && ende ? sekunden(start, ende) : 0,

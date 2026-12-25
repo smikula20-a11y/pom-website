@@ -36,6 +36,9 @@ npm run preview  # dist/ lokal servieren (ohne api/, das läuft nur bei Vercel)
 - **Übungsliste der Startseite** → `src/content/uebungen.ts`, Auszug aus dem App-Repo `place-of-motion`.
   Kommen dort Übungen dazu, müssen Liste, Bilderbögen (`bogen-*.webp`) und Beschreibungen
   (`src/content/uebungstexte.ts`) nachgezogen werden, dazu die Bilder in `druck/`.
+- **Baukasten** → steht ganz oben auf der Startseite und allein auf `/plan` (Schnell-Link für Profil, WhatsApp, Karte;
+  ohne Menü, nicht im Google-Index). Beide Seiten nutzen dieselben Teile: `Kopfbereich.tsx`, `Werkbank.tsx`,
+  `useBaukasten.ts` in `src/sections/start`.
 - **QR-Code der Startseite** → öffnet `/dein-plan` mit dem selbst zusammengestellten Plan. Der ganze Plan steckt
   hinter dem `#` der Adresse (`src/content/plan.ts`), gespeichert wird nichts. Der Code erscheint nach Eingabe
   der E-Mail-Adresse.

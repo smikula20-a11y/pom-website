@@ -66,11 +66,14 @@ export function Blatt({
   auftritt,
   zeilen,
   mitCode = true,
+  freierPlatz,
 }: {
   auftritt: Auftritt
   zeilen: PlanZeile[]
   /** Ohne Code steht dort ein leerer Platz. */
   mitCode?: boolean
+  /** Text für den gestrichelten Platz unter der letzten Übung, solange gebaut wird. */
+  freierPlatz?: string
 }) {
   const adresse = usePlanAdresse(zeilen, auftritt)
   return (
@@ -98,6 +101,7 @@ export function Blatt({
             </div>
           </div>
         ))}
+        {freierPlatz && <div className="a4-frei">{freierPlatz}</div>}
       </div>
       <div className="a4-q">
         <div>

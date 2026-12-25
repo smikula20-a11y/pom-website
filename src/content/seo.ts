@@ -73,8 +73,14 @@ export const seiten = {
 
 export type Seitenpfad = keyof typeof seiten
 
-/** Seiten, die man nur über QR-Code oder Mail erreicht (nicht im Index, nicht in der Sitemap). */
+/** Seiten, die man nur über QR-Code, Mail oder einen geteilten Link erreicht (nicht im Index, nicht in der Sitemap). */
 export const seitenOhneIndex: Record<string, { title: string; description: string }> = {
+  // Nicht im Index: gleicher Baukasten wie auf der Startseite, bei Google soll die Startseite gefunden werden.
+  '/plan': {
+    title: 'Bau dir deinen ersten Übungsplan | Place of Motion',
+    description:
+      'Übungen antippen, fertig. Du bekommst den Plan aufs Handy und als PDF per E-Mail. Gratis und ohne Konto, für Physio- und Ergotherapie.',
+  },
   '/dein-plan': {
     title: 'Dein Übungsplan | Place of Motion',
     description: 'Probeplan mit Übungsvideos, zusammengestellt auf placeofmotion.com.',

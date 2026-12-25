@@ -111,17 +111,18 @@ export function useLogo() {
     const praxis = praxisAusAdresse(adresse)
     if (!praxis) {
       setFehler('Das ist noch keine Website-Adresse. So zum Beispiel: deine-praxis.at')
-      return
+      return false
     }
     setFehler('')
     setAuftritt({ art: 'zeichen', ...praxis, farbe: FARBEN[0].hex })
+    return true
   }
 
   async function ausDatei(datei: File | undefined) {
-    if (!datei) return
+    if (!datei) return false
     if (!datei.type.startsWith('image/') || datei.size > MAX_BYTES) {
       setFehler('Bitte ein Bild mit höchstens 5 MB, am besten PNG, JPG oder SVG.')
-      return
+      return false
     }
     try {
       const adresseDesBilds = await liesDatei(datei)
@@ -137,8 +138,10 @@ export function useLogo() {
         bild: adresseDesBilds,
         logoFarbe,
       }))
+      return true
     } catch {
       setFehler('Dieses Bild lässt sich nicht öffnen. Versuch es mit PNG oder JPG.')
+      return false
     }
   }
 
