@@ -12,12 +12,13 @@ export function KnopfLink({
   href: string
   /** Stelle auf der Seite für die Kennung (siehe components/kennung.ts). */
   stelle: string
-  art: 'dunkel' | 'rand'
+  /** text = schlichter Link statt Knopf. */
+  art: 'dunkel' | 'rand' | 'text'
   children: ReactNode
 }) {
   const kennung = useKennung()
   return (
-    <a className={`k k-${art}`} href={kennung(href, stelle)} target="_blank" rel="noopener noreferrer">
+    <a className={art === 'text' ? 'weg-l' : `k k-${art}`} href={kennung(href, stelle)} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   )

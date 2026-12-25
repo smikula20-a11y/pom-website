@@ -17,6 +17,7 @@ import UebungsplanSoftware from './pages/UebungsplanSoftware'
 import UebungsplanSoftwareVergleich from './pages/UebungsplanSoftwareVergleich'
 import PhysiotherapieSoftware from './pages/PhysiotherapieSoftware'
 import DeinPlan from './pages/DeinPlan'
+import TippsBestaetigen from './pages/TippsBestaetigen'
 import NichtGefunden from './pages/NichtGefunden'
 
 /** Kopf- und Fußzeile für alle Seiten außer dem Plan am Handy. */
@@ -52,6 +53,8 @@ export default function App() {
           <Route path="/uebungsplan-software" element={<UebungsplanSoftware />} />
           <Route path="/uebungsplan-software-vergleich" element={<UebungsplanSoftwareVergleich />} />
           <Route path="/physiotherapie-software" element={<PhysiotherapieSoftware />} />
+          {/* Steht nur in der Mail mit dem Plan (api/plan-mail.ts). */}
+          <Route path="/tipps-bestaetigen" element={<TippsBestaetigen />} />
           {/* Unbekannte Pfade -> Fehlerseite (404.html, echte 301s in vercel.json). */}
           <Route path="*" element={<NichtGefunden />} />
         </Route>

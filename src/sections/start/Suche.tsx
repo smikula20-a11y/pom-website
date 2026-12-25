@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { MAX_UEBUNGEN, anzahlUebungen } from '../../content/plan'
 import { BOEGEN, REGIONEN, UEBUNGEN_GESAMT, findeUebungen } from '../../content/uebungen'
-import { anzahlUebungen, MAX_UEBUNGEN, type PlanZustand } from './plan'
+import type { PlanZustand } from './plan'
 import { Auswahlreihe, UebungsKarten } from './UebungsKarten'
 import { Kreuz, Lupe } from './Zeichen'
 

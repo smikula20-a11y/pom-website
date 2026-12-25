@@ -21,7 +21,7 @@ Eigenständiges Repo, komplett getrennt von der SaaS-App `place-of-motion`.
 npm install
 npm run dev      # http://localhost:5173
 npm run build    # tsc + vite build -> dist/
-npm run preview  # dist/ lokal servieren
+npm run preview  # dist/ lokal servieren (ohne api/, das läuft nur bei Vercel)
 ```
 
 ## Quellen der Wahrheit
@@ -35,9 +35,15 @@ npm run preview  # dist/ lokal servieren
   Die Unterseiten nutzen weiter `src/index.css`.
 - **Übungsliste der Startseite** → `src/content/uebungen.ts`, Auszug aus dem App-Repo `place-of-motion`.
   Kommen dort Übungen dazu, müssen Liste, Bilderbögen (`bogen-*.webp`) und Beschreibungen
-  (`src/content/uebungstexte.ts`) nachgezogen werden.
+  (`src/content/uebungstexte.ts`) nachgezogen werden, dazu die Bilder in `druck/`.
 - **QR-Code der Startseite** → öffnet `/dein-plan` mit dem selbst zusammengestellten Plan. Der ganze Plan steckt
-  hinter dem `#` der Adresse (`src/sections/start/planAdresse.ts`), es gibt keinen Server und keinen Speicher.
+  hinter dem `#` der Adresse (`src/content/plan.ts`), gespeichert wird nichts. Der Code erscheint nach Eingabe
+  der E-Mail-Adresse.
+- **Plan per E-Mail** (Lead-Magnet) → `api/plan-mail.ts` baut das PDF (`server/planPdf.ts`) und schickt es über ein
+  eigenes Postfach bei easyname. Zugangsdaten nur bei Vercel, siehe `.env.example`; ohne sie geht keine Mail raus
+  und die Website bietet das PDF direkt an. Die Zustimmung zu Tipps gilt erst nach dem Knopf in der Mail
+  (`api/tipps.ts`), dann kommt eine Nachricht an office@.
+  Übungsbilder fürs PDF: `druck/<id>.jpg`, bei neuen Übungen aus `public/start-ende` der App nachziehen (720 x 405, JPG).
 
 ## Impressum / Datenschutz (SaaS-Business, nicht die Praxis)
 

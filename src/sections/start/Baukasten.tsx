@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { MAX_UEBUNGEN } from '../../content/plan'
 import { REGIONEN, UEBUNGEN_GESAMT, auswahl } from '../../content/uebungen'
 import { FertigerPlan } from './FertigerPlan'
 import { FARBEN, OHNE_LOGO, type LogoZustand } from './logo'
 import { LogoFeld, LogoHochladen } from './LogoFeld'
 import { Buchstabenzeichen, EndBild } from './Muster'
-import { MAX_UEBUNGEN, sekunden, type PlanZustand } from './plan'
+import { sekunden, type PlanZustand } from './plan'
+import { usePlanPost } from './planPost'
 import { Auswahlreihe, UebungsKarten } from './UebungsKarten'
 import { Kreuz, Lupe } from './Zeichen'
 
@@ -170,6 +172,7 @@ export function Baukasten({
   logo: LogoZustand
   sucheOeffnen: () => void
 }) {
+  const post = usePlanPost()
   const [region, setRegion] = useState('')
   const [logoGewuenscht, setLogoGewuenscht] = useState(false)
   const abschnitt = useRef<HTMLElement>(null)
@@ -195,6 +198,7 @@ export function Baukasten({
           <FertigerPlan
             plan={plan}
             auftritt={logo.auftritt}
+            post={post}
             mitLogo={() => {
               setLogoGewuenscht(true)
               plan.weiterbauen()

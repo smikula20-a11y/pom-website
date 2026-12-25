@@ -850,22 +850,23 @@
     font-size: calc(0.95 * var(--e));
     font-weight: 500;
   }
-  .a4-u:has(:nth-child(5)) {
+  /* Ab vier Übungen enger, sonst passt ein zweizeiliger Name nicht mehr in seine Karte. */
+  .a4-u:has(> :nth-child(4)) {
     gap: calc(0.7 * var(--e));
   }
-  .a4-u:has(:nth-child(5)) .a4-z {
+  .a4-u:has(> :nth-child(4)) .a4-z {
     padding-block: calc(0.25 * var(--e));
   }
-  .a4-u:has(:nth-child(5)) .a4-z b {
+  .a4-u:has(> :nth-child(4)) .a4-z b {
     font-size: calc(1.2 * var(--e));
     line-height: 1.15;
   }
-  .a4-u:has(:nth-child(5)) .a4-z > div > span {
+  .a4-u:has(> :nth-child(4)) .a4-z > div > span {
     padding: calc(0.1 * var(--e)) calc(0.8 * var(--e));
     margin-top: calc(0.25 * var(--e));
     font-size: calc(1.1 * var(--e));
   }
-  .a4-u:has(:nth-child(5)) .a4-z small {
+  .a4-u:has(> :nth-child(4)) .a4-z small {
     display: none;
   }
   .a4-q {
@@ -884,6 +885,17 @@
   }
   .a4-q p {
     margin-top: calc(0.3 * var(--e));
+  }
+  .qr-leer {
+    display: grid;
+    place-items: center;
+    width: calc(8 * var(--e));
+    height: calc(8 * var(--e));
+    flex: none;
+    border: calc(0.16 * var(--e)) dashed #a9b58d;
+    border-radius: calc(0.8 * var(--e));
+    font-style: normal;
+    font-weight: 500;
   }
   .a4-q .qr {
     width: calc(8 * var(--e));
@@ -1741,8 +1753,77 @@
     line-height: 1.45;
     color: var(--leise);
   }
+  /* Plan per E-Mail mitnehmen */
+  .mit,
+  .stand {
+    position: relative;
+    margin-top: 12px;
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: #fff;
+  }
+  .bau-p + .mit {
+    margin-top: 0;
+  }
+  .mit .look-t + .look-h {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .mit .look-e + .falle + p {
+    margin-top: 10px;
+  }
+  .mit p a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .falle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .zustimmung {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    min-height: 44px;
+    margin-top: 10px;
+    padding-block: 6px;
+    font-size: 15px;
+    line-height: 1.45;
+    cursor: pointer;
+  }
+  .zustimmung input {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--tinte);
+  }
+  .stand p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .stand p b {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .stand .k {
+    margin-top: 14px;
+  }
   .logo-dazu {
     margin-bottom: 8px;
+  }
+  .ohne-mail {
+    margin: 16px 0 4px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--leise);
+  }
+  .ohne-mail .weg-l {
+    color: var(--tinte);
+    white-space: nowrap;
   }
   .weiter {
     margin-top: 26px;
@@ -2500,6 +2581,9 @@
     max-width: 100%;
     padding: 5px 0;
     text-decoration: none;
+    /* Sehr schmale Handys: „Auftragsverarbeitung“ ist breiter als die halbe Seite. */
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   .fuss a:hover {
     text-decoration: underline;

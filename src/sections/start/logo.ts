@@ -1,18 +1,7 @@
 import { useState } from 'react'
+import { POM_FARBE, kuerzelAus, type Auftritt } from '../../content/plan'
 
-/** Logo, Name und Farbe der Praxis auf dem Musterplan. */
-export interface Auftritt {
-  /** leer = Platz fürs Logo, beispiel = erfundene Praxis, zeichen = Anfangsbuchstaben, bild = eigenes Logo. */
-  art: 'leer' | 'beispiel' | 'zeichen' | 'bild'
-  name: string
-  farbe: string
-  kuerzel?: string
-  bild?: string
-  /** Farbe aus dem hochgeladenen Logo, steht vorne in der Farbauswahl. */
-  logoFarbe?: string
-}
-
-export const OHNE_LOGO: Auftritt = { art: 'leer', name: 'Deine Praxis', farbe: '#5F7524' }
+export const OHNE_LOGO: Auftritt = { art: 'leer', name: 'Deine Praxis', farbe: POM_FARBE }
 export const BEISPIEL_PRAXIS: Auftritt = { art: 'beispiel', name: 'Praxis Ahornblick', farbe: '#A34A29' }
 
 /** Farben zur Auswahl, alle auf Weiß gut lesbar. */
@@ -21,7 +10,7 @@ export const FARBEN = [
   { name: 'Dunkelblau', hex: '#1E3A5F' },
   { name: 'Bordeaux', hex: '#7A1F3D' },
   { name: 'Terrakotta', hex: '#A34A29' },
-  { name: 'Oliv', hex: '#5F7524' },
+  { name: 'Oliv', hex: POM_FARBE },
 ]
 
 const ADRESSE = /^[a-z0-9äöüß-]+(\.[a-z0-9äöüß-]+)*\.[a-z]{2,}$/
@@ -42,16 +31,6 @@ export function praxisAusAdresse(eingabe: string): { name: string; kuerzel: stri
     name: teile.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(' '),
     kuerzel: kuerzelAus(teile.join(' ')),
   }
-}
-
-/** „Praxis Sonnenhang“ -> „PS“. */
-export function kuerzelAus(name: string): string {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((wort) => wort.charAt(0).toUpperCase())
-    .join('')
 }
 
 /** Relative Helligkeit nach WCAG, für den Kontrast auf weißem Papier. */
@@ -102,9 +81,25 @@ function liesDatei(datei: File): Promise<string> {
   })
 }
 
+/** Hochgeladenes Logo für das PDF: verkleinert und als PNG neu gezeichnet. */
+export async function logoAlsPng({ bild }: Auftritt): Promise<string | undefined> {
+  if (!bild) return undefined
+  const logo = new Image()
+  logo.src = bild
+  await logo.decode()
+  // Ein SVG ohne eigene Größe hat hier 0: dann stehen im PDF Name und Anfangsbuchstaben.
+  if (!logo.naturalWidth || !logo.naturalHeight) return undefined
+  const faktor = Math.min(760 / logo.naturalWidth, 240 / logo.naturalHeight)
+  const flaeche = document.createElement('canvas')
+  flaeche.width = Math.max(1, Math.round(logo.naturalWidth * faktor))
+  flaeche.height = Math.max(1, Math.round(logo.naturalHeight * faktor))
+  flaeche.getContext('2d')?.drawImage(logo, 0, 0, flaeche.width, flaeche.height)
+  return flaeche.toDataURL('image/png')
+}
+
 /**
- * Eingabe der Website-Adresse und Hochladen des Logos. Alles passiert im Browser: Es wird nichts
- * geschickt und nichts gespeichert. Aus der Adresse entstehen vorerst nur der Name und ein Zeichen
+ * Eingabe der Website-Adresse und Hochladen des Logos. Alles bleibt im Browser, erst beim Schicken des
+ * Plans (planPost.ts) geht das Logo für das PDF mit. Gespeichert wird nichts. Aus der Adresse entstehen vorerst nur der Name und ein Zeichen
  * aus den Anfangsbuchstaben, das echte Logo kommt über das Hochladen.
  */
 export function useLogo() {

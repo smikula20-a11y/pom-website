@@ -11,7 +11,7 @@ const dist = path.join(wurzel, 'dist')
 const serverBundle = path.join(wurzel, 'dist-ssr', 'entry-server.js')
 
 const vorlage = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const { render, seiten, nichtGefunden, planAmHandy, organisation, strukturierteDaten, SITE_URL } = await import(
+const { render, seiten, nichtGefunden, seitenOhneIndex, organisation, strukturierteDaten, SITE_URL } = await import(
   pathToFileURL(serverBundle).href
 )
 
@@ -44,12 +44,9 @@ for (const [pfad, meta] of Object.entries(seiten)) {
   console.log(`vorab gerendert: ${pfad}`)
 }
 
-// Nicht für Suchmaschinen: der Plan hinter dem QR-Code und die Fehlerseite, die Vercel bei jeder
+// Nicht für Suchmaschinen: Seiten hinter QR-Code oder Mail und die Fehlerseite, die Vercel bei jeder
 // Adresse zeigt, die es nicht gibt (mit Status 404).
-for (const [pfad, meta] of [
-  ['/dein-plan', planAmHandy],
-  ['/404', nichtGefunden],
-]) {
+for (const [pfad, meta] of [...Object.entries(seitenOhneIndex), ['/404', nichtGefunden]]) {
   const datei = `${pfad.slice(1)}.html`
   fs.writeFileSync(path.join(dist, datei), seite(pfad, meta, ['<meta name="robots" content="noindex" />']))
   console.log(`vorab gerendert: ${datei}`)

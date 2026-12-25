@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
+import { dosis, type Auftritt, type PlanUebung } from '../../content/plan'
 import { ausschnitt, uebung, type Uebung } from '../../content/uebungen'
-import type { Auftritt } from './logo'
-import { dosis, type PlanUebung } from './plan'
 import { usePlanAdresse } from './planAdresse'
 import { QrCode } from './QrCode'
 
@@ -63,7 +62,16 @@ export interface PlanZeile extends PlanUebung {
 }
 
 /** Der Ausdruck: echtes A4 (210 zu 297), alle Maße in --e, einem Bruchteil der Bühnenbreite. */
-export function Blatt({ auftritt, zeilen }: { auftritt: Auftritt; zeilen: PlanZeile[] }) {
+export function Blatt({
+  auftritt,
+  zeilen,
+  mitCode = true,
+}: {
+  auftritt: Auftritt
+  zeilen: PlanZeile[]
+  /** Ohne Code steht dort ein leerer Platz. */
+  mitCode?: boolean
+}) {
   const adresse = usePlanAdresse(zeilen, auftritt)
   return (
     <div className="a4">
@@ -96,7 +104,7 @@ export function Blatt({ auftritt, zeilen }: { auftritt: Auftritt; zeilen: PlanZe
           <b>Alle Videos am Handy</b>
           <p>Mit der Handykamera scannen. Ohne App, ohne Konto.</p>
         </div>
-        <QrCode adresse={adresse} />
+        {mitCode ? <QrCode adresse={adresse} /> : <i className="qr-leer">QR-Code</i>}
       </div>
     </div>
   )

@@ -67,7 +67,7 @@ export function LogoFeld({
       </form>
       <div className="look-u">
         <p id={`${id}-hinweis`} className={logo.fehler ? 'fehl' : 'look-h'} aria-live="polite">
-          {logo.fehler || 'Bleibt in deinem Browser. Gesendet oder gespeichert wird nichts.'}
+          {logo.fehler || 'Bleibt in deinem Browser, bis du dir den Plan schicken lässt.'}
         </p>
         <LogoHochladen logo={logo} text="Oder Logo hochladen" />
       </div>

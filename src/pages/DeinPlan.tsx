@@ -1,16 +1,15 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
+import { anzahlUebungen, dosisAusgeschrieben, planAusAngaben, type Auftritt, type Plan, type PlanUebung } from '../content/plan'
 import { cta } from '../content/site'
 import { ausschnitt, type Uebung } from '../content/uebungen'
 import { AnhaltenKnopf, Film, FilmRahmen } from '../sections/start/Film'
 import { KnopfLink } from '../sections/start/Knoepfe'
-import { BEISPIEL_PRAXIS, type Auftritt } from '../sections/start/logo'
+import { BEISPIEL_PRAXIS } from '../sections/start/logo'
 import { Ahornblatt, Buchstabenzeichen, EndBild, MUSTERPLAN, praxisFarbe } from '../sections/start/Muster'
-import { anzahlUebungen, dosisAusgeschrieben, type PlanUebung } from '../sections/start/plan'
-import { planAusAdresse, type GelesenerPlan } from '../sections/start/planAdresse'
 import { AufPfeil } from '../sections/start/Zeichen'
 
-const BEISPIELPLAN: GelesenerPlan = { uebungen: MUSTERPLAN, auftritt: BEISPIEL_PRAXIS }
+const BEISPIELPLAN: Plan = { uebungen: MUSTERPLAN, auftritt: BEISPIEL_PRAXIS }
 
 function beiNeuerAdresse(neu: () => void) {
   window.addEventListener('hashchange', neu)
@@ -32,14 +31,14 @@ export default function DeinPlan() {
   return (
     <FilmRahmen>
       <main className="seite dp">
-        <div className="dp-s">{raute === null ? <header className="dp-k" /> : <Plan key={raute} raute={raute} />}</div>
+        <div className="dp-s">{raute === null ? <header className="dp-k" /> : <PlanAnsicht key={raute} raute={raute} />}</div>
       </main>
     </FilmRahmen>
   )
 }
 
-function Plan({ raute }: { raute: string }) {
-  const [eigener] = useState(() => planAusAdresse(raute))
+function PlanAnsicht({ raute }: { raute: string }) {
+  const [eigener] = useState(() => planAusAngaben(raute))
   const { uebungen, auftritt } = eigener ?? BEISPIELPLAN
   const [offen, setOffen] = useState<string | null>(uebungen[0].uebung.id)
   const texte = useUebungstexte()

@@ -1,26 +1,6 @@
 import { useState } from 'react'
+import { GRENZEN, MAX_UEBUNGEN, dosis, type PlanUebung } from '../../content/plan'
 import { uebung, type Uebung } from '../../content/uebungen'
-
-/** Grenze von BASIC (App.tsx PERMISSIONS, maxLessons). */
-export const MAX_UEBUNGEN = 5
-
-export const GRENZEN = { saetze: { min: 1, max: 6 }, wiederholungen: { min: 1, max: 30 } } as const
-
-export interface PlanUebung {
-  uebung: Uebung
-  saetze: number
-  wiederholungen: number
-}
-
-export function dosis({ saetze, wiederholungen }: Pick<PlanUebung, 'saetze' | 'wiederholungen'>): string {
-  return `${saetze} ${saetze === 1 ? 'Satz' : 'Sätze'}, ${wiederholungen} Wdh.`
-}
-
-/** Für Patient:innen ohne Abkürzung. */
-export function dosisAusgeschrieben({ saetze, wiederholungen }: Pick<PlanUebung, 'saetze' | 'wiederholungen'>): string {
-  const wdh = wiederholungen === 1 ? 'Wiederholung' : 'Wiederholungen'
-  return `${saetze} ${saetze === 1 ? 'Satz' : 'Sätze'}, ${wiederholungen} ${wdh}`
-}
 
 /** Der Plan im Baukasten samt Stoppuhr: Sie startet beim ersten Tippen und endet beim Fertigstellen. */
 export function usePlan() {
@@ -79,8 +59,4 @@ export type PlanZustand = ReturnType<typeof usePlan>
 
 export function sekunden(von: number, bis: number): number {
   return Math.max(1, Math.round((bis - von) / 1000))
-}
-
-export function anzahlUebungen(n: number): string {
-  return n === 1 ? '1 Übung' : `${n} Übungen`
 }

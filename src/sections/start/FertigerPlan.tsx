@@ -1,30 +1,32 @@
+import { anzahlUebungen, type Auftritt } from '../../content/plan'
 import { cta } from '../../content/site'
 import { KnopfLink } from './Knoepfe'
-import { OHNE_LOGO, type Auftritt } from './logo'
+import { OHNE_LOGO } from './logo'
 import { Blatt, Handy, HandyKopf, HandyZeile, praxisFarbe } from './Muster'
-import { anzahlUebungen, type PlanZustand } from './plan'
-import { usePlanAdresse } from './planAdresse'
-import { QrCode } from './QrCode'
+import type { PlanZustand } from './plan'
+import type { PlanPost } from './planPost'
+import { PlanSchicken } from './PlanSchicken'
 
-/** Der fertige Plan auf Papier und am Handy, daneben die zwei Wege in die App. */
+/** Der fertige Plan auf Papier und am Handy, daneben Mitnehmen per E-Mail und die zwei Wege in die App. */
 export function FertigerPlan({
   plan,
   auftritt: eigener,
+  post,
   mitLogo,
 }: {
   plan: PlanZustand
   auftritt: Auftritt | null
+  post: PlanPost
   mitLogo: () => void
 }) {
   const auftritt = eigener ?? OHNE_LOGO
   const { dauer } = plan
-  const adresse = usePlanAdresse(plan.zeilen, auftritt)
   return (
     <div className="bau bau-f">
       <div className="schau" style={praxisFarbe(auftritt.farbe)}>
         <div className="b-in">
           <div className="b-blatt">
-            <Blatt auftritt={auftritt} zeilen={plan.zeilen} />
+            <Blatt auftritt={auftritt} zeilen={plan.zeilen} mitCode={post.frei} />
           </div>
           <div className="b-tel">
             <Handy>
@@ -43,42 +45,49 @@ export function FertigerPlan({
             ? `So sieht dein Plan mit PRO aus: am Handy und auf Papier, beides mit deinem ${eigener.art === 'bild' ? 'Logo' : 'Namen'}.`
             : 'So bekommt ihn deine Patient:in: am Handy oder auf Papier.'}
         </p>
-        <div className="scan">
-          <QrCode adresse={adresse} beschreibung="QR-Code, der diesen Plan am Handy öffnet" />
-          <div>
-            <b>Scann den Code mit deinem Handy.</b>
-            <p>Dein Plan öffnet sich sofort, so wie bei deinen Patient:innen.</p>
-            <a className="k k-oliv" href={adresse} target="_blank" rel="noopener">
-              Meinen Plan öffnen
-            </a>
-            <a className="weg-l" href={adresse} target="_blank" rel="noopener">
-              Hier am Bildschirm öffnen
-            </a>
-          </div>
-        </div>
-        {eigener?.art === 'bild' && (
-          <p className="scan-h">Dein Logo bleibt in diesem Browser. Am Handy stehen dein Name und deine Farbe.</p>
-        )}
         {!eigener && (
           <button type="button" className="weg-l logo-dazu" onClick={mitLogo}>
             Mit deinem Logo ansehen
           </button>
         )}
-        <div className="weiter">
-          <p className="look-t">Und für deine Patient:innen?</p>
-          <KnopfLink href={cta.primary.href} stelle="baukasten" art="dunkel">
-            Mit meinem Logo: Erstgespräch buchen
-          </KnopfLink>
-          <small>20 Minuten per Videocall. Dein Logo gehört zu PRO.</small>
-          <KnopfLink href={cta.secondary.href} stelle="baukasten" art="rand">
-            Ohne Logo gratis starten
-          </KnopfLink>
-          <small>Mit BASIC, ohne Kreditkarte.</small>
-        </div>
+        <PlanSchicken zeilen={plan.zeilen} auftritt={auftritt} post={post} />
+        {/* Erst die E-Mail, dann die zwei großen Knöpfe: Hier soll zuerst nur eine Sache zu tun sein. */}
+        {post.frei ? <ZweiWege /> : <OhneMail />}
         <button type="button" className="weg-l" onClick={plan.weiterbauen}>
           Zurück zum Plan
         </button>
       </div>
     </div>
+  )
+}
+
+function ZweiWege() {
+  return (
+    <div className="weiter">
+      <p className="look-t">Und für deine Patient:innen?</p>
+      <KnopfLink href={cta.primary.href} stelle="baukasten" art="dunkel">
+        Mit meinem Logo: Erstgespräch buchen
+      </KnopfLink>
+      <small>20 Minuten per Videocall. Dein Logo gehört zu PRO.</small>
+      <KnopfLink href={cta.secondary.href} stelle="baukasten" art="rand">
+        Ohne Logo gratis starten
+      </KnopfLink>
+      <small>Mit BASIC, ohne Kreditkarte.</small>
+    </div>
+  )
+}
+
+function OhneMail() {
+  return (
+    <p className="ohne-mail">
+      Oder gleich:{' '}
+      <KnopfLink href={cta.secondary.href} stelle="baukasten" art="text">
+        {cta.secondary.label}
+      </KnopfLink>{' '}
+      oder{' '}
+      <KnopfLink href={cta.primary.href} stelle="baukasten" art="text">
+        {cta.primary.label}
+      </KnopfLink>
+    </p>
   )
 }
