@@ -1,9 +1,13 @@
-import { useState } from 'react'
+import { useRef, useState, type RefObject } from 'react'
+import { flushSync } from 'react-dom'
 import { AbspielZeichen, AnhaltenKnopf, Film } from './Film'
 import { BEISPIEL_PRAXIS } from './logo'
 import { Ahornblatt, Handy, HandyKopf, HandyZeile, MUSTERPLAN, praxisFarbe } from './Muster'
 
-/** Beispiele: die Kurzclips „Rücken verstehen“ aus der App (src/constants.ts, COURSES). */
+/**
+ * Beispiele: die Kurzclips „Rücken verstehen“ aus der App (src/constants.ts, COURSES).
+ * Die Filme sind die neutralen Fassungen ohne Logo, also genau das, was Patient:innen im Plan sehen.
+ */
 const CLIPS = [
   { id: 'haltung', thema: 'Haltung', titel: 'Rücken verstehen: Mythos Haltung', frage: 'Muss man immer gerade sitzen?' },
   { id: 'heben', thema: 'Heben', titel: 'Rücken verstehen: Mythos Heben', frage: 'Rücken gerade, ab in die Knie?' },
@@ -14,6 +18,7 @@ const CLIPS = [
     frage: 'Braucht der Rücken eine harte Matratze?',
   },
 ] as const
+type Clip = (typeof CLIPS)[number]
 
 const PDFS = [
   { name: 'Merkblatt: Die ersten Tage nach der OP', groesse: '240 KB' },
@@ -30,6 +35,44 @@ const REITER: { id: Reiter; name: string; anzahl?: number }[] = [
 
 const bild = (id: string, klein = false) => `/medien/aufklaerung/${id}${klein ? '-klein' : ''}.webp`
 
+/** Standbild mit Abspielknopf. Der Film mit Ton wird erst nach dem Antippen geladen. */
+function ClipBild({
+  clip,
+  className,
+  laeuft,
+  film,
+  onStart,
+}: {
+  clip: Clip
+  className: string
+  laeuft: boolean
+  film: RefObject<HTMLVideoElement | null>
+  onStart: () => void
+}) {
+  return (
+    <div className={className} style={{ backgroundImage: `url(${bild(clip.id)})` }}>
+      {laeuft ? (
+        <video
+          key={clip.id}
+          ref={film}
+          src={`/medien/aufklaerung/${clip.id}.mp4`}
+          poster={bild(clip.id)}
+          controls
+          playsInline
+          preload="auto"
+          aria-label={clip.titel}
+        />
+      ) : (
+        <button type="button" className="al-start" aria-label={`Video mit Ton abspielen: ${clip.titel}`} onClick={onStart}>
+          <i>
+            <AbspielZeichen />
+          </i>
+        </button>
+      )}
+    </div>
+  )
+}
+
 function DateiZeichen() {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -44,7 +87,30 @@ function DateiZeichen() {
  */
 export function AllesInEinemPlan() {
   const [reiter, setReiter] = useState<Reiter>('unterlagen')
-  const [clip, setClip] = useState<(typeof CLIPS)[number]>(CLIPS[0])
+  const [clip, setClip] = useState<Clip>(CLIPS[0])
+  /** Es läuft immer nur ein Film: links groß oder rechts im Handy. */
+  const [spielt, setSpielt] = useState<'gross' | 'handy' | null>(null)
+  const film = useRef<HTMLVideoElement>(null)
+
+  // Das iPhone erlaubt Ton nur, wenn play() noch im selben Antippen kommt, deshalb flushSync.
+  const starten = (ort: 'gross' | 'handy', neu: Clip = clip) => {
+    flushSync(() => {
+      setClip(neu)
+      setSpielt(ort)
+    })
+    film.current?.focus({ preventScroll: true })
+    film.current?.play().catch(() => {})
+  }
+  const waehlen = (neu: Clip) => {
+    setReiter('kurse')
+    if (spielt === 'gross') return starten('gross', neu)
+    setClip(neu)
+    setSpielt(null)
+  }
+  const reiterWechseln = (neu: Reiter) => {
+    setReiter(neu)
+    if (spielt === 'handy') setSpielt(null)
+  }
 
   return (
     <section className="alles" id="aufklaerung">
@@ -57,10 +123,16 @@ export function AllesInEinemPlan() {
       </div>
       <div className="w al">
         <article className="al-film">
-          <div className="al-bild" style={{ backgroundImage: `url(${bild(clip.id)})` }} />
+          <ClipBild
+            clip={clip}
+            className="al-bild"
+            laeuft={spielt === 'gross'}
+            film={film}
+            onStart={() => starten('gross')}
+          />
           <p className="al-frage">
             <b>{clip.frage}</b>
-            <span>1 Min.</span>
+            <span>1 Min. mit Ton</span>
           </p>
           <div className="al-t">
             <div>
@@ -74,15 +146,7 @@ export function AllesInEinemPlan() {
             </div>
             <div className="al-wahl" role="group" aria-label="Beispiel wählen">
               {CLIPS.map((c) => (
-                <button
-                  type="button"
-                  key={c.id}
-                  aria-pressed={c.id === clip.id}
-                  onClick={() => {
-                    setClip(c)
-                    setReiter('kurse')
-                  }}
-                >
+                <button type="button" key={c.id} aria-pressed={c.id === clip.id} onClick={() => waehlen(c)}>
                   <img src={bild(c.id, true)} alt="" loading="lazy" />
                   {c.thema}
                 </button>
@@ -100,7 +164,7 @@ export function AllesInEinemPlan() {
             <HandyKopf auftritt={BEISPIEL_PRAXIS} anzahl={`${MUSTERPLAN.length} Übungen · 1 Kurs · ${PDFS.length} Unterlagen`} />
             <div className="al-r" role="group" aria-label="Reiter im Plan">
               {REITER.map((r) => (
-                <button type="button" key={r.id} aria-pressed={r.id === reiter} onClick={() => setReiter(r.id)}>
+                <button type="button" key={r.id} aria-pressed={r.id === reiter} onClick={() => reiterWechseln(r.id)}>
                   {r.name}
                   {r.anzahl && <i>{r.anzahl}</i>}
                 </button>
@@ -140,11 +204,13 @@ export function AllesInEinemPlan() {
             )}
             {reiter === 'kurse' && (
               <div className="al-k">
-                <div className="al-kb" style={{ backgroundImage: `url(${bild(clip.id)})` }}>
-                  <i>
-                    <AbspielZeichen />
-                  </i>
-                </div>
+                <ClipBild
+                  clip={clip}
+                  className="al-kb"
+                  laeuft={spielt === 'handy'}
+                  film={film}
+                  onStart={() => starten('handy')}
+                />
                 <small>
                   <b>Edukation</b> · 1 Min.
                 </small>
@@ -164,7 +230,7 @@ export function AllesInEinemPlan() {
               Merkblatt, Checkliste, Trainingstagebuch: einmal hochladen, an jeden Plan hängen. Zum Lesen am Handy oder
               zum Ausdrucken.
             </p>
-            <button type="button" className="text-link" onClick={() => setReiter('unterlagen')}>
+            <button type="button" className="text-link" onClick={() => reiterWechseln('unterlagen')}>
               Im Plan ansehen
             </button>
           </div>
