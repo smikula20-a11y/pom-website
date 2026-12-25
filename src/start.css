@@ -1711,29 +1711,31 @@
     line-height: 1.04;
     letter-spacing: -0.03em;
   }
-  .wb-suche {
+  .wb .fi-s {
+    margin: 18px 0 12px;
+  }
+  .wb-treffer {
+    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #3b4229;
+  }
+  .wb-mehr {
     display: flex;
     align-items: center;
-    gap: 12px;
-    width: 100%;
-    min-height: 56px;
-    margin: 18px 0 12px;
-    padding: 0 18px;
-    border-radius: 12px;
+    justify-content: center;
+    gap: 10px 20px;
+    margin-top: 18px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: #3b4229;
+  }
+  .wb-mehr .k {
     background: #fff;
-    box-shadow: inset 0 0 0 1.5px #a3ae88;
-    font-weight: 500;
   }
-  .wb-suche:hover {
-    box-shadow: inset 0 0 0 2px var(--oliv-dunkel);
-  }
-  .wb-suche svg {
-    width: 24px;
-    height: 24px;
-    stroke: var(--tinte);
-    stroke-width: 1.9;
-    fill: none;
-    stroke-linecap: round;
+  .wb-mehr .k:hover {
+    background: #e2ebcd;
   }
   .wb .chips {
     margin-bottom: 14px;
@@ -3413,9 +3415,15 @@
     .hero .wb-h {
       font-size: 27px;
     }
-    .wb-suche {
-      min-height: 50px;
+    .wb .fi-s {
       margin: 12px 0 10px;
+    }
+    .wb-mehr {
+      flex-direction: column;
+      margin-top: 14px;
+    }
+    .wb-mehr .k {
+      width: 100%;
     }
     .wb .chips {
       margin-inline: -20px;
@@ -3681,11 +3689,6 @@
     .wb-bilder,
     .wb-uhr {
       display: none;
-    }
-    .wb-suche {
-      gap: 8px;
-      padding: 0 12px;
-      font-size: 14.5px;
     }
   }
   .nur-vorlesen {

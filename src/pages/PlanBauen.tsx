@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FilmRahmen } from '../sections/start/Film'
 import { Kopfbereich } from '../sections/start/Kopfbereich'
-import { Suche } from '../sections/start/Suche'
 import { useBaukasten } from '../sections/start/useBaukasten'
 
 /**
@@ -9,7 +8,7 @@ import { useBaukasten } from '../sections/start/useBaukasten'
  * (Stefan 25.12.2026). Ohne Menü, damit nur eine Sache zu tun ist.
  */
 export default function PlanBauen() {
-  const { sucheOffen, sucheSchliessen, ...baukasten } = useBaukasten()
+  const { logo, plan, post } = useBaukasten()
   return (
     <FilmRahmen>
       <header className="seite">
@@ -24,9 +23,8 @@ export default function PlanBauen() {
       </header>
       <main className="seite kurzseite">
         <div className="oben">
-          <Kopfbereich {...baukasten} kurz />
+          <Kopfbereich logo={logo} plan={plan} post={post} kurz />
         </div>
-        {sucheOffen && <Suche plan={baukasten.plan} schliessen={sucheSchliessen} />}
       </main>
       <footer className="seite kurz-fuss">
         <nav className="w" aria-label="Weitere Seiten">

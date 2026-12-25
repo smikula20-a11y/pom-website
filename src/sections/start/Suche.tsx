@@ -1,17 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { MAX_UEBUNGEN, anzahlUebungen } from '../../content/plan'
-import { BOEGEN, REGIONEN, UEBUNGEN_GESAMT, findeUebungen } from '../../content/uebungen'
+import { UEBUNGEN_GESAMT, findeUebungen } from '../../content/uebungen'
 import type { PlanZustand } from './plan'
+import { REGION_FILTER, Suchfeld, bilderVorausladen } from './Suchfeld'
 import { Auswahlreihe, UebungsKarten } from './UebungsKarten'
-import { Kreuz, Lupe } from './Zeichen'
+import { Kreuz } from './Zeichen'
 
 const PORTION = 48
-
-const FILTER = [
-  { wert: '', name: 'Alle' },
-  ...REGIONEN.map((name, i) => ({ wert: String(i), name })),
-  { wert: 'g', name: 'Gleichgewicht' },
-]
 
 /** Alle Übungen mit Suche und Filter, als Fenster über der Seite. Escape und Klick daneben schließen. */
 export function Suche({ plan, schliessen }: { plan: PlanZustand; schliessen: () => void }) {
@@ -29,8 +24,7 @@ export function Suche({ plan, schliessen }: { plan: PlanZustand; schliessen: () 
     const dialog = fenster.current
     if (!dialog) return
     const ausloeser = document.activeElement
-    // Alle Bilderbögen vorausladen, damit beim Rollen keine leeren Felder auftauchen.
-    for (const bogen of BOEGEN) new Image().src = bogen
+    bilderVorausladen()
     dialog.showModal()
     // Am Handy nicht: Dort ginge sofort die Tastatur auf.
     if (window.matchMedia('(pointer: fine)').matches) feld.current?.focus()
@@ -71,22 +65,15 @@ export function Suche({ plan, schliessen }: { plan: PlanZustand; schliessen: () 
               <Kreuz />
             </button>
           </div>
-          <div className="fi-s">
-            <Lupe />
-            <input
-              ref={feld}
-              type="search"
-              autoComplete="off"
-              spellCheck={false}
-              aria-label="Übungen suchen"
-              placeholder="Zum Beispiel Knie, Theraband, Sitz"
-              value={wort}
-              onChange={(e) => neueSuche(() => setWort(e.target.value))}
-            />
-          </div>
+          <Suchfeld
+            feld={feld}
+            platzhalter="Zum Beispiel Knie, Theraband, Sitz"
+            wort={wort}
+            aendern={(w) => neueSuche(() => setWort(w))}
+          />
           <Auswahlreihe
             beschriftung="Nach Region filtern"
-            werte={FILTER}
+            werte={REGION_FILTER}
             gewaehlt={region}
             waehle={(r) => neueSuche(() => setRegion(r))}
           />

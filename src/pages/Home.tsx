@@ -15,17 +15,17 @@ import { ZehnMinuten } from '../sections/start/ZehnMinuten'
 
 /** Startseite (Entwurf von Stefan abgenommen 25.12.2026). Stile in src/start.css. */
 export default function Home() {
-  const { sucheOffen, sucheSchliessen, ...baukasten } = useBaukasten()
+  const { logo, plan, post, sucheOffen, sucheOeffnen, sucheSchliessen } = useBaukasten()
 
   return (
     <FilmRahmen>
       <main className="seite">
         <div className="oben">
-          <Kopfbereich {...baukasten} />
+          <Kopfbereich logo={logo} plan={plan} post={post} />
         </div>
         <Schritte />
         <ZehnMinuten />
-        <Bibliothek sucheOeffnen={baukasten.sucheOeffnen} />
+        <Bibliothek sucheOeffnen={sucheOeffnen} />
         <AllesInEinemPlan />
         <Planassistent />
         <Umsatz />
@@ -33,7 +33,7 @@ export default function Home() {
         <FuerWen />
         <Fragen />
         <Schluss />
-        {sucheOffen && <Suche plan={baukasten.plan} schliessen={sucheSchliessen} />}
+        {sucheOffen && <Suche plan={plan} schliessen={sucheSchliessen} />}
       </main>
     </FilmRahmen>
   )

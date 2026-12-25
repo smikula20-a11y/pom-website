@@ -47,13 +47,11 @@ export function Kopfbereich({
   logo,
   plan,
   post,
-  sucheOeffnen,
   kurz = false,
 }: {
   logo: LogoZustand
   plan: PlanZustand
   post: PlanPost
-  sucheOeffnen: () => void
   /** Für /plan: nur das Nötigste, die Knöpfe zur App kommen erst nach dem Plan. */
   kurz?: boolean
 }) {
@@ -74,7 +72,7 @@ export function Kopfbereich({
       {ansicht === 'ankommen' ? (
         <Ankommen logo={logo} plan={plan} kurz={kurz} />
       ) : (
-        <Werkbank plan={plan} logo={logo} post={post} sucheOeffnen={sucheOeffnen} />
+        <Werkbank plan={plan} logo={logo} post={post} />
       )}
     </section>
   )

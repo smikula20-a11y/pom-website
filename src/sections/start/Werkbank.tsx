@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MAX_UEBUNGEN, anzahlUebungen, type Auftritt } from '../../content/plan'
-import { REGIONEN, UEBUNGEN_GESAMT, auswahl } from '../../content/uebungen'
+import { UEBUNGEN_GESAMT, findeUebungen } from '../../content/uebungen'
 import { OHNE_LOGO, type LogoZustand } from './logo'
 import { LogoWahl } from './LogoWahl'
 import { MitnehmenKnoepfe } from './MitnehmenKnoepfe'
@@ -8,17 +8,13 @@ import { Blatt, EndBild, Handy, HandyKopf, praxisFarbe } from './Muster'
 import { sekunden, type PlanZustand } from './plan'
 import type { PlanPost } from './planPost'
 import { PlanSchicken } from './PlanSchicken'
+import { REGION_FILTER, Suchfeld, bilderVorausladen } from './Suchfeld'
 import { Auswahlreihe, UebungsKarten } from './UebungsKarten'
-import { HakenRund, Kreuz, Lupe } from './Zeichen'
+import { HakenRund, Kreuz } from './Zeichen'
 
-/** Regionen zum Filtern. Nacken und Ellbogen fehlen, dort gäbe es unter den 24 zu wenig Übungen. */
-const FILTER = [
-  { wert: '', name: 'Alle' },
-  ...['Rücken', 'Schulter', 'Hand', 'Rumpf', 'Hüfte', 'Knie', 'Fuß'].map((name) => ({
-    wert: String(REGIONEN.findIndex((r) => r === name)),
-    name,
-  })),
-]
+/** So viele Übungen stehen zuerst da, danach kommen sie portionsweise dazu. */
+const ERSTE = 12
+const PORTION = 24
 
 function Zaehler({
   name,
@@ -144,19 +140,63 @@ function PlanBuehne({
   )
 }
 
-/** Schritt 2: Übungen antippen. */
-function Bauen({ plan, sucheOeffnen }: { plan: PlanZustand; sucheOeffnen: () => void }) {
+/**
+ * Schritt 2: Übungen antippen. Suche, Filter und Karten arbeiten direkt hier mit allen Übungen, ohne Fenster
+ * (Stefan 25.12.2026). Mehr Karten kommen nur auf Knopfdruck, sonst wäre der Rest der Seite nie zu erreichen.
+ */
+function Bauen({ plan }: { plan: PlanZustand }) {
+  const [wort, setWort] = useState('')
   const [region, setRegion] = useState('')
-  const karten = auswahl.filter((u) => u.regionen.includes(region)).slice(0, 12)
+  const [zeige, setZeige] = useState(ERSTE)
+  const treffer = findeUebungen(wort, region)
+  const sichtbar = Math.min(zeige, treffer.length)
+  const gesucht = wort.trim() !== ''
   return (
     <>
       <h1 className="wb-h">Tipp an, was in den Plan soll.</h1>
-      <button type="button" className="wb-suche" onClick={sucheOeffnen}>
-        <Lupe />
-        <span>Alle {UEBUNGEN_GESAMT} Übungen durchsuchen</span>
-      </button>
-      <Auswahlreihe beschriftung="Übungen filtern" werte={FILTER} gewaehlt={region} waehle={setRegion} />
-      <UebungsKarten key={region} uebungen={karten} plan={plan} />
+      <Suchfeld
+        platzhalter={`${UEBUNGEN_GESAMT} Übungen durchsuchen`}
+        wort={wort}
+        aendern={(w) => {
+          setWort(w)
+          setZeige(ERSTE)
+        }}
+      />
+      <Auswahlreihe
+        beschriftung="Übungen filtern"
+        werte={REGION_FILTER}
+        gewaehlt={region}
+        waehle={(r) => {
+          bilderVorausladen()
+          setRegion(r)
+          setZeige(ERSTE)
+        }}
+      />
+      <p className={gesucht || region ? 'wb-treffer' : 'nur-vorlesen'} role="status">
+        {treffer.length
+          ? anzahlUebungen(treffer.length)
+          : 'Nichts gefunden. Versuch ein kürzeres Wort oder eine andere Region.'}
+      </p>
+      <UebungsKarten key={`${region} ${wort}`} uebungen={treffer.slice(0, zeige)} plan={plan} />
+      {treffer.length > ERSTE && (
+        <div className="wb-mehr">
+          <p>
+            {sichtbar} von {treffer.length}
+          </p>
+          {sichtbar < treffer.length && (
+            <button
+              type="button"
+              className="k k-rand"
+              onClick={() => {
+                bilderVorausladen()
+                setZeige(zeige + PORTION)
+              }}
+            >
+              Weitere Übungen zeigen
+            </button>
+          )}
+        </div>
+      )}
       {/* Am Handy hier statt in der Leiste, damit mehr Übungen zu sehen sind. */}
       <Dosis plan={plan} />
     </>
@@ -236,12 +276,10 @@ export function Werkbank({
   plan,
   logo,
   post,
-  sucheOeffnen,
 }: {
   plan: PlanZustand
   logo: LogoZustand
   post: PlanPost
-  sucheOeffnen: () => void
 }) {
   const auftritt = logo.auftritt ?? OHNE_LOGO
   return (
@@ -254,7 +292,7 @@ export function Werkbank({
         {plan.fertig ? (
           <Mitnehmen plan={plan} auftritt={auftritt} post={post} />
         ) : (
-          <Bauen plan={plan} sucheOeffnen={sucheOeffnen} />
+          <Bauen plan={plan} />
         )}
       </div>
       {!plan.fertig && <Leiste plan={plan} />}
@@ -267,8 +305,9 @@ export function Werkbank({
         )}
       </div>
       <p className="wb-ehrlich">
-        Vereinfachte Vorschau der App. In BASIC passen bis zu {MAX_UEBUNGEN} Übungen in einen Plan. Dein Logo und deine
-        Farbe gehören zu PRO.
+        Vereinfachte Vorschau der App. Bei Übungen mit Abspielzeichen läuft das Video schon hier, alle anderen Videos
+        siehst du in der App. In BASIC passen bis zu {MAX_UEBUNGEN} Übungen in einen Plan. Dein Logo und deine Farbe
+        gehören zu PRO.
       </p>
     </div>
   )
