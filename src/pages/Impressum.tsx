@@ -102,8 +102,8 @@ export default function Impressum() {
         <p>
           Die auf dieser Website veröffentlichten Inhalte, Texte, Grafiken und Logos unterliegen dem
           österreichischen Urheberrecht. Jede Verwertung außerhalb der Grenzen des Urheberrechts bedarf
-          der vorherigen schriftlichen Zustimmung. Das in der Produktvorschau gezeigte Übungsfoto stammt
-          aus eigenem Bildmaterial von Place of Motion.
+          der vorherigen schriftlichen Zustimmung. Die Übungsfotos und Übungsvideos auf dieser Website
+          stammen aus eigenem Bildmaterial von Place of Motion oder sind mit KI erstellt.
         </p>
       </div>
     </main>

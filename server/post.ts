@@ -5,8 +5,10 @@ export const KONTAKT = 'office@placeofmotion.com'
 
 /** Zugangsdaten stehen nur bei Vercel (Settings > Environment Variables). Ohne sie: null, es geht nichts raus. */
 function zugang() {
-  const { MAIL_KONTO: konto, MAIL_PASSWORT: passwort, MAIL_SERVER: server } = process.env
-  return konto && passwort ? { konto, passwort, server: server || 'smtp.easyname.com' } : null
+  const { MAIL_KONTO: konto, MAIL_PASSWORT: passwort, MAIL_BENUTZER: benutzer, MAIL_SERVER: server } = process.env
+  return konto && passwort
+    ? { konto, passwort, benutzer: benutzer || konto, server: server || 'smtp.easyname.com' }
+    : null
 }
 
 /** Schlüssel für die Unterschrift im Bestätigungslink, damit Stefan nur ein Passwort eintragen muss. */
@@ -22,7 +24,7 @@ export async function sende(mail: SendMailOptions): Promise<boolean> {
     host: daten.server,
     port: 465,
     secure: true,
-    auth: { user: daten.konto, pass: daten.passwort },
+    auth: { user: daten.benutzer, pass: daten.passwort },
     connectionTimeout: 8000,
     socketTimeout: 12000,
   })
