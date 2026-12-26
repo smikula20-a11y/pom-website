@@ -2510,11 +2510,10 @@
       padding: 22px 20px 24px;
     }
     .al-frage {
+      flex-wrap: wrap;
+      gap: 0 16px;
       padding: 10px 20px;
       font-size: 14px;
-    }
-    .al-frage span {
-      display: none;
     }
     /* Die Auswahl direkt unter das Video, sonst ändert sich beim Antippen etwas außerhalb des Bildes. */
     .al-wahl {

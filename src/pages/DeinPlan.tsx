@@ -138,7 +138,8 @@ function Video({ uebung }: { uebung: Uebung }) {
   return (
     <figure>
       <div className="dp-v" style={ausschnitt(uebung, 'beide')}>
-        <Film src={uebung.film} beschreibung={`Übungsvideo ${uebung.name}`} />
+        <Film src={uebung.film} beschreibung={`Übungsvideo ${uebung.name}${uebung.ki ? ', mit KI erzeugt' : ''}`} />
+        {uebung.ki && <span className="ki">KI</span>}
         <AnhaltenKnopf />
       </div>
     </figure>

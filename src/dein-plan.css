@@ -184,6 +184,14 @@ main.dp {
     background-color: #f0f0ed;
     background-repeat: no-repeat;
   }
+  .dp-v > .ki {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    padding: 2px 7px;
+    font-size: 13px;
+    pointer-events: none;
+  }
   .dp-d {
     margin-top: 14px;
     padding: 14px 16px;

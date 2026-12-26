@@ -7,6 +7,7 @@ import { Ahornblatt, Handy, HandyKopf, HandyZeile, MUSTERPLAN, praxisFarbe } fro
 /**
  * Beispiele: die Kurzclips „Rücken verstehen“ aus der App (src/constants.ts, COURSES).
  * Die Filme sind die neutralen Fassungen ohne Logo, also genau das, was Patient:innen im Plan sehen.
+ * „mit KI-Stimme“ steht schon vor dem Abspielen da: Der Hinweis im Abspann allein kommt zu spät (Art. 50 Abs. 5 KI-Verordnung).
  */
 const CLIPS = [
   { id: 'haltung', thema: 'Haltung', titel: 'Rücken verstehen: Mythos Haltung', frage: 'Muss man immer gerade sitzen?' },
@@ -63,7 +64,7 @@ function ClipBild({
           aria-label={clip.titel}
         />
       ) : (
-        <button type="button" className="al-start" aria-label={`Video mit Ton abspielen: ${clip.titel}`} onClick={onStart}>
+        <button type="button" className="al-start" aria-label={`Video mit KI-Stimme abspielen: ${clip.titel}`} onClick={onStart}>
           <i>
             <AbspielZeichen />
           </i>
@@ -149,7 +150,7 @@ export function AllesInEinemPlan() {
           />
           <p className="al-frage">
             <b>{clip.frage}</b>
-            <span>1 Min. mit Ton</span>
+            <span>1 Min. mit KI-Stimme</span>
           </p>
           <div className="al-t">
             <div>
@@ -236,7 +237,7 @@ export function AllesInEinemPlan() {
                   onStart={() => starten('handy')}
                 />
                 <small>
-                  <b>Edukation</b> · 1 Min.
+                  <b>Edukation</b> · 1 Min. mit KI-Stimme
                 </small>
                 <strong>{clip.titel}</strong>
                 <p>{clip.frage}</p>
