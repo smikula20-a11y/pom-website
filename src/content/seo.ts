@@ -10,9 +10,11 @@ export const SITE_URL = 'https://placeofmotion.com'
 
 export const seiten = {
   '/': {
-    title: 'Place of Motion - Digitale Trainingspläne für deine Praxis',
+    // Wortlaut aus der Suchbegriff-Auswertung vom 23.12.2026 (Notion, Gesamtbericht Suchbegriffe):
+    // Name vorne, weil fast alle nach „Place of Motion“ suchen; dazu die Wörter der Therapeut:innen.
+    title: 'Place of Motion - Übungspläne für Physio- und Ergotherapie',
     description:
-      'Erstelle digitale Trainingspläne für deine Patienten - per QR-Code aufs Handy, mit Video pro Übung. Kostenlos starten, optional verkaufen. Für Physiotherapeut:innen.',
+      'Stell Heimübungen zu einem Plan mit Video zusammen und gib ihn per QR-Code, Link oder Ausdruck mit. Patient:innen brauchen keine App. Kostenlos starten.',
   },
   '/uebungsplan-software': {
     title: 'Übungsplan-Software für Physiotherapie in Österreich | Place of Motion',
@@ -70,6 +72,24 @@ export const seiten = {
 } as const
 
 export type Seitenpfad = keyof typeof seiten
+
+/** Seiten, die man nur über QR-Code, Mail oder einen geteilten Link erreicht (nicht im Index, nicht in der Sitemap). */
+export const seitenOhneIndex: Record<string, { title: string; description: string }> = {
+  // Nicht im Index: gleicher Baukasten wie auf der Startseite, bei Google soll die Startseite gefunden werden.
+  '/plan': {
+    title: 'Bau dir deinen ersten Übungsplan | Place of Motion',
+    description:
+      'Übungen antippen, fertig. Du bekommst den Plan aufs Handy und als PDF per E-Mail. Gratis und ohne Konto, für Physio- und Ergotherapie.',
+  },
+  '/dein-plan': {
+    title: 'Dein Übungsplan | Place of Motion',
+    description: 'Probeplan mit Übungsvideos, zusammengestellt auf placeofmotion.com.',
+  },
+  '/tipps-bestaetigen': {
+    title: 'Tipps per E-Mail | Place of Motion',
+    description: 'Bestätigung für Tipps und Neues von Place of Motion per E-Mail.',
+  },
+}
 
 /** Für unbekannte Adressen (404.html, nicht im Index). */
 export const nichtGefunden = {

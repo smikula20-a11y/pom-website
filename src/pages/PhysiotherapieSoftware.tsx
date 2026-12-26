@@ -4,7 +4,7 @@ import { Button } from '../components/Button'
 import { Container, Eyebrow, Reveal } from '../components/primitives'
 import { HaeufigeFragen, UnterseiteH2 } from '../components/Unterseite'
 import { Zeichen, ZellInhalt } from '../components/Vergleichszelle'
-import { FinalCta } from '../sections/MidSections'
+import { FinalCta } from '../sections/FinalCta'
 import { cta } from '../content/site'
 import { erfuellt, korrektur, zaehlbar } from '../content/vergleich'
 import {

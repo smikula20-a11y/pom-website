@@ -1,6 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "regions": ["fra1"],
+  "functions": {
+    "api/plan-mail.ts": {
+      "maxDuration": 30,
+      "includeFiles": "{druck,node_modules/@fontsource/{inter,outfit}/files}/{*.jpg,pom-logo.png,inter-latin-400-normal.woff,inter-latin-600-normal.woff,outfit-latin-600-normal.woff}"
+    }
+  },
   "redirects": [
     { "source": "/start", "destination": "/", "permanent": true },
     { "source": "/startseite", "destination": "/", "permanent": true },

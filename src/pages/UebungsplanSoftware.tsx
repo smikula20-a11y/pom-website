@@ -19,7 +19,7 @@ import {
 import { KnopfPaar } from '../components/KnopfPaar'
 import { Container, Eyebrow, Reveal } from '../components/primitives'
 import { HaeufigeFragen, Textlink, UnterseiteH2 } from '../components/Unterseite'
-import { FinalCta } from '../sections/MidSections'
+import { FinalCta } from '../sections/FinalCta'
 import {
   anders,
   auswahl,

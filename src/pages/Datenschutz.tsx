@@ -1,7 +1,8 @@
 import { impressum } from '../content/site'
 
-/** Datenschutzerklärung für Website und App. Wortlaut aus der freigegebenen Fassung,
- *  Änderungen nur nach Freigabe durch Stefan. Der Stand steht in content/site.ts. */
+/** Datenschutzerklärung für Website und App. Wortlaut aus der freigegebenen Fassung
+ *  (Punkt 6, 9, 16 und Empfänger: Stefan Ja am 26.12.2026), Änderungen nur nach
+ *  Freigabe durch Stefan. Der Stand steht in content/site.ts. */
 export default function Datenschutz() {
   return (
     <main style={{ background: '#fff' }}>
@@ -93,11 +94,16 @@ export default function Datenschutz() {
           Verbindung zu Google-Servern und keine Übermittlung Ihrer IP-Adresse an Dritte statt.
         </p>
 
-        <h3>6. Produkt-Demo</h3>
+        <h3>6. Übungsplan ausprobieren</h3>
         <p>
-          Die animierte Produktvorschau läuft ohne externe Einbindung. Erst wenn Sie aktiv auf
-          „Live-Demo ansehen“ klicken, wird eine Demo von unserer eigenen Subdomain
-          (demo.placeofmotion.com) nachgeladen.
+          Auf der Website können Sie einen Übungsplan zusammenstellen. Das läuft in Ihrem Browser.
+          Ihre Angaben gehen erst dann an unseren Server, wenn Sie sich den Plan per E-Mail schicken
+          lassen (Punkt 16).
+        </p>
+        <p>
+          Der QR-Code und der Link öffnen Ihren Plan am Handy. Übungen, Dosierung, Name und Farbe
+          stehen dabei in der Adresse hinter dem Zeichen „#“. Diesen Teil schickt Ihr Browser nicht
+          an unseren Server. Wer den Link hat, kann den Plan sehen.
         </p>
 
         <h3>7. Terminbuchung (Calendly)</h3>
@@ -127,14 +133,26 @@ export default function Datenschutz() {
           etwaiger gesetzlicher Aufbewahrungsfristen.
         </p>
 
-        <h3>9. Cookies und Tracking auf der Website</h3>
+        <h3>9. Cookies und Zählung auf der Website</h3>
         <p>
-          Diese Website setzt keine Cookies zur Analyse oder Werbung und bindet keine Zähl- oder
-          Trackingdienste ein. Es werden nur technisch notwendige Daten im Rahmen des Hostings
-          verarbeitet. Die Links zu Calendly und zur Kassa enthalten eine Kennung der Stelle, von der
-          Sie kommen (siehe Punkt 7 und Punkt 14). Die Website enthält kein Kontaktformular und keine
-          Registrierung. Die Registrierung für das
-          Produkt erfolgt in der App. Dafür gilt Teil C.
+          Diese Website setzt keine Cookies zur Analyse oder Werbung und speichert dafür auch sonst
+          nichts auf Ihrem Gerät.
+        </p>
+        <p>
+          <strong>Zählung ohne Wiedererkennen.</strong> Im Baukasten für Übungspläne zählen wir vier
+          Schritte: Seite geöffnet, Plan begonnen, Plan fertig, E-Mail eingetragen. Gespeichert
+          werden nur der Schritt, die Seite und der Zeitpunkt. Ihre IP-Adresse, Ihr Gerät und Ihre
+          E-Mail-Adresse stehen nicht dabei. Wir erkennen daher nicht, wer Sie sind und ob Sie
+          wiederkommen. So sehen wir, an welcher Stelle Besucherinnen und Besucher aufhören, und
+          können die Website verbessern. Die Zahlen liegen bei Vercel (Punkt 4). Rechtsgrundlage für
+          die kurze Verarbeitung beim Übertragen ist unser berechtigtes Interesse daran (Art. 6 Abs.
+          1 lit. f DSGVO).
+        </p>
+        <p>
+          Die Links zu Calendly und zur Kassa enthalten eine Kennung der Stelle, von der Sie kommen
+          (siehe Punkt 7 und Punkt 14). Das einzige Formular der Website ist das Feld, über das Sie
+          sich einen Übungsplan schicken lassen (Punkt 16). Die Registrierung für das Produkt
+          erfolgt in der App. Dafür gilt Teil C.
         </p>
 
         <h2 className="teil">Teil C: App app.placeofmotion.com</h2>
@@ -328,6 +346,17 @@ export default function Datenschutz() {
           b DSGVO.
         </p>
         <p>
+          <strong>Übungsplan von der Website.</strong> Wenn Sie sich einen Übungsplan schicken
+          lassen, verarbeiten wir Ihre E-Mail-Adresse, die gewählten Übungen, den angezeigten Namen,
+          die Farbe und, falls Sie eines hochladen, Ihr Logo. Daraus entsteht das PDF, das wir Ihnen
+          schicken. Die Verarbeitung läuft bei Vercel (Punkt 4), den Versand übernimmt easyname. In
+          einer Datenbank speichern wir diese Angaben nicht. Kann die E-Mail nicht zugestellt
+          werden, erhalten wir eine Fehlermeldung mit Ihrer Adresse. Zum Schutz vor Missbrauch
+          zählen wir kurz mit, wie oft von einem Anschluss und an eine Adresse angefragt wird.
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, für den Schutz vor Missbrauch Art. 6 Abs.
+          1 lit. f DSGVO.
+        </p>
+        <p>
           <strong>Mitteilungen zum Vertrag.</strong> Wir schreiben Ihnen an die E-Mail-Adresse Ihres
           Kontos, wenn wir dazu verpflichtet sind oder der Vertrag es vorsieht. Das sind zum
           Beispiel Änderungen der AGB oder des Vertrags zur Auftragsverarbeitung, ein neuer
@@ -335,9 +364,19 @@ export default function Datenschutz() {
           Abs. 1 lit. b und lit. c DSGVO.
         </p>
         <p>
-          <strong>Keine Werbung per E-Mail.</strong> Wir verschicken derzeit keinen Newsletter und
-          keine Werbe-E-Mails an registrierte Nutzerinnen und Nutzer. Sollte sich das ändern,
-          ergänzen wir diese Erklärung vorher.
+          <strong>Tipps und Neues per E-Mail.</strong> Tipps und Neues zu Place of Motion schicken
+          wir Ihnen nur, wenn Sie das ankreuzen und danach in der E-Mail bestätigen. Das ist
+          freiwillig, den Plan bekommen Sie auch ohne. Wir speichern dann Ihre E-Mail-Adresse, die
+          beiden Zeitpunkte und den Wortlaut Ihrer Zustimmung. Die Bestätigung kommt in unserem
+          Postfach an (Punkt 17). Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
+          § 174 TKG 2021). Sie können sie jederzeit widerrufen, zum Beispiel mit einer Antwort auf
+          eine dieser E-Mails oder an office@placeofmotion.com. Den Nachweis heben wir danach noch
+          drei Jahre auf.
+        </p>
+        <p>
+          <strong>Keine Werbung ohne Ihre Einwilligung.</strong> Wer nicht zugestimmt hat, bekommt
+          von uns keine Werbe-E-Mails, auch nicht als registrierte Nutzerin oder registrierter
+          Nutzer.
         </p>
 
         <h3>17. Hilfe, Einschulung und Kundenverwaltung</h3>
@@ -485,13 +524,17 @@ export default function Datenschutz() {
               </tr>
               <tr>
                 <td data-label="Empfänger">Vercel Inc., USA</td>
-                <td data-label="Wofür">Auslieferung von Website und App</td>
+                <td data-label="Wofür">
+                  Auslieferung von Website und App, Übungsplan und Zählung auf der Website
+                </td>
                 <td data-label="Rolle">Auftragsverarbeiter</td>
                 <td data-label="Ort">weltweites Auslieferungsnetz, Hauptverarbeitung USA</td>
               </tr>
               <tr>
                 <td data-label="Empfänger">easyname GmbH, Wien</td>
-                <td data-label="Wofür">Versand der E-Mails der App, Domain</td>
+                <td data-label="Wofür">
+                  Versand der E-Mails der App und der Übungspläne von der Website, Domain
+                </td>
                 <td data-label="Rolle">Auftragsverarbeiter</td>
                 <td data-label="Ort">EU oder EWR</td>
               </tr>

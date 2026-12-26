@@ -17,6 +17,8 @@ const MIT_KENNUNG = ['calendly.com', 'online.placeofmotion.com']
 
 const SEITEN: Record<string, string> = {
   '/': 'startseite',
+  '/dein-plan': 'dein-plan',
+  '/plan': 'plan',
   '/einrichtungen': 'einrichtungen',
   '/uebungsplan-software': 'uebungsplan-software',
   '/uebungsplaene-verkaufen': 'uebungsplaene-verkaufen',

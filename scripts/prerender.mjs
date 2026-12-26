@@ -11,9 +11,8 @@ const dist = path.join(wurzel, 'dist')
 const serverBundle = path.join(wurzel, 'dist-ssr', 'entry-server.js')
 
 const vorlage = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const { render, seiten, nichtGefunden, organisation, strukturierteDaten, SITE_URL } = await import(
-  pathToFileURL(serverBundle).href
-)
+const { render, seiten, nichtGefunden, seitenOhneIndex, organisation, strukturierteDaten, uebungen, SITE_URL } =
+  await import(pathToFileURL(serverBundle).href)
 
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -44,12 +43,13 @@ for (const [pfad, meta] of Object.entries(seiten)) {
   console.log(`vorab gerendert: ${pfad}`)
 }
 
-// Vercel zeigt 404.html bei jeder Adresse, die es nicht gibt (mit Status 404).
-fs.writeFileSync(
-  path.join(dist, '404.html'),
-  seite('/404', nichtGefunden, ['<meta name="robots" content="noindex" />']),
-)
-console.log('vorab gerendert: 404.html')
+// Nicht für Suchmaschinen: Seiten hinter QR-Code, Mail oder geteiltem Link und die Fehlerseite, die Vercel bei jeder
+// Adresse zeigt, die es nicht gibt (mit Status 404).
+for (const [pfad, meta] of [...Object.entries(seitenOhneIndex), ['/404', nichtGefunden]]) {
+  const datei = `${pfad.slice(1)}.html`
+  fs.writeFileSync(path.join(dist, datei), seite(pfad, meta, ['<meta name="robots" content="noindex" />']))
+  console.log(`vorab gerendert: ${datei}`)
+}
 
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
@@ -60,5 +60,26 @@ const sitemap = [
 ].join('\n')
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)
 console.log('geschrieben: sitemap.xml')
+
+// Weiterleitungen gehen bei Vercel vor: Liegt eine Datei unter einer weitergeleiteten Adresse, bekommt
+// der Browser statt ihr die Startseite. So fehlten am 25.12.2026 alle Bilder unter /start/ in der Vorschau.
+const { redirects } = JSON.parse(fs.readFileSync(path.join(wurzel, 'vercel.json'), 'utf8'))
+const weitergeleitet = redirects.map(({ source }) => {
+  const [anfang, rest] = source.split('/:path*')
+  if (rest || anfang.includes(':')) throw new Error(`Weiterleitung lässt sich hier nicht prüfen: ${source}`)
+  return { source, trifft: (url) => url === anfang || (rest === '' && url.startsWith(`${anfang}/`)) }
+})
+for (const datei of fs.readdirSync(dist, { recursive: true, withFileTypes: true })) {
+  if (!datei.isFile()) continue
+  const url = `/${path.relative(dist, path.join(datei.parentPath, datei.name)).split(path.sep).join('/')}`
+  const verdeckt = weitergeleitet.find((w) => w.trifft(url) || w.trifft(url.replace(/\.html$/, '')))
+  if (verdeckt) throw new Error(`${url} ist nicht erreichbar, vercel.json leitet ${verdeckt.source} um`)
+}
+console.log('geprüft: keine Datei liegt unter einer Weiterleitung')
+
+// Im Baukasten hat jede Übung ein Abspielzeichen, also muss es zu jeder den Ausschnitt geben.
+const ohneFilm = uebungen.filter((u) => !fs.existsSync(path.join(dist, u.film)))
+if (ohneFilm.length) throw new Error(`Kurzvideo fehlt: ${ohneFilm.map((u) => u.id).join(', ')}`)
+console.log(`geprüft: ${uebungen.length} Übungen haben ein Kurzvideo`)
 
 fs.rmSync(path.join(wurzel, 'dist-ssr'), { recursive: true, force: true })
