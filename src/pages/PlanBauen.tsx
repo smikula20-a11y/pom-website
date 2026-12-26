@@ -8,7 +8,7 @@ import { useBaukasten } from '../sections/start/useBaukasten'
  * (Stefan 25.12.2026). Ohne Menü, damit nur eine Sache zu tun ist.
  */
 export default function PlanBauen() {
-  const { logo, plan, post } = useBaukasten()
+  const { logo, plan, post } = useBaukasten('Kurze Seite')
   return (
     <FilmRahmen>
       <header className="seite">

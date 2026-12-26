@@ -15,7 +15,7 @@ import { ZehnMinuten } from '../sections/start/ZehnMinuten'
 
 /** Startseite (Entwurf von Stefan abgenommen 25.12.2026). Stile in src/start.css. */
 export default function Home() {
-  const { logo, plan, post, uebungenZeigen } = useBaukasten()
+  const { logo, plan, post, uebungenZeigen } = useBaukasten('Startseite')
   const { hash, key } = useLocation()
 
   // „Übungen“ im Menü und der Link bei Schritt 1 öffnen den Baukasten. key: auch beim zweiten Antippen.
