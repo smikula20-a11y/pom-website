@@ -191,16 +191,7 @@
   .ruf {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px 14px;
-  }
-  .ruf > div {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .ruf small {
-    font-size: 14px;
-    line-height: 1.35;
+    gap: 12px 14px;
   }
   /* Kopfleiste */
   .kopf {
@@ -334,7 +325,7 @@
     grid-area: a;
     background: #fff;
     border-radius: 22px;
-    padding: 22px 24px 12px;
+    padding: 22px 24px 18px;
     box-shadow:
       0 24px 50px -30px rgba(60, 85, 10, 0.5),
       0 0 0 1px rgba(107, 132, 41, 0.14);
@@ -342,14 +333,10 @@
   .hero-g .ruf {
     grid-area: r;
     align-content: start;
-    gap: 16px 12px;
+    gap: 12px;
   }
   .hero-g .ruf .k {
     padding-inline: 22px;
-  }
-  .hero-g .ruf small {
-    color: #3b4229;
-    padding-left: 2px;
   }
   .hero .vertrauen {
     grid-area: v;
@@ -1075,11 +1062,13 @@
   }
   .look-u {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0 20px;
     margin-top: 6px;
+  }
+  /* Ein Fehler steht in eigener Zeile über "Logo hochladen". */
+  .look-u .fehl {
+    flex-basis: 100%;
   }
   .look-h {
     font-size: 14px;
@@ -2862,9 +2851,6 @@
     line-height: 1;
     letter-spacing: -0.035em;
   }
-  .schluss small {
-    color: #343b22;
-  }
   .tel-z {
     margin-top: 26px;
     font-weight: 500;
@@ -2942,7 +2928,6 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 24px 32px;
     }
-    .hero-g .ruf > div,
     .hero-g .ruf .k {
       width: 100%;
     }
@@ -3054,7 +3039,6 @@
       grid-template-areas: "l" "a" "b" "r" "v";
       grid-template-rows: none;
     }
-    .hero-g .ruf > div,
     .hero-g .ruf .k {
       width: auto;
     }
@@ -3156,13 +3140,11 @@
       font-size: 17px;
     }
     .adr {
-      padding: 18px 16px 8px;
+      padding: 18px 16px 14px;
       margin-inline: -6px;
       border-radius: 18px;
     }
-    .ruf > div,
     .ruf .k,
-    .hero-g .ruf > div,
     .hero-g .ruf .k {
       width: 100%;
     }

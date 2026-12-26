@@ -2,7 +2,7 @@ import { useId } from 'react'
 import type { LogoZustand } from './logo'
 
 /** Knopf zum Hochladen des Logos. Das Bild bleibt im Browser. */
-export function LogoHochladen({ logo, text, danach }: { logo: LogoZustand; text: string; danach?: () => void }) {
+export function LogoHochladen({ logo, text }: { logo: LogoZustand; text: string }) {
   return (
     <label className="hoch">
       {text}
@@ -10,7 +10,7 @@ export function LogoHochladen({ logo, text, danach }: { logo: LogoZustand; text:
         type="file"
         accept="image/png,image/jpeg,image/webp,image/svg+xml"
         onChange={(e) => {
-          void logo.ausDatei(e.target.files?.[0]).then((geklappt) => geklappt && danach?.())
+          void logo.ausDatei(e.target.files?.[0])
           // Dieselbe Datei soll sich ein zweites Mal wählen lassen.
           e.target.value = ''
         }}
@@ -19,7 +19,10 @@ export function LogoHochladen({ logo, text, danach }: { logo: LogoZustand; text:
   )
 }
 
-/** Eingabe der Website-Adresse mit Knopf und Hochladen, oben auf der Seite und im Baukasten. */
+/**
+ * Eingabe der Website-Adresse. Oben auf der Seite gibt es bewusst nur Feld und Knopf (Stefan 26.12.2026):
+ * Leer geht es ohne Logo weiter, das Hochladen kommt erst im Baukasten.
+ */
 export function LogoFeld({
   logo,
   frage,
@@ -47,7 +50,10 @@ export function LogoFeld({
         noValidate
         onSubmit={(e) => {
           e.preventDefault()
-          if (logo.ausAdresse()) weiter?.()
+          if (weiter && !logo.adresse.trim()) {
+            logo.ohneAdresse()
+            weiter()
+          } else if (logo.ausAdresse()) weiter?.()
         }}
       >
         <input
@@ -70,14 +76,9 @@ export function LogoFeld({
       </form>
       <div className="look-u">
         <p id={`${id}-hinweis`} className={logo.fehler ? 'fehl' : 'look-h'} aria-live="polite">
-          {logo.fehler || 'Bleibt in deinem Browser, bis du dir den Plan schicken lässt.'}
+          {logo.fehler || (weiter && 'Keine Website? Einfach leer lassen.')}
         </p>
-        <LogoHochladen logo={logo} text="Oder Logo hochladen" danach={weiter} />
-        {weiter && (
-          <button type="button" className="weg-l" onClick={weiter}>
-            Ohne Logo gleich Übungen aussuchen
-          </button>
-        )}
+        {!weiter && <LogoHochladen logo={logo} text="Oder Logo hochladen" />}
       </div>
     </>
   )

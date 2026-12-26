@@ -24,22 +24,16 @@ export function KnopfLink({
   )
 }
 
-/** Die zwei Knöpfe der Website, überall in dieser Reihenfolge, mit einer Zeile, was danach passiert. */
-export function Knopfpaar({ stelle, zeile = cta.primary.zeile }: { stelle: string; zeile?: string }) {
+/** Die zwei Knöpfe der Website, überall in dieser Reihenfolge und ohne Zeile darunter (Stefan 26.12.2026). */
+export function Knopfpaar({ stelle }: { stelle: string }) {
   return (
     <div className="ruf">
-      <div>
-        <KnopfLink href={cta.primary.href} stelle={stelle} art="dunkel">
-          {cta.primary.label}
-        </KnopfLink>
-        <small>{zeile}</small>
-      </div>
-      <div>
-        <KnopfLink href={cta.secondary.href} stelle={stelle} art="rand">
-          {cta.secondary.label}
-        </KnopfLink>
-        <small>{cta.secondary.zeile}</small>
-      </div>
+      <KnopfLink href={cta.primary.href} stelle={stelle} art="dunkel">
+        {cta.primary.label}
+      </KnopfLink>
+      <KnopfLink href={cta.secondary.href} stelle={stelle} art="rand">
+        {cta.secondary.label}
+      </KnopfLink>
     </div>
   )
 }

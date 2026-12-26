@@ -114,15 +114,24 @@ export function useLogo() {
       return false
     }
     setFehler('')
-    setAuftritt({ art: 'zeichen', ...praxis, farbe: FARBEN[0].hex })
+    // Ein schon hochgeladenes Logo bleibt, nur der Name kommt aus der Adresse.
+    setAuftritt((vorher) =>
+      vorher?.art === 'bild' ? { ...vorher, ...praxis } : { art: 'zeichen', ...praxis, farbe: FARBEN[0].hex },
+    )
     return true
   }
 
+  /** Feld leer gelassen: weiter ohne Namen, ein hochgeladenes Logo bleibt. */
+  function ohneAdresse() {
+    setFehler('')
+    setAuftritt((vorher) => (vorher?.art === 'bild' ? vorher : null))
+  }
+
   async function ausDatei(datei: File | undefined) {
-    if (!datei) return false
+    if (!datei) return
     if (!datei.type.startsWith('image/') || datei.size > MAX_BYTES) {
       setFehler('Bitte ein Bild mit höchstens 5 MB, am besten PNG, JPG oder SVG.')
-      return false
+      return
     }
     try {
       const adresseDesBilds = await liesDatei(datei)
@@ -138,10 +147,8 @@ export function useLogo() {
         bild: adresseDesBilds,
         logoFarbe,
       }))
-      return true
     } catch {
       setFehler('Dieses Bild lässt sich nicht öffnen. Versuch es mit PNG oder JPG.')
-      return false
     }
   }
 
@@ -150,6 +157,7 @@ export function useLogo() {
     fehler,
     auftritt,
     ausAdresse,
+    ohneAdresse,
     ausDatei,
     tippe: (text: string) => {
       setAdresse(text)

@@ -7,9 +7,9 @@ export function Schluss() {
       <div className="w">
         <h2>Zwanzig Minuten, dann weißt du, ob es zu dir passt.</h2>
         <div>
-          <Knopfpaar stelle="schluss" zeile="Per Videocall, unverbindlich" />
+          <Knopfpaar stelle="schluss" />
           <p className="tel-z">
-            Lieber kurz telefonieren?{' '}
+            Per Videocall und unverbindlich. Lieber telefonieren?{' '}
             <a className="text-link" href={reden.telHref}>
               {reden.nummer}
             </a>
