@@ -91,6 +91,9 @@ export function AllesInEinemPlan() {
   /** Es läuft immer nur ein Film: links groß oder rechts im Handy. */
   const [spielt, setSpielt] = useState<'gross' | 'handy' | null>(null)
   const film = useRef<HTMLVideoElement>(null)
+  const unterlagen = useRef<HTMLDivElement>(null)
+  /** Zählt „Im Plan ansehen“ mit, damit die PDFs bei jedem Antippen neu aufleuchten. */
+  const [gezeigt, setGezeigt] = useState(0)
 
   // Das iPhone erlaubt Ton nur, wenn play() noch im selben Antippen kommt, deshalb flushSync.
   const starten = (ort: 'gross' | 'handy', neu: Clip = clip) => {
@@ -109,7 +112,21 @@ export function AllesInEinemPlan() {
   }
   const reiterWechseln = (neu: Reiter) => {
     setReiter(neu)
+    setGezeigt(0)
     if (spielt === 'handy') setSpielt(null)
+  }
+  /** Am Handy liegt der Plan weiter unten: hinrollen und die PDFs kurz aufleuchten lassen (Stefan 26.12.2026). */
+  const pdfsZeigen = () => {
+    flushSync(() => {
+      reiterWechseln('unterlagen')
+      setGezeigt(gezeigt + 1)
+    })
+    const ziel = unterlagen.current
+    if (!ziel) return
+    ziel.focus({ preventScroll: true })
+    const { top, bottom } = ziel.getBoundingClientRect()
+    // 80: Die Reiter über den PDFs sollen mit zu sehen sein.
+    if (top < 80 || bottom > window.innerHeight) ziel.scrollIntoView({ block: 'center' })
   }
 
   return (
@@ -186,7 +203,14 @@ export function AllesInEinemPlan() {
               </>
             )}
             {reiter === 'unterlagen' && (
-              <>
+              <div
+                className={gezeigt ? 'al-u zeigen' : 'al-u'}
+                key={gezeigt}
+                ref={unterlagen}
+                role="group"
+                aria-label="Unterlagen im Plan"
+                tabIndex={-1}
+              >
                 <small className="al-a">Allgemein</small>
                 {PDFS.map((d) => (
                   <div className="al-d" key={d.name}>
@@ -200,7 +224,7 @@ export function AllesInEinemPlan() {
                     <em>Öffnen und drucken</em>
                   </div>
                 ))}
-              </>
+              </div>
             )}
             {reiter === 'kurse' && (
               <div className="al-k">
@@ -230,7 +254,7 @@ export function AllesInEinemPlan() {
               Merkblatt, Checkliste, Trainingstagebuch: einmal hochladen, an jeden Plan hängen. Zum Lesen am Handy oder
               zum Ausdrucken.
             </p>
-            <button type="button" className="text-link" onClick={() => reiterWechseln('unterlagen')}>
+            <button type="button" className="text-link" onClick={pdfsZeigen}>
               Im Plan ansehen
             </button>
           </div>

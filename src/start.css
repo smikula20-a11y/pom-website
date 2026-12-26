@@ -22,6 +22,13 @@
     transform: none;
   }
 }
+@keyframes aufleuchten {
+  25%,
+  60% {
+    background: #fff;
+    box-shadow: 0 0 0 4px var(--oliv);
+  }
+}
 @keyframes auf {
   from {
     opacity: 0;
@@ -2319,6 +2326,15 @@
     border-radius: calc(0.9 * var(--e));
     padding: calc(0.5 * var(--e)) calc(1 * var(--e));
   }
+  .al-u:focus {
+    outline: none;
+  }
+  .al-u.zeigen .al-d {
+    animation: aufleuchten 1.6s ease-out 0.35s;
+  }
+  .al-u.zeigen .al-d + .al-d {
+    animation-delay: 0.55s;
+  }
   .al-pdf {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 348px;
@@ -2492,8 +2508,10 @@
     .al-frage span {
       display: none;
     }
+    /* Die Auswahl direkt unter das Video, sonst ändert sich beim Antippen etwas außerhalb des Bildes. */
     .al-wahl {
       gap: 10px;
+      order: -1;
     }
     .al-wahl button {
       flex: 1;
