@@ -22,6 +22,17 @@
     transform: none;
   }
 }
+@keyframes vorschlag {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes ablaufen {
+  from {
+    stroke-dasharray: 0 30;
+  }
+}
 @keyframes aufleuchten {
   25%,
   60% {
@@ -1766,43 +1777,223 @@
   .zehn h2 {
     font-size: clamp(36px, 4.9vw, 70px);
   }
-  .minuten {
+  .zm {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px;
     margin-top: 48px;
   }
-  .takt {
-    display: grid;
-    grid-template-columns: repeat(30, minmax(0, 1fr));
-    gap: clamp(3px, 0.55vw, 8px);
-    height: clamp(84px, 9vw, 132px);
+  .zm-uhr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 34px 32px 28px;
+    border-radius: 28px;
+    background: radial-gradient(95% 115% at 0% 0%, var(--licht)), #f1f7de;
   }
-  .takt i {
-    background: var(--lime);
-    border-radius: 4px;
+  .uhr {
+    width: min(100%, 372px);
+    height: auto;
   }
-  .takt i.z {
-    background: var(--tinte);
+  .uhr text {
+    font-family: "Outfit";
+    font-weight: 600;
   }
-  .takt-text {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    margin-top: 14px;
+  .uhr-zahl {
+    font-size: 19px;
+    fill: #39422a;
+  }
+  .uhr-text text {
+    font-size: 50px;
+    letter-spacing: -0.02em;
+    fill: #fff;
+  }
+  .uhr-text .klein {
     font-size: 15px;
+    letter-spacing: 0;
+  }
+  .zm-text {
+    display: grid;
+    gap: 6px;
+    font-size: 15.5px;
     font-weight: 500;
   }
-  .takt-text span:last-child {
-    padding-left: 4px;
+  .zm-text span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .zm-text span::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #a9cb45;
+    box-shadow: 0 0 0 2.5px #fff;
+  }
+  .zm-text span:last-child::before {
+    background: var(--tinte);
   }
   .punkte {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 48px;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     color: var(--leise);
-    margin-top: 44px;
+  }
+  .punkte li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 296px);
+    gap: 24px;
+    align-items: center;
+    min-height: 168px;
+    padding-left: 32px;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--tint);
+  }
+  .punkte p {
+    padding-block: 22px;
+    text-wrap: pretty;
   }
   .punkte b {
-    color: var(--tinte);
-    font-weight: 600;
     display: block;
+    margin-bottom: 4px;
+    color: var(--tinte);
+    font-family: "Outfit";
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .zm-b {
+    position: relative;
+    align-self: stretch;
+  }
+  .zm-b > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 290px;
+  }
+  .zm-woche {
+    position: absolute;
+    top: 50%;
+    right: 28px;
+    display: flex;
+    gap: 9px;
+    padding: 18px 18px 14px;
+    transform: translateY(-50%);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 34px -20px rgba(60, 85, 10, 0.55);
+  }
+  .zm-woche span {
+    display: grid;
+    justify-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #7d836c;
+  }
+  .zm-woche i {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px dashed #c5cdb0;
+  }
+  .zm-woche svg {
+    display: none;
+    width: 14px;
+  }
+  .zm-woche .da {
+    color: var(--tinte);
+  }
+  .zm-woche .da i {
+    border: 0;
+    background: linear-gradient(160deg, #a5c64a, var(--oliv));
+    box-shadow: 0 5px 10px -4px rgba(90, 120, 20, 0.7);
+  }
+  .zm-woche .da svg {
+    display: block;
+  }
+  .zm-woche path,
+  .zm-karte path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .zm-karte {
+    position: absolute;
+    top: 24px;
+    right: 34px;
+    width: 226px;
+    padding: 14px 18px 60px;
+    transform: rotate(-4deg);
+    border-radius: 14px;
+    background: linear-gradient(160deg, #fff, #f8faf0);
+    box-shadow:
+      0 18px 34px -18px rgba(60, 85, 10, 0.6),
+      0 0 0 1px rgba(107, 132, 41, 0.1);
+    font-size: 12.5px;
+  }
+  .punkte .zm-karte > b {
+    font-size: 15px;
+    margin: 0 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--lime);
+  }
+  .zm-karte ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 10px;
+  }
+  .punkte .zm-karte li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+    color: #7d836c;
+  }
+  .zm-karte svg {
+    width: 13px;
+    flex: none;
+  }
+  .zm-karte path {
+    stroke: var(--oliv);
+  }
+  .zm-karte u {
+    position: absolute;
+    right: 12px;
+    top: 90px;
+    padding: 5px 11px 6px;
+    transform: rotate(-7deg);
+    border: 2px solid #b4472e;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.86);
+    color: #b4472e;
+    font-family: "Outfit";
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .uhr-zehn {
+        animation: ablaufen linear both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 48%;
+      }
+    }
   }
   .stimmen {
     display: grid;
@@ -2371,103 +2562,393 @@
   .pro {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 56px 80px;
+    gap: 56px 72px;
     align-items: center;
   }
   .pro .lauf {
     margin-top: 22px;
   }
-  .pro-liste {
-    margin-top: 34px;
+  /* Der Planassistent zum Antippen */
+  .maske {
+    position: relative;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow:
+      0 40px 80px -36px rgba(60, 85, 10, 0.55),
+      0 0 0 1px rgba(107, 132, 41, 0.1);
+  }
+  .m-kopf {
     display: flex;
-    flex-direction: column;
-  }
-  .pro-liste li {
-    padding: 18px 0;
-    border-top: 1px solid #c3d29b;
-  }
-  .pro-liste b {
-    font-weight: 600;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 28px 0;
     font-family: "Outfit";
     font-size: 20px;
+    font-weight: 600;
     letter-spacing: -0.01em;
   }
-  .pro-liste li > span {
-    display: block;
-    color: #343b22;
-    font-size: 16px;
+  .m-kopf svg {
+    width: 21px;
+    fill: var(--oliv);
   }
-  .maske {
-    background: #fff;
-    border-radius: 28px;
-    padding: 32px;
-    box-shadow: 0 30px 60px -28px rgba(60, 85, 10, 0.45);
-  }
-  .maske-t {
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  .maske .chips {
-    margin-bottom: 26px;
-  }
-  .felder {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 26px;
-  }
-  .feld {
+  .m-kopf small {
+    margin-left: auto;
+    padding: 6px 12px;
+    border-radius: 99px;
     background: var(--tint);
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 1.3;
-  }
-  .feld small {
-    display: block;
-    font-weight: 500;
+    font-family: "Inter", sans-serif;
     font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  .m-wahl {
+    display: grid;
+    gap: 10px;
+    padding: 18px 28px 24px;
+  }
+  .m-wahl > div {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    align-items: center;
+  }
+  .m-wahl > div > span {
+    font-size: 14px;
+    font-weight: 600;
     color: var(--leise);
   }
-  .vor {
+  .m-wahl > div > div {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .m-wahl button {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 99px;
+    box-shadow: inset 0 0 0 1.5px var(--linie);
+    font-size: 15px;
+    font-weight: 600;
+    transition:
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  .m-wahl button:hover {
+    box-shadow: inset 0 0 0 1.5px var(--oliv);
+  }
+  .m-wahl button[aria-pressed="true"] {
+    background: #e3efbd;
+    box-shadow: inset 0 0 0 1.5px var(--oliv);
+  }
+  .m-wahl button:disabled {
+    cursor: default;
+    border: 1.5px dashed var(--linie);
+    box-shadow: none;
+    color: #81876f;
+  }
+  .vor {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 0 0 28px 28px;
+    background: linear-gradient(180deg, #f4f8ea, #eaf2d3);
   }
   .vor li {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr) auto;
+    grid-template-columns: 148px minmax(0, 1fr) 44px;
     gap: 18px;
     align-items: center;
-    padding: 8px 0;
-    border-top: 1px solid var(--linie);
+    padding: 6px 12px 6px 6px;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 22px -16px rgba(60, 85, 10, 0.6);
+    animation: vorschlag 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    animation-delay: calc(var(--nr) * 70ms);
   }
-  .vor img {
-    width: 112px;
-    height: 84px;
-    object-fit: contain;
+  .vor .bild {
+    border-radius: 13px;
   }
   .vor b {
+    display: block;
+    hyphens: manual;
+    overflow-wrap: break-word;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .vor small {
+    display: block;
+    margin-top: 3px;
+    font-size: 14px;
+    color: var(--leise);
   }
   .tausch {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--oliv-text);
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--tint);
+    transition: background 0.2s;
+  }
+  .tausch:hover {
+    background: var(--lime);
   }
   .tausch svg {
-    width: 17px;
-    height: 17px;
-    stroke: currentColor;
+    width: 20px;
+    height: 20px;
+    stroke: var(--oliv-text);
     stroke-width: 2;
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  /* Hinweis beim Drüberfahren als eigenes Kästchen */
+  .tausch span {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 7px);
+    z-index: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--tinte);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+  .tausch:focus-visible span {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .tausch:hover span {
+      opacity: 1;
+    }
+  }
+  /* Was PRO sonst noch kann */
+  .pro-mehr {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .pro-mehr li {
+    overflow: hidden;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow:
+      0 30px 60px -36px rgba(60, 85, 10, 0.5),
+      0 0 0 1px rgba(107, 132, 41, 0.1);
+  }
+  .pm-b {
+    position: relative;
+    height: 232px;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  .pro-mehr p {
+    padding: 20px 26px 26px;
+    color: var(--leise);
+    font-size: 16px;
+    text-wrap: pretty;
+  }
+  .pro-mehr p b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--tinte);
+    font-family: "Outfit";
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .pm-logo {
+    --e: calc(100cqw/52);
+    background: radial-gradient(110% 130% at 100% 0%, var(--licht)), #f1f7de;
+  }
+  .pm-logo .a4 {
+    position: absolute;
+    left: calc(3.4 * var(--e));
+    top: 26px;
+    transform: rotate(-2deg);
+    transform-origin: 0 0;
+  }
+  .pm-logo .a4-l,
+  .pm-logo .a4-z span,
+  .pm-logo .slot-v path {
+    transition:
+      background 0.4s,
+      color 0.4s,
+      fill 0.4s;
+  }
+  .pm-farben {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    display: grid;
+    transform: translateY(-50%);
+    padding: 5px;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 14px 28px -14px rgba(40, 56, 10, 0.6);
+  }
+  .pm-farben button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .pm-farben i {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    transition: box-shadow 0.2s;
+  }
+  .pm-farben button[aria-pressed="true"] i {
+    box-shadow:
+      0 0 0 2.5px #fff,
+      0 0 0 4.5px var(--tinte);
+  }
+  .pm-video {
+    background: #14180d;
+  }
+  .pm-video .film-h {
+    position: absolute;
+    inset: 0;
+  }
+  .pm-video .film,
+  .pm-video .film-h {
+    background-position: 50% 30%;
+    object-position: 50% 30%;
+  }
+  .pm-video .film {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .pm-video::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(14, 18, 8, 0.42), transparent 46%);
+  }
+  .pm-video > svg {
+    position: absolute;
+    inset: 18px;
+    z-index: 1;
+    width: calc(100% - 36px);
+    height: calc(100% - 36px);
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pm-zeit,
+  .pm-fertig {
+    position: absolute;
+    left: 34px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .pm-zeit {
+    top: 34px;
+    padding: 6px 11px;
+    background: rgba(14, 18, 8, 0.62);
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .pm-zeit::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff4b3a;
+  }
+  .pm-fertig {
+    bottom: 34px;
+    padding: 9px 14px;
+    background: #d8f06e;
+    color: var(--tinte);
+  }
+  .pm-fertig svg {
+    width: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .pm-vorlagen {
+    background: radial-gradient(110% 130% at 0% 0%, var(--licht)), #f1f7de;
+  }
+  .pm-v {
+    position: absolute;
+    left: 50%;
+    top: 78px;
+    width: min(78%, 300px);
+    padding: 15px 18px 20px;
+    transform: translateX(-50%);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow:
+      0 18px 36px -18px rgba(40, 56, 10, 0.6),
+      0 0 0 1px rgba(107, 132, 41, 0.1);
+    font-family: "Outfit";
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .pm-v small {
+    float: right;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--leise);
+  }
+  .pm-v.zwei,
+  .pm-v.drei {
+    height: 60px;
+    padding-block: 9px;
+    background: #f9fbf2;
+    color: #3b4229;
+    font-size: 15px;
+  }
+  .pm-v.zwei {
+    top: 46px;
+    transform: translateX(-50%) scale(0.93);
+    transform-origin: 50% 0;
+  }
+  .pm-v.drei {
+    top: 17px;
+    transform: translateX(-50%) scale(0.86);
+    transform-origin: 50% 0;
+  }
+  .pm-v div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 11px;
+  }
+  .pm-v .bild-e {
+    width: 100%;
+    border-radius: 9px;
+    background-color: #fff;
+    box-shadow: 0 0 0 1px var(--linie);
   }
   .klein {
     font-size: 14px;
@@ -3060,8 +3541,14 @@
       justify-content: flex-end;
       white-space: nowrap;
     }
-    .punkte {
+    .zm,
+    .pro-mehr {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .pro-mehr li {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
     }
     .tarif .u {
       min-height: 0;
@@ -3334,49 +3821,93 @@
       padding-block: 24px 34px;
       gap: 8px;
     }
-    .minuten {
+    .zm {
+      gap: 12px;
       margin-top: 30px;
     }
+    .zm-uhr {
+      padding: 24px 18px 22px;
+      border-radius: 22px;
+    }
+    .uhr {
+      width: min(100%, 290px);
+    }
     .punkte {
-      margin-top: 26px;
+      grid-template-rows: none;
+      gap: 12px;
     }
-    .takt {
-      height: 72px;
+    .punkte li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding-left: 0;
+      border-radius: 22px;
     }
-    .takt-text {
-      font-size: 14px;
-      line-height: 1.35;
+    .punkte p {
+      padding: 20px 20px 0;
+    }
+    .punkte b {
+      font-size: 22px;
+    }
+    .zm-b {
+      height: 144px;
+    }
+    .zm-b > svg {
+      left: calc(50% - 140px);
+      top: -4px;
+      width: 280px;
+    }
+    .zm-woche {
+      right: 50%;
+      gap: clamp(3px, 2.2vw, 9px);
+      transform: translate(50%, -50%);
+    }
+    .zm-karte {
+      right: calc(50% - 124px);
+      width: 248px;
+      top: 20px;
     }
     .stimmen {
       gap: 44px;
       margin-top: 64px;
     }
     .maske {
-      padding: 22px 18px;
-      border-radius: 22px;
       margin-inline: -8px;
+      border-radius: 22px;
     }
-    .maske .chips {
-      margin-bottom: 18px;
+    .m-kopf {
+      padding: 18px 18px 0;
+      font-size: 19px;
     }
-    .felder {
-      gap: 6px;
-      margin-bottom: 16px;
+    .m-wahl {
+      gap: 14px;
+      padding: 14px 18px 20px;
     }
-    .feld {
-      padding: 10px;
-      font-size: 14.5px;
+    .m-wahl > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 7px;
+    }
+    .m-wahl button {
+      min-height: 44px;
+      padding: 0 14px;
+    }
+    .vor {
+      padding: 12px;
+      border-radius: 0 0 22px 22px;
     }
     .vor li {
-      grid-template-columns: 84px minmax(0, 1fr) auto;
-      gap: 12px;
+      grid-template-columns: clamp(84px, 28vw, 108px) minmax(0, 1fr) 44px;
+      gap: 10px;
+      padding-right: 6px;
     }
-    .vor img {
-      width: 84px;
-      height: 66px;
+    .vor b {
+      font-size: 15.5px;
     }
-    .tausch > span {
-      display: none;
+    .pro-mehr {
+      margin-top: 0;
+    }
+    .pro-mehr li {
+      display: block;
+      border-radius: 22px;
     }
     .regler {
       padding: 26px 22px;

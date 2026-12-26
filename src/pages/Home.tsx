@@ -32,7 +32,7 @@ export default function Home() {
         <Schritte />
         <ZehnMinuten />
         <AllesInEinemPlan />
-        <Planassistent />
+        <Planassistent auftritt={logo.auftritt ?? undefined} />
         <Umsatz />
         <Preise />
         <FuerWen />

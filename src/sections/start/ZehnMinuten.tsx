@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { stimmen, type Stimme } from '../../content/site'
+import { Terminkarte, Woche, Zeituhr, Zettel } from './ZehnBilder'
 
 const TERMIN_MINUTEN = 30
 const HEIMUEBUNGEN_MINUTEN = 10
@@ -47,35 +48,49 @@ function Zitat({ stimme, className }: { stimme: Stimme; className: string }) {
   )
 }
 
-/** Das Problem in Minuten, darunter zwei Stimmen aus der Praxis. */
+/** Das Problem in Minuten und in drei Bildern, darunter zwei Stimmen aus der Praxis. */
 export function ZehnMinuten() {
   return (
     <section className="w abstand">
       <div className="zehn">
         <h2>Heimübungen kosten dich pro Patient zehn Minuten, die keiner zahlt.</h2>
       </div>
-      <div className="minuten">
-        <div className="takt" aria-hidden="true">
-          {Array.from({ length: TERMIN_MINUTEN }, (_, i) => (
-            <i className={i >= TERMIN_MINUTEN - HEIMUEBUNGEN_MINUTEN ? 'z' : undefined} key={i} />
-          ))}
+      <div className="zm">
+        <div className="zm-uhr">
+          <Zeituhr heimuebungen={HEIMUEBUNGEN_MINUTEN} />
+          <div className="zm-text">
+            <span>Ein Termin mit {TERMIN_MINUTEN} Minuten</span>
+            <span>Davon {HEIMUEBUNGEN_MINUTEN} für Heimübungen</span>
+          </div>
         </div>
-        <div className="takt-text">
-          <span>Ein Termin mit {TERMIN_MINUTEN} Minuten</span>
-          <span>Davon {HEIMUEBUNGEN_MINUTEN} für Heimübungen</span>
-        </div>
+        <ul className="punkte">
+          <li>
+            <p>
+              <b>Zettel verschwinden.</b> Sie werden vergessen, verlegt oder falsch umgesetzt.
+            </p>
+            <div className="zm-b" aria-hidden="true">
+              <Zettel />
+            </div>
+          </li>
+          <li>
+            <p>
+              <b>Motivation hält nicht.</b> Patienten gehen motiviert raus und sind nach 3&nbsp;Tagen wieder
+              passiv.
+            </p>
+            <div className="zm-b" aria-hidden="true">
+              <Woche />
+            </div>
+          </li>
+          <li>
+            <p>
+              <b>Dein Wissen bleibt in der Praxis.</b> Nach dem Therapieende fällt der Patient weg.
+            </p>
+            <div className="zm-b" aria-hidden="true">
+              <Terminkarte />
+            </div>
+          </li>
+        </ul>
       </div>
-      <ul className="punkte">
-        <li>
-          <b>Zettel verschwinden.</b> Sie werden vergessen, verlegt oder falsch umgesetzt.
-        </li>
-        <li>
-          <b>Motivation hält nicht.</b> Patienten gehen motiviert raus und sind nach 3 Tagen wieder passiv.
-        </li>
-        <li>
-          <b>Dein Wissen bleibt in der Praxis.</b> Nach dem Therapieende fällt der Patient weg.
-        </li>
-      </ul>
       <div className="stimmen">
         <h2 className="nur-vorlesen">Was Kolleg:innen sagen</h2>
         <Zitat stimme={stimmen.google} className="eins" />
