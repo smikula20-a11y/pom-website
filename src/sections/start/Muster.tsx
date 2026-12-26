@@ -38,6 +38,11 @@ export function Buchstabenzeichen({ auftritt }: { auftritt: Auftritt }) {
   )
 }
 
+/** Lange Wörter werden kleiner gesetzt, damit sie nicht mitten im Wort umbrechen. */
+function klasseFuer(name: string, zeichen: number) {
+  return name.split(' ').some((wort) => wort.length > zeichen) ? 'eng' : undefined
+}
+
 function LogoAmBlatt({ auftritt }: { auftritt: Auftritt }) {
   if (auftritt.art === 'leer') return <i>Dein Logo</i>
   if (auftritt.art === 'bild') {
@@ -47,10 +52,9 @@ function LogoAmBlatt({ auftritt }: { auftritt: Auftritt }) {
       </div>
     )
   }
-  const langesWort = auftritt.name.split(' ').some((w) => w.length > 11)
   return (
     <div className="slot-v">
-      <b className={langesWort ? 'eng' : undefined}>{auftritt.name}</b>
+      <b className={klasseFuer(auftritt.name, 11)}>{auftritt.name}</b>
       {auftritt.art === 'beispiel' ? <Ahornblatt /> : <Buchstabenzeichen auftritt={auftritt} />}
     </div>
   )
@@ -136,7 +140,7 @@ export function HandyKopf({ auftritt, anzahl }: { auftritt: Auftritt; anzahl: st
           </i>
         )}
         <span>
-          <b>{auftritt.name}</b>
+          <b className={klasseFuer(auftritt.name, 14)}>{auftritt.name}</b>
         </span>
       </div>
       <strong>Dein Übungsplan</strong>

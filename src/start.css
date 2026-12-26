@@ -964,6 +964,9 @@
     color: #fff;
     overflow-wrap: anywhere;
   }
+  .tel-m .eng {
+    font-size: calc(1.12 * var(--e));
+  }
   .tel-k strong {
     display: block;
     font-family: "Outfit";
@@ -1419,10 +1422,6 @@
   .mit .look-e + .falle + p {
     margin-top: 10px;
   }
-  .mit p a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
   .falle {
     position: absolute;
     width: 1px;
@@ -1447,6 +1446,15 @@
     height: 22px;
     margin: 0;
     accent-color: var(--tinte);
+  }
+  .mit-d {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    color: var(--leise);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .stand p {
     font-size: 15px;

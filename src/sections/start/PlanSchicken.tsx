@@ -27,7 +27,6 @@ export function PlanSchicken({
         <Formular
           post={post}
           fehler={versand.fehler}
-          mitLogo={auftritt.art === 'bild'}
           schicke={(betreff) => post.schicke(zeilen, auftritt, betreff)}
         />
       ) : (
@@ -40,12 +39,10 @@ export function PlanSchicken({
 function Formular({
   post,
   fehler,
-  mitLogo,
   schicke,
 }: {
   post: PlanPost
   fehler?: string
-  mitLogo: boolean
   schicke: (betreff: string) => void
 }) {
   const id = useId()
@@ -80,17 +77,15 @@ function Formular({
       {/* Falle für Programme, die jedes Feld ausfüllen (api/plan-mail.ts). */}
       <input className="falle" type="text" name="betreff" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p id={`${id}-hinweis`} className={fehler ? 'fehl' : 'look-h'} aria-live="polite">
-        {fehler ?? (
-          <>
-            Deine Adresse{mitLogo && ' und dein Logo'} nutzen wir nur für diese eine Mail.{' '}
-            <Link to="/datenschutz">Datenschutz</Link>
-          </>
-        )}
+        {fehler}
       </p>
       <label className="zustimmung">
         <input type="checkbox" checked={post.tipps} onChange={(e) => post.setTipps(e.target.checked)} />
         <span>{TIPPS_ZUSTIMMUNG}</span>
       </label>
+      <Link className="mit-d" to="/datenschutz">
+        Datenschutz
+      </Link>
     </form>
   )
 }

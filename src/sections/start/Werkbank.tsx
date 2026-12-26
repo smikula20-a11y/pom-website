@@ -304,11 +304,7 @@ export function Werkbank({
           </div>
         )}
       </div>
-      <p className="wb-ehrlich">
-        Vereinfachte Vorschau der App. Bei Übungen mit Abspielzeichen läuft das Video schon hier, alle anderen Videos
-        siehst du in der App. In BASIC passen bis zu {MAX_UEBUNGEN} Übungen in einen Plan. Dein Logo und deine Farbe
-        gehören zu PRO.
-      </p>
+      {!plan.fertig && <p className="wb-ehrlich">Dein Logo und deine Farbe gibt es mit PRO.</p>}
     </div>
   )
 }

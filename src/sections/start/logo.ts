@@ -16,6 +16,9 @@ export const FARBEN = [
 const ADRESSE = /^[a-z0-9äöüß-]+(\.[a-z0-9äöüß-]+)*\.[a-z]{2,}$/
 const MAX_BYTES = 5_000_000
 
+/** Womit zusammengeschriebene Adressen oft beginnen, das Längere zuerst: „therapiewelzenegg“ -> „therapie welzenegg“. */
+const ANFANG = /^(physiotherapie|ergotherapie|therapiezentrum|therapie|physio|praxis)(?!therap|zentr|gemein|log)(.{4,})$/
+
 /** „https://www.praxis-sonnenhang.at/team“ -> „Praxis Sonnenhang“, „PS“. Ohne Punkt und Endung: null. */
 export function praxisAusAdresse(eingabe: string): { name: string; kuerzel: string } | null {
   const adresse = eingabe
@@ -25,7 +28,11 @@ export function praxisAusAdresse(eingabe: string): { name: string; kuerzel: stri
     .replace(/^www\./, '')
     .split(/[/?#]/)[0]
   if (!ADRESSE.test(adresse)) return null
-  const teile = adresse.split('.')[0].split('-').filter(Boolean)
+  const teile = adresse
+    .split('.')[0]
+    .split('-')
+    .flatMap((t) => ANFANG.exec(t)?.slice(1) ?? t)
+    .filter(Boolean)
   if (!teile.length) return null
   return {
     name: teile.map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(' '),

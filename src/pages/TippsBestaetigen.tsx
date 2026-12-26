@@ -6,7 +6,7 @@ type Stand = 'offen' | 'laeuft' | 'bestaetigt' | 'ungueltig' | 'fehler'
 const TEXT: Record<Stand, { titel: string; text: string }> = {
   offen: {
     titel: 'Tipps per E-Mail',
-    text: 'Mit dem Knopf bestätigst du, dass du Tipps und Neues von Place of Motion per E-Mail möchtest. Abmelden geht jederzeit.',
+    text: 'Mit dem Knopf bestätigst du, dass du Tipps und Neues von Place of Motion per E-Mail bekommen möchtest. Abmelden kannst du dich jederzeit.',
   },
   laeuft: { titel: 'Tipps per E-Mail', text: 'Einen Moment bitte.' },
   bestaetigt: { titel: 'Danke, du bist dabei.', text: 'Die nächsten Tipps kommen per E-Mail zu dir.' },

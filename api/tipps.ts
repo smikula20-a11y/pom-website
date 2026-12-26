@@ -18,7 +18,7 @@ export async function POST(anfrage: Request): Promise<Response> {
     replyTo: zustimmung.mail,
     subject: 'Neue Zustimmung: Tipps per E-Mail',
     text: [
-      `${zustimmung.mail} möchte Tipps und Neues per E-Mail.`,
+      `${zustimmung.mail} möchte Tipps und Neues per E-Mail bekommen.`,
       `Häkchen gesetzt auf der Startseite: ${zeit(zustimmung.angefragt)}\nBestätigt über den Knopf in der Mail: ${zeit(new Date())}`,
       `Wortlaut des Häkchens: „${TIPPS_ZUSTIMMUNG}“`,
       'Bitte aufheben, das ist der Nachweis der Zustimmung.',

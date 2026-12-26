@@ -19,7 +19,7 @@ interface Inhalt {
 const ABSENDER = 'Place of Motion, Stefan Mikula, Feistritz 34, 9560 Feldkirchen'
 const GRUND =
   'Du bekommst diese Mail, weil jemand deine Adresse auf placeofmotion.com eingegeben hat, um sich einen Plan zu schicken. Warst das nicht du, musst du nichts tun.'
-const TIPPS = 'Du wolltest auch Tipps und Neues per E-Mail. Bestätige das bitte einmal, sonst schicke ich dir keine.'
+const TIPPS = 'Du möchtest auch Tipps und Neues per E-Mail bekommen. Bestätige das bitte einmal, sonst schicke ich dir keine.'
 
 export function planMail(inhalt: Inhalt): SendMailOptions {
   const { plan, pdf } = inhalt
