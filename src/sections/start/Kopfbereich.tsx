@@ -116,6 +116,7 @@ function Ankommen({ logo, plan, kurz }: { logo: LogoZustand; plan: PlanZustand; 
         </div>
         <div className="buehne" style={praxisFarbe(auftritt.farbe)}>
           <div className="b-in">
+            <p className="b-t">Beispiel</p>
             <div className="b-blatt">
               <Blatt auftritt={auftritt} zeilen={MUSTERPLAN} />
               <p className="b-u">Ausdruck in A4</p>
@@ -138,7 +139,6 @@ function Ankommen({ logo, plan, kurz }: { logo: LogoZustand; plan: PlanZustand; 
               <p className="b-u">Am Handy deiner Patient:in</p>
             </div>
           </div>
-          <p className="b-t">Beispiel: Die Praxis Ahornblick ist erfunden. Gleich steht hier dein Plan.</p>
         </div>
         {!kurz && <Knopfpaar stelle="kopfbereich" />}
         <ul className="vertrauen">
