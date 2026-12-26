@@ -11,9 +11,8 @@ const dist = path.join(wurzel, 'dist')
 const serverBundle = path.join(wurzel, 'dist-ssr', 'entry-server.js')
 
 const vorlage = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-const { render, seiten, nichtGefunden, seitenOhneIndex, organisation, strukturierteDaten, SITE_URL } = await import(
-  pathToFileURL(serverBundle).href
-)
+const { render, seiten, nichtGefunden, seitenOhneIndex, organisation, strukturierteDaten, uebungen, SITE_URL } =
+  await import(pathToFileURL(serverBundle).href)
 
 const attr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
@@ -77,5 +76,10 @@ for (const datei of fs.readdirSync(dist, { recursive: true, withFileTypes: true 
   if (verdeckt) throw new Error(`${url} ist nicht erreichbar, vercel.json leitet ${verdeckt.source} um`)
 }
 console.log('geprüft: keine Datei liegt unter einer Weiterleitung')
+
+// Im Baukasten hat jede Übung ein Abspielzeichen, also muss es zu jeder den Ausschnitt geben.
+const ohneFilm = uebungen.filter((u) => !fs.existsSync(path.join(dist, u.film)))
+if (ohneFilm.length) throw new Error(`Kurzvideo fehlt: ${ohneFilm.map((u) => u.id).join(', ')}`)
+console.log(`geprüft: ${uebungen.length} Übungen haben ein Kurzvideo`)
 
 fs.rmSync(path.join(wurzel, 'dist-ssr'), { recursive: true, force: true })

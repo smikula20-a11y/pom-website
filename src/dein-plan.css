@@ -184,12 +184,6 @@ main.dp {
     background-color: #f0f0ed;
     background-repeat: no-repeat;
   }
-  figcaption {
-    margin-top: 8px;
-    font-size: 13px;
-    line-height: 1.45;
-    color: #6b6b66;
-  }
   .dp-d {
     margin-top: 14px;
     padding: 14px 16px;

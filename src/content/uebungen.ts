@@ -4,7 +4,9 @@
  *  (4 nebeneinander, 6 untereinander, je 360 x 203 px mit Start und Ende). Die Reihenfolge der
  *  Liste IST die Reihenfolge auf den Bögen. Neue Übungen deshalb nur hinten anhängen und den
  *  letzten Bogen neu bauen, nie dazwischen einfügen.
- *  Die ersten 24 haben ein Kurzvideo (public/medien/<id>.mp4) und stehen im Baukasten. */
+ *
+ *  Kurzvideos: public/medien/<id>.mp4, zu jeder Übung eines. Ausschnitt ohne Ton, 480 x 270 px, 25 Bilder
+ *  je Sekunde, 2 bis 8 s in Schleife, rund 40 KB. Neue Übungen brauchen auch so einen Ausschnitt. */
 
 export const REGIONEN = ['Rücken', 'Nacken', 'Schulter', 'Ellbogen', 'Hand', 'Rumpf', 'Hüfte', 'Knie', 'Fuß'] as const
 
@@ -305,8 +307,8 @@ export interface Uebung {
   ki: boolean
   /** Stelle in der Liste und damit auf den Bilderbögen. */
   nr: number
-  /** Kurzvideo, nur bei den ersten 24. */
-  film?: string
+  /** Kurzvideo ohne Ton, läuft in Schleife. */
+  film: string
   /** Name, Suchwörter und Regionen ohne Umlaute, für die Suche. */
   suchtext: string
 }
@@ -332,12 +334,9 @@ export const uebungen: Uebung[] = LISTE.map(([id, name, regionen, ki, suchwoerte
   regionen,
   ki: ki === 1,
   nr,
-  film: nr < PRO_BOGEN ? `/medien/${id}.mp4` : undefined,
+  film: `/medien/${id}.mp4`,
   suchtext: vereinfacht(`${name} ${suchwoerter} ${regionsWoerter(regionen)}`),
 }))
-
-/** Die 24 Übungen mit Kurzvideo, daraus zeigt der Baukasten je Region die ersten zwölf. */
-export const auswahl = uebungen.slice(0, PRO_BOGEN)
 
 export const BOEGEN = Array.from({ length: Math.ceil(LISTE.length / PRO_BOGEN) }, (_, i) => `/medien/bogen-${i + 1}.webp`)
 

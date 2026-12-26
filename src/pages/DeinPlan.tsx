@@ -133,19 +133,14 @@ function Karte({
   )
 }
 
-/** Kurzvideo in Schleife. Wo es auf der Website keines gibt, stehen Start und Ende als Bild da. */
+/** Kurzvideo in Schleife. Bis es geladen ist, stehen Start und Ende als Bild da. */
 function Video({ uebung }: { uebung: Uebung }) {
   return (
     <figure>
       <div className="dp-v" style={ausschnitt(uebung, 'beide')}>
-        {uebung.film && (
-          <>
-            <Film src={uebung.film} beschreibung={`Übungsvideo ${uebung.name}`} />
-            <AnhaltenKnopf />
-          </>
-        )}
+        <Film src={uebung.film} beschreibung={`Übungsvideo ${uebung.name}`} />
+        <AnhaltenKnopf />
       </div>
-      {!uebung.film && <figcaption>Start und Ende der Übung. In der App läuft hier das Video.</figcaption>}
     </figure>
   )
 }

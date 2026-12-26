@@ -20,22 +20,16 @@ function Karte({
   const keinPlatz = !drin && plan.voll
   return (
     <article className={['karte', drin && 'an', keinPlatz && 'voll'].filter(Boolean).join(' ')}>
-      {u.film ? (
-        <button
-          type="button"
-          className="k-b"
-          aria-label={`${spielt ? 'Video stoppen' : 'Video abspielen'}: ${u.name}`}
-          onClick={abspielen}
-        >
-          <UebungsBild uebung={u} />
-          {spielt && <Film src={u.film} gestartet />}
-          <span className="spiel">{spielt ? <PauseZeichen /> : <AbspielZeichen />}</span>
-        </button>
-      ) : (
-        <div className="k-b">
-          <UebungsBild uebung={u} />
-        </div>
-      )}
+      <button
+        type="button"
+        className="k-b"
+        aria-label={`${spielt ? 'Video stoppen' : 'Video abspielen'}: ${u.name}`}
+        onClick={abspielen}
+      >
+        <UebungsBild uebung={u} />
+        {spielt && <Film src={u.film} gestartet />}
+        <span className="spiel">{spielt ? <PauseZeichen /> : <AbspielZeichen />}</span>
+      </button>
       {u.ki && <span className="ki">KI</span>}
       <button
         type="button"
