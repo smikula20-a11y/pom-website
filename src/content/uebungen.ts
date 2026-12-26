@@ -8,10 +8,8 @@
 
 export const REGIONEN = ['Rücken', 'Nacken', 'Schulter', 'Ellbogen', 'Hand', 'Rumpf', 'Hüfte', 'Knie', 'Fuß'] as const
 
-/** Zahlen für die Texte. 276 = selbst gefilmt + mit KI erstellt. */
-export const UEBUNGEN_KI = 40
-export const UEBUNGEN_GEFILMT = 236
-export const UEBUNGEN_GESAMT = UEBUNGEN_GEFILMT + UEBUNGEN_KI
+/** Zahl für die Texte: 236 selbst gefilmt, 40 mit KI erstellt. */
+export const UEBUNGEN_GESAMT = 276
 
 const PRO_BOGEN = 24
 const SPALTEN = 4

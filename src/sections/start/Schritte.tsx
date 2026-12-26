@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { uebung } from '../../content/uebungen'
+import { Link } from 'react-router-dom'
+import { UEBUNGEN_GESAMT, uebung } from '../../content/uebungen'
 import { AnhaltenKnopf, Film } from './Film'
 import { BEISPIEL_PRAXIS } from './logo'
 import { Blatt, Handy, MUSTERPLAN, UebungsBild, praxisFarbe } from './Muster'
@@ -13,13 +14,24 @@ const KACHELN = [
   { uebung: uebung('a202'), name: 'Waage mit Kurzhantel', drin: false },
 ]
 
-function Beschreibung({ nr, titel, children }: { nr: number; titel: string; children: ReactNode }) {
+function Beschreibung({
+  nr,
+  titel,
+  children,
+  link,
+}: {
+  nr: number
+  titel: string
+  children: ReactNode
+  link?: ReactNode
+}) {
   return (
     <div className="s-t">
       <i>{nr}</i>
       <div>
         <h3>{titel}</h3>
         <p>{children}</p>
+        {link}
       </div>
     </div>
   )
@@ -62,8 +74,16 @@ export function Schritte() {
               </div>
             </div>
           </div>
-          <Beschreibung nr={1} titel="Übungen antippen">
-            Suchen, antippen, Sätze und Wiederholungen dazu. Jede Übung hat ihr Video.
+          <Beschreibung
+            nr={1}
+            titel="Übungen antippen"
+            link={
+              <Link className="text-link" to="/#uebungen">
+                Alle Übungen ansehen
+              </Link>
+            }
+          >
+            {UEBUNGEN_GESAMT} Übungen, jede mit Video.
           </Beschreibung>
         </article>
 

@@ -1,8 +1,7 @@
-import type { Ref } from 'react'
 import { BOEGEN, REGIONEN } from '../../content/uebungen'
 import { Lupe } from './Zeichen'
 
-/** Regionen zum Filtern, im Baukasten und im Fenster mit allen Übungen gleich. */
+/** Regionen zum Filtern im Baukasten. */
 export const REGION_FILTER = [
   { wert: '', name: 'Alle' },
   ...REGIONEN.map((name, i) => ({ wert: String(i), name })),
@@ -18,18 +17,15 @@ export function Suchfeld({
   wort,
   aendern,
   platzhalter,
-  feld,
 }: {
   wort: string
   aendern: (wort: string) => void
   platzhalter: string
-  feld?: Ref<HTMLInputElement>
 }) {
   return (
     <div className="fi-s">
       <Lupe />
       <input
-        ref={feld}
         type="search"
         enterKeyHint="search"
         autoComplete="off"
